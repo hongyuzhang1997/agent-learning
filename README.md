@@ -2,7 +2,7 @@
 
 工业软件工程师的 Agent 学习与项目实验仓库。所有示例均使用公开资料和虚构数据，不包含公司源码、内部文档、客户数据或真实密钥。
 
-## 今天：Week 1 / Day 1
+## Week 1 / Day 1：最小多轮对话
 
 目标不是学习 LangGraph，而是先跑通最小 Python 闭环：
 
@@ -65,7 +65,7 @@ python week1/day01_chat.py
 
 如果第二问能准确说出“偶发读取超时”和“02:00”，说明本轮 `messages` 上下文闭环已跑通。输入 `exit` 退出。
 
-## 90 分钟时间盒
+## Day 1 的 90 分钟时间盒
 
 | 时间 | 只做这件事 |
 | --- | --- |
@@ -101,6 +101,30 @@ python week1/day01_chat.py
 - [ ] 请求超时或鉴权失败时能看到可读错误，程序不打印 API Key。
 - [ ] `git status --short` 不会显示 `.env`；密钥没有进入任何待提交文件。
 - [ ] 能用自己的话解释：为什么第二次请求需要再次携带历史消息。
+
+## Week 1 / Day 2：结构化输出
+
+目标：把模型输出变成程序可校验的 `ProjectState`，而不是直接信任模型返回的文本。
+
+```bash
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+python week1/test_project_state.py -v
+python week1/day02_structured.py
+```
+
+- [project_state.py](week1/project_state.py)：Pydantic 状态契约与解析函数。
+- [day02_structured.py](week1/day02_structured.py)：请求 JSON 模式并做校验。
+- [test_project_state.py](week1/test_project_state.py)：离线合法/非法样本测试。
+- [week1-day02.md](notes/week1-day02.md)：完整学习计划、概念、自检与实验记录。
+
+验收：
+
+- 6 个离线测试全部通过；
+- 真实调用通过校验，`phase` 为“联调”；
+- `blockers` 包含“偶发读取超时”和缺少请求日志；
+- `open_questions` 包含尚未确认的发生频率，没有编造设备事实；
+- 注入非法 JSON、缺失字段、非法阶段或未知字段时，测试能明确拒绝。
 
 ## 目录
 

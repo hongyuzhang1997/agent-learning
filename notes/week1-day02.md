@@ -1,0 +1,215 @@
+# Week 1 / Day 2：结构化输出学习计划
+
+> 保存于 2026-12-19，供回家后接续学习。开始前先执行 `git pull --ff-only`，确认 D2 文件已同步，再让导师读取 `CLAUDE.md` 和 `PROGRESS.md`。
+
+## 当前状态
+
+- **当前周/天**：第 1 周 / D2（计划已保存，待执行）
+- **已完成**：D1 已验收并提交推送到 `origin/main`（`6e364ed`）
+- **D2 起始产物**：`week1/project_state.py`、`week1/day02_structured.py`、`week1/test_project_state.py`、本笔记、`README.md`、`requirements.txt`
+- **当前阻塞**：无
+- **第一步命令**：`source .venv/Scripts/activate && python week1/test_project_state.py -v`
+
+## 今日 90 分钟任务清单
+
+### 0–10 分钟：确认环境
+
+```bash
+cd /d/WorkSpace/agent-learning
+git pull --ff-only
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+python -m pip check
+git status --short
+```
+
+`git status --short` 中不应出现 `.env`。换电脑时先按 README 重建 `.venv` 和 `.env`，不要通过 Git 同步密钥或虚拟环境。
+
+### 10–25 分钟：读懂 Pydantic 契约
+
+打开 [project_state.py](../week1/project_state.py)，重点看：
+
+```python
+class ProjectState(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    project_name: str = Field(min_length=1)
+    phase: Literal["启动", "联调", "验收", "暂停"]
+    completed: list[str]
+    blockers: list[str]
+    next_steps: list[str]
+    open_questions: list[str]
+```
+
+运行离线测试：
+
+```bash
+python week1/test_project_state.py -v
+```
+
+预期：**6 个测试全部通过**。
+
+需要能回答：`json.loads()` 只保证 JSON 语法可解析；Pydantic 还会检查字段是否齐全、类型是否正确、`phase` 是否在枚举范围内、是否存在未知字段。
+
+### 25–45 分钟：理解“请求”和“校验”分离
+
+打开 [day02_structured.py](../week1/day02_structured.py)，看这两个核心段落：
+
+```python
+# 只负责拿到 JSON 字符串
+response = client.chat.completions.create(
+    model=model,
+    messages=messages,
+    response_format={"type": "json_object"},
+)
+
+# 独立做结构校验；失败不写状态
+state = parse_project_state(raw_text)
+```
+
+重点理解：
+
+- `response_format={"type": "json_object"}` 只让模型返回可解析的 JSON，**不保证字段设计正确**；
+- `parse_project_state()` 才是程序边界；
+- 校验失败时打印字段级错误并退出，**不会产生半成品状态**；
+- `open_questions` 用来承载不确定信息，避免模型编造阶段或阻塞原因。
+
+### 45–60 分钟：运行真实调用
+
+自己执行一次：
+
+```bash
+python week1/day02_structured.py
+```
+
+预期输出类似：
+
+```json
+{
+  "project_name": "Demo-Gateway",
+  "phase": "联调",
+  "completed": ["Modbus TCP 周期读取", "断线重连"],
+  "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
+  "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
+  "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+}
+```
+
+模型措辞可能略有差异，重点检查：字段齐全、`phase` 为“联调”、阻塞项正确、没有编造设备事实。
+
+### 60–75 分钟：自己加一个测试
+
+在 [test_project_state.py](../week1/test_project_state.py) 的 `ProjectStateTests` 中新增一个测试，验证四个列表为空数组时仍然合法：
+
+```python
+def test_empty_lists_are_valid(self) -> None:
+    payload = {
+        **VALID_PAYLOAD,
+        "completed": [],
+        "blockers": [],
+        "next_steps": [],
+        "open_questions": [],
+    }
+    state = parse_project_state(as_json(payload))
+    self.assertEqual(state.blockers, [])
+```
+
+重新运行：
+
+```bash
+python week1/test_project_state.py -v
+```
+
+预期：**7 个测试通过**。
+
+### 75–90 分钟：记录并提交
+
+填写本文件末尾的实验记录，并回答“五分钟自检”。更新 [PROGRESS.md](../PROGRESS.md) 后执行：
+
+```bash
+git status --short
+git add .
+git commit -m "feat(week1): add validated structured output for day 2"
+git push
+```
+
+如果 45 分钟后仍跑不通真实调用，不要转去学 D3 或 LangGraph。保留脱敏后的错误类型、HTTP 状态码和简短信息，把真实调用标为未验证，先排查同一个问题。
+
+## 验收标准
+
+- [ ] 离线测试全部通过（原有 6 个 + 你新增的 1 个）。
+- [ ] `python week1/day02_structured.py` 返回通过校验的 JSON，`phase=联调`。
+- [ ] `blockers` 包含“偶发读取超时”和缺少请求日志。
+- [ ] `open_questions` 保留未知信息，没有新增虚构设备事实。
+- [ ] 能解释：为什么 JSON 模式不能替代 Pydantic 校验。
+- [ ] 能解释：校验失败时为什么不能写入部分状态。
+- [ ] `git status --short` 中没有 `.env`。
+
+## 必须记住的 3 个概念
+
+1. **JSON 模式 ≠ 结构正确**：JSON 可解析不等于字段、类型、枚举和业务含义符合约定。
+2. **模型输出是不可信输入**：先校验，再写入状态；校验失败必须 fail closed。
+3. **契约优先**：`ProjectState` 同时约束代码、提示词和测试；未知信息放进 `open_questions`，不要让模型猜。
+
+## 概念详解
+
+### 1. JSON 模式不等于结构正确
+
+`response_format={"type": "json_object"}` 让模型返回语法上可解析的 JSON，但不保证字段名、字段类型、枚举值或业务含义正确。当前方舟套餐接口实测支持该模式，返回了纯 JSON。
+
+真正的契约由 `ProjectState` 定义：字段必须齐全，`phase` 只能取四个值，未知字段直接拒绝。
+
+### 2. 模型输出是不可信输入，必须经过边界校验
+
+`parse_project_state()` 使用 Pydantic 的 `model_validate_json()`。等价于 C++/C# 中收到网络报文后先做反序列化和 schema 校验，校验通过后才允许更新内部状态。
+
+如果校验失败，必须 fail closed：打印字段级错误，**不写入任何项目状态**。否则半成品数据会污染后续规划、工具调用和汇总。
+
+### 3. 先定义契约，再让模型填数据
+
+`ProjectState` 同时约束程序、提示词和后续测试。字段设计要能表达“未知”：用 `open_questions` 表达待确认项，而不是让模型猜一个 `phase` 或编造阻塞原因。后续版本演进时要考虑字段兼容与契约版本。
+
+## 五分钟自检
+
+1. `json.loads()` 已经能解析 JSON，为什么还需要 Pydantic？如果 `phase` 返回 `"联调中"` 或少了 `blockers`，两者分别会怎样？
+2. `extra="forbid"` 的作用是什么？什么场景下你反而希望允许未知字段？
+3. 模型输出校验失败时，为什么不能把已经解析出的部分字段先写入状态文件？
+
+## 实验记录
+
+- 离线测试结果（`python week1/test_project_state.py -v`）：
+- 真实调用结果（`python week1/day02_structured.py`）：
+- 模型输出中的 `phase`、`blockers`、`open_questions`：
+- 注入的错误数据与对应报错：
+- 仍不理解的点：
+
+## 完成后粘贴进 PROGRESS.md 的接续块
+
+```markdown
+- **日期与学习时长**：____；____ 分钟（按实际填写）。
+- **今日完成**：完成 D2 结构化输出；`ProjectState` Pydantic 模型与解析函数；JSON 模式真实调用；离线校验测试 ____ 个全部通过；新增空列表测试并运行通过。
+- **关键代码/文件路径**：
+  - `week1/project_state.py`
+  - `week1/day02_structured.py`
+  - `week1/test_project_state.py`
+  - `notes/week1-day02.md`
+  - `README.md`、`requirements.txt`
+- **已验证**：JSON 模式返回合法 JSON；真实调用通过 `ProjectState` 校验，`phase=联调`，阻塞项和待确认项正确；非法 JSON、缺失字段、非法阶段、未知字段均被 Pydantic 拒绝；`pip check` 通过。
+- **未验证**：模型输出多次变化时的稳定性；JSON 模式在其它服务商上的兼容性；自动重试或修复策略（D3/D4 再处理）。
+- **当前阻塞**：无 / 填写实际遇到的脱敏问题。
+- **明日第一步**：先 `git pull --ff-only`，再进入 D3：Tool Calling（查询项目状态、写入受控本地文件）。
+- **面试可讲的 3 个概念**：JSON 模式不等于 schema 校验；模型输出按不可信输入做边界校验、失败不写状态；契约优先并用 `open_questions` 表达不确定性。
+```
+
+## Git 提交提醒
+
+完成笔记和 `PROGRESS.md` 后执行：
+
+```bash
+git status --short
+git add .
+git commit -m "feat(week1): add validated structured output for day 2"
+git push
+```
+
+提交前确认 `.env` 不在待提交列表中。完成后回复“D2 完成”和测试结果，进入 D3 Tool Calling。
