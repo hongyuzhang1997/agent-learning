@@ -395,6 +395,50 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 .today-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .today-head-copy { max-width: 730px; min-width: 0; }
 .today-head .section-title { margin-bottom: 8px; }
+.scope-note { margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--accent-border); border-radius: 12px; background: var(--accent-soft); color: var(--text-2); font-size: 0.85rem; line-height: 1.65; }
+.scope-note strong { color: var(--text); }
+
+/* ProjectState explainer */
+.ps-explainer { margin-top: 24px; padding: 22px; border: 1px solid var(--border); border-radius: 22px; background: #fbfaf7; scroll-margin-top: 92px; }
+.ps-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.ps-title { margin: 2px 0 8px; font-size: 1.35rem; line-height: 1.3; }
+.ps-lead { margin: 0; max-width: 72ch; color: var(--text-2); font-size: 0.92rem; line-height: 1.75; }
+.ps-role { display: flex; flex-wrap: wrap; gap: 6px; max-width: 310px; }
+.ps-role-label { width: 100%; color: var(--text-3); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.ps-not { padding: 4px 8px; border: 1px solid #ead8c0; border-radius: 999px; background: #fff8ed; color: var(--warn-ink); font-size: 0.74rem; font-weight: 650; white-space: nowrap; }
+.ps-grid, .ps-example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.ps-card { min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+.ps-card h4 { margin: 0 0 10px; font-size: 0.95rem; }
+.ps-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 8px 0 12px; }
+.ps-node { flex: 1 1 130px; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 11px; border: 1px solid; border-radius: 11px; font-size: 0.82rem; font-weight: 700; line-height: 1.4; }
+.ps-node small { font-size: 0.7rem; font-weight: 600; line-height: 1.45; opacity: 0.85; }
+.ps-node.raw { border-color: #ead8c0; background: #fff8ed; color: var(--warn-ink); }
+.ps-node.check { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-ink); }
+.ps-node.state { border-color: var(--good-border); background: var(--good-soft); color: var(--good-ink); }
+.ps-arrow { display: grid; place-items: center; color: var(--text-3); font-size: 1.05rem; font-weight: 800; }
+.ps-note { margin: 8px 0 0; color: var(--text-2); font-size: 0.84rem; line-height: 1.7; }
+.ps-example-grid .ps-card pre { font-size: 0.79rem; }
+.ps-table-wrap { overflow-x: auto; }
+.ps-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.ps-table th { padding: 0 6px 6px; border-bottom: 1px solid var(--border); color: var(--text-3); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-align: left; text-transform: uppercase; }
+.ps-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); color: var(--text-2); vertical-align: top; }
+.ps-table tr:last-child td { border-bottom: 0; }
+.ps-table td:first-child { white-space: nowrap; }
+.ps-invalid { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--warn-border); border-radius: 14px; background: var(--warn-soft); color: var(--warn-ink); font-size: 0.84rem; line-height: 1.65; }
+.ps-invalid-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin: 8px 0 0; padding-left: 18px; }
+.ps-invalid code, .ps-invalid :not(pre) > code { border-color: rgba(122, 74, 0, 0.2); background: rgba(255, 255, 255, 0.45); color: inherit; }
+.ps-explainer :not(pre) > code { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .ps-grid, .ps-example-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ps-explainer { padding: 15px; border-radius: 16px; }
+  .ps-card { padding: 14px; }
+  .ps-arrow { transform: rotate(90deg); }
+  .ps-invalid-list { grid-template-columns: 1fr; }
+  .ps-role { max-width: 100%; }
+  .ps-not { white-space: normal; }
+}
 .today-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .status-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--warn-border); border-radius: 999px; background: var(--warn-soft); color: var(--warn-ink); font-size: 0.78rem; font-weight: 750; white-space: nowrap; }
 .today-progress-box { min-width: 240px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: #fff; box-shadow: var(--shadow-sm); }
@@ -550,6 +594,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
     <nav class="main-nav" aria-label="页面导航">
       <a href="#path">进度地图</a>
       <a href="#syntax">Python 语法</a>
+      <a href="#project-state">ProjectState</a>
       <a href="#today">今日 D2</a>
       <a href="#roadmap">4 周路线</a>
     </nav>
@@ -777,7 +822,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
         <span class="eyebrow">Python Bridge · 先补语法，再读代码</span>
         <h2 class="section-title" id="syntax-title">读代码前，先花 10 分钟对齐 Python 语法</h2>
         <p class="section-lead">你已经有 C++ / Qt / C# 的工程经验，不需要从头学 Python。下面按“读这份仓库会碰到什么”组织：每条都是 C++/C# 类比、最小代码、仓库位置和一个小练习。</p>
-        <p class="bridge-note"><strong>这次调整：</strong>之前直接给了成品代码。这一版把语法放在代码前，每个点都指向 <code>week1/</code> 的真实行号；先看懂语法，再回看当天代码。</p>
+        <p class="bridge-note"><strong>先厘清：</strong>这部分是“语法字典”，不是 D2 的主体任务。时间紧只看 ④ 列表与字典、⑪ 类与 Pydantic；其余遇到再查。之前直接给了成品代码，所以这里把语法前置，每个点都指向 <code>week1/</code> 的真实行号。</p>
       </div>
 
       <div class="syntax-intro">
@@ -1206,6 +1251,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
             <span class="eyebrow">Today · Day 2 · 第 1 周</span>
             <h2 class="section-title" id="today-title">把模型输出，变成可校验的项目状态</h2>
             <p class="section-lead">今天不学新框架。用 Pydantic 给“项目状态”定一份契约，让模型返回 JSON 后先过校验；校验失败就不写状态。先看语法区 <a href="#syntax">④ 列表与字典、⑪ 类与 Pydantic</a>，再开始下面的步骤。</p>
+            <p class="scope-note"><strong>D2 不维护多轮会话：</strong><code>messages</code> 只在 <code>request_state_json()</code> 中临时构造一次（<code>system</code> + <code>user</code>），不带历史、不追加 assistant、不落盘。今天的产出是经过校验的 <code>ProjectState</code>；多轮 <code>messages</code> 的维护是 D1 的内容，状态持久化在 D4。</p>
             <div class="today-meta">
               <span class="meta-pill"><strong>90 分钟</strong> · 6 步</span>
               <span class="meta-pill">前置：<strong>D1 已完成</strong></span>
@@ -1220,6 +1266,92 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
             </div>
             <p class="tp-note">勾选只保存在当前浏览器（localStorage），跨设备以 PROGRESS.md 为准。</p>
             <p class="today-complete" id="today-complete" hidden>6 步已全部勾选。记得填写笔记、更新 PROGRESS.md 并 push。</p>
+          </div>
+        </div>
+
+        <div class="ps-explainer" id="project-state" aria-labelledby="ps-title">
+          <div class="ps-top">
+            <div>
+              <span class="eyebrow">先看懂这个对象</span>
+              <h3 class="ps-title" id="ps-title">ProjectState 是什么？</h3>
+              <p class="ps-lead">它是“项目当前状态的一份结构化快照”，由你在代码里定义；模型返回的 JSON 只有通过它的校验，才会变成一个程序可信的 <code>ProjectState</code> 对象。</p>
+            </div>
+            <div class="ps-role" aria-label="ProjectState 不是什么">
+              <span class="ps-role-label">它不是什么</span>
+              <span class="ps-not">✕ 不是模型记忆</span>
+              <span class="ps-not">✕ 不是聊天 messages</span>
+              <span class="ps-not">✕ 不是数据库/已落盘状态</span>
+            </div>
+          </div>
+
+          <div class="ps-grid">
+            <div class="ps-card">
+              <h4>模型输出 → 校验 → ProjectState</h4>
+              <div class="ps-flow" aria-label="ProjectState 数据流">
+                <span class="ps-node raw">模型返回的 JSON 文本<small>不可信输入</small></span>
+                <span class="ps-arrow" aria-hidden="true">→</span>
+                <span class="ps-node check">parse_project_state()<small>Pydantic 校验字段、类型、枚举、未知字段</small></span>
+                <span class="ps-arrow" aria-hidden="true">→</span>
+                <span class="ps-node state">state: ProjectState<small>程序可信对象</small></span>
+              </div>
+              <p class="ps-note">类比 C# / C++：<code>record ProjectState</code> / DTO + JSON 反序列化 + 数据注解校验。区别是 Pydantic 在运行时真正执行校验，失败会抛 <code>ValidationError</code>。</p>
+              <p class="ps-note">在代码里：<code>state = ProjectState.model_validate_json(raw_text)</code>；之后用 <code>state.project_name</code>、<code>state.phase</code>、<code>state.blockers</code> 读取字段。</p>
+              <p class="ps-note"><strong>谁维护它？</strong>类定义由你写在 <code>week1/project_state.py</code>；每次模型调用生成一个新对象。发给模型的 <code>messages</code> 是“输入”，<code>ProjectState</code> 是从回答里提取出的“业务状态”，两者不是一回事。</p>
+            </div>
+            <div class="ps-card">
+              <h4>类定义：契约长这样</h4>
+              <pre><code>class ProjectState(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    project_name: str = Field(min_length=1)
+    phase: Literal["启动", "联调", "验收", "暂停"]
+    completed: list[str]
+    blockers: list[str]
+    next_steps: list[str]
+    open_questions: list[str]</code></pre>
+              <p class="ps-note"><code>ProjectState</code> 是“类 / 契约”，<code>state</code> 是按它创建出来的“对象 / 数据”，就像 C# 里 <code>class ProjectState</code> 和 <code>new ProjectState(...)</code> 的区别。</p>
+            </div>
+          </div>
+
+          <div class="ps-example-grid">
+            <div class="ps-card">
+              <h4>一份合法的 ProjectState 示例</h4>
+              <pre><code>{
+  "project_name": "Demo-Gateway",
+  "phase": "联调",
+  "completed": ["Modbus TCP 周期读取", "断线重连"],
+  "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
+  "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
+  "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+}</code></pre>
+              <p class="ps-note">注意：这是一份 JSON 数据；通过校验后，它在 Python 里变成带有类型和属性访问的 <code>ProjectState</code> 对象。</p>
+            </div>
+            <div class="ps-card">
+              <h4>字段是什么意思</h4>
+              <div class="ps-table-wrap">
+                <table class="ps-table">
+                  <thead><tr><th>字段</th><th>含义</th><th>约束</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>project_name</code></td><td>项目名称</td><td>非空字符串</td></tr>
+                    <tr><td><code>phase</code></td><td>当前阶段</td><td>只能是 启动 / 联调 / 验收 / 暂停</td></tr>
+                    <tr><td><code>completed</code></td><td>已完成事项</td><td>字符串数组</td></tr>
+                    <tr><td><code>blockers</code></td><td>当前阻塞</td><td>字符串数组</td></tr>
+                    <tr><td><code>next_steps</code></td><td>下一步行动</td><td>字符串数组</td></tr>
+                    <tr><td><code>open_questions</code></td><td>未确认 / 待核实信息</td><td>字符串数组；不知道的放这里</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ps-invalid">
+            <strong>校验失败会怎样？</strong> Pydantic 抛 <code>ValidationError</code>，程序打印字段级错误并退出，不会把“半成品”写入状态。
+            <ul class="ps-invalid-list">
+              <li><code>phase</code> 返回 <code>"联调中"</code>：不在枚举内，拒绝。</li>
+              <li>少了 <code>blockers</code>：必填字段缺失，拒绝。</li>
+              <li>多了 <code>"risk_level": "高"</code>：<code>extra="forbid"</code> 生效，拒绝。</li>
+              <li><code>project_name</code> 是空格字符串：<code>min_length=1</code>，拒绝。</li>
+            </ul>
           </div>
         </div>
 

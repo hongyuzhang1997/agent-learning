@@ -2,6 +2,88 @@
 
 > 保存于 2026-12-19，供回家后接续学习。开始前先执行 `git pull --ff-only`，确认 D2 文件已同步，再让导师读取 `CLAUDE.md` 和 `PROGRESS.md`。
 
+## 先厘清几个容易混淆的点
+
+### 1. D2 的主体不是 Python 语法
+
+Python 语法区是“读代码的辅助字典”，不是今天的交付物。时间紧时只看：
+
+- `list` / `dict`：`messages` 的数据结构；
+- `class` / Pydantic：`ProjectState` 的字段和校验。
+
+其余语法（f-string、`with`、`try/except` 等）遇到再查即可。
+
+### 2. D2 不维护多轮 messages
+
+```text
+D1 多轮对话：
+messages = [system] → append(user1) → API → append(assistant1) → append(user2) → API ...
+
+D2 结构化抽取：
+messages = [system, user]   （request_state_json 内部临时构造一次）
+→ API(response_format=json_object) → raw_text（JSON 字符串）
+→ parse_project_state(raw_text) → ProjectState
+```
+
+- `messages` 在 D2 的 `request_state_json()` 里是**局部临时变量**：每次调用重新构造，仅包含 `system` 和本次 `user` 更新；没有多轮，也不保存。
+- D2 真正要维护和约束的是 `ProjectState`（经过 Pydantic 校验的项目状态），不是聊天历史。
+- 多轮 `messages` 的维护（追加 user/assistant、失败时 pop 回滚）已经在 D1 的 `ask_model()` 里做过。
+- 持久化 `ProjectState` 到 JSON/SQLite 是 D4 的内容；D3 才会把工具调用结果加入消息流。
+
+### 3. ProjectState 到底是什么
+
+`ProjectState` 是你在 [week1/project_state.py](../week1/project_state.py) 里定义的 Pydantic 类，用来描述“一份合法的项目状态快照必须长什么样”。它有两个层面的含义：
+
+- **类 `ProjectState`**：契约 / 模板，规定字段、类型、枚举值，以及禁止额外字段；
+- **对象 `state = ProjectState.model_validate_json(raw_text)`**：按契约创建出来的具体数据，用 `state.phase`、`state.blockers` 等属性读取。
+
+类比 C# / C++：像 `record ProjectState` 或 DTO + JSON 反序列化 + 数据注解校验；区别是 Pydantic 在 Python 运行时真正执行校验，不通过就抛出 `ValidationError`。
+
+```text
+模型返回的 JSON 文本（不可信输入）
+→ parse_project_state(raw_text)
+→ Pydantic 校验：字段是否齐全、类型/枚举是否正确、有无未知字段
+→ state: ProjectState（程序可信对象）
+→ 读取 state.phase / state.blockers / ...
+```
+
+它**不是**：模型记忆、对话 `messages`、数据库记录。D2 只校验并打印；把状态写入 JSON/SQLite 是 D4 的内容。
+
+**字段含义**
+
+| 字段 | 类型 | 含义 | 合法示例 |
+| --- | --- | --- | --- |
+| `project_name` | 非空字符串 | 项目名称 | `"Demo-Gateway"` |
+| `phase` | 枚举 | 当前阶段 | `"启动" / "联调" / "验收" / "暂停"` |
+| `completed` | 字符串数组 | 已完成事项 | `["Modbus TCP 周期读取", "断线重连"]` |
+| `blockers` | 字符串数组 | 当前阻塞 | `["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"]` |
+| `next_steps` | 字符串数组 | 下一步行动 | `["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"]` |
+| `open_questions` | 字符串数组 | 未确认 / 待核实信息 | `["偶发读取超时的发生频率尚不清楚"]` |
+
+**一份合法的 ProjectState（JSON 表示）**
+
+```json
+{
+  "project_name": "Demo-Gateway",
+  "phase": "联调",
+  "completed": ["Modbus TCP 周期读取", "断线重连"],
+  "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
+  "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
+  "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+}
+```
+
+通过校验后，它在 Python 里变成 `ProjectState` 对象，可以写 `state.phase`、`state.blockers`，而不是用字典下标 `state["phase"]`。
+
+**校验失败的样子**
+
+- `phase` 为 `"联调中"`：不在枚举内 → `ValidationError`。
+- 缺少 `blockers`：必填字段缺失 → `ValidationError`。
+- 多出 `"risk_level": "高"`：`extra="forbid"` → `ValidationError`。
+- `project_name` 为 `"   "`：`min_length=1` → `ValidationError`。
+
+校验失败时程序打印字段级错误并退出，不会写入半成品状态。
+
 ## 当前状态
 
 - **当前周/天**：第 1 周 / D2（计划已保存，待执行）
