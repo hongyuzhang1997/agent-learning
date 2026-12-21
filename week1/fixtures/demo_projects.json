@@ -1,0 +1,10 @@
+{
+  "Demo-Gateway": {
+    "project_name": "Demo-Gateway",
+    "phase": "联调",
+    "completed": ["Modbus TCP 周期读取", "断线重连"],
+    "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
+    "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
+    "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+  }
+}
