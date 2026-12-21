@@ -1,0 +1,1781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Agent Learning 4 周学习计划：浅色阅读界面、连续进度轴与 Python 语法先修。">
+<title>Agent Learning · 4 周学习计划</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f5ef;
+  --page-deep: #f1eee6;
+  --surface: #ffffff;
+  --surface-soft: #fbfaf7;
+  --text: #1c2430;
+  --text-2: #5b6673;
+  --text-3: #7a8490;
+  --border: rgba(28, 36, 48, 0.11);
+  --border-strong: rgba(28, 36, 48, 0.18);
+  --accent: #257de0;
+  --accent-strong: #1b64be;
+  --accent-ink: #1757ac;
+  --accent-soft: #eaf3ff;
+  --accent-border: #b9d6fa;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e8f6ea;
+  --good-border: #a8d6ae;
+  --warn-ink: #7a4a00;
+  --warn-soft: #fff4df;
+  --warn-border: #f1d59f;
+  --code-bg: #f3f1ea;
+  --code-border: #e3ded1;
+  --code-text: #202833;
+  --shadow-sm: 0 1px 2px rgba(28, 36, 48, 0.04), 0 8px 24px rgba(28, 36, 48, 0.05);
+  --shadow-md: 0 2px 4px rgba(28, 36, 48, 0.04), 0 20px 50px rgba(28, 36, 48, 0.08);
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text);
+  background: linear-gradient(180deg, #fbfaf6 0, var(--page) 420px);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+a:hover { color: var(--accent-strong); }
+button { font: inherit; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: #cfe5ff; color: var(--text); }
+:focus-visible { outline: 3px solid rgba(37, 125, 224, 0.45); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: -60px; left: 16px; z-index: 200;
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--text); color: #fff; text-decoration: none; font-weight: 700;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; color: #fff; }
+.container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+
+/* Top bar */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px) saturate(1.25);
+}
+.header-inner { display: flex; align-items: center; gap: 22px; min-height: 64px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: -0.01em;
+  flex: 0 0 auto;
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 11px;
+  display: grid; place-items: center;
+  color: #fff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--accent), var(--accent-ink));
+  box-shadow: 0 6px 14px rgba(27, 100, 190, 0.22);
+}
+.main-nav { display: flex; align-items: center; gap: 2px; margin-left: 4px; min-width: 0; }
+.main-nav a {
+  padding: 8px 12px; border-radius: 999px;
+  color: var(--text-2); text-decoration: none; font-size: 0.88rem; font-weight: 650; white-space: nowrap;
+}
+.main-nav a:hover { color: var(--text); background: #f2efe7; }
+.header-progress {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 9px;
+  color: var(--text-2); text-decoration: none; font-size: 0.8rem; font-weight: 750; white-space: nowrap;
+}
+.header-progress:hover { color: var(--text); }
+.header-progress-bar {
+  display: block; width: 82px; height: 6px; border-radius: 999px;
+  background: #e7e4dc; overflow: hidden;
+}
+.header-progress-bar span { display: block; height: 100%; width: 5%; border-radius: inherit; background: var(--accent-strong); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: 999px;
+  border: 1px solid transparent; cursor: pointer; text-decoration: none;
+  font-size: 0.93rem; font-weight: 750;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { color: #fff; background: var(--accent-strong); box-shadow: 0 10px 22px rgba(27, 100, 190, 0.22); }
+.btn-primary:hover { color: #fff; background: var(--accent-ink); }
+.btn-secondary { color: var(--text); background: #fff; border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.btn-secondary:hover { color: var(--text); background: #fbfaf7; }
+
+/* Hero */
+.hero { position: relative; padding: 64px 0 44px; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(46% 60% at 82% 18%, rgba(37, 125, 224, 0.14), transparent 70%),
+    radial-gradient(38% 48% at 8% 12%, rgba(242, 166, 0, 0.13), transparent 72%),
+    radial-gradient(32% 42% at 55% 98%, rgba(0, 184, 148, 0.10), transparent 70%);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.32;
+  background-image: radial-gradient(rgba(28, 36, 48, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 68%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 68%);
+}
+.hero-grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(300px, 0.78fr);
+  gap: 48px; align-items: center;
+}
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px;
+  color: var(--accent-ink); background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--accent-border);
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.hero h1 {
+  margin: 20px 0 18px;
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  line-height: 1.14; letter-spacing: -0.035em; font-weight: 800;
+}
+.hl {
+  color: var(--accent-ink); padding: 0 0.06em;
+  background: linear-gradient(transparent 68%, #fbe4a8 68%);
+}
+.lead { margin: 0; max-width: 64ch; color: var(--text-2); font-size: clamp(1rem, 1.45vw, 1.1rem); line-height: 1.85; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.meta-pill {
+  padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.72);
+  color: var(--text-2); font-size: 0.8rem; font-weight: 650;
+}
+.meta-pill strong { color: var(--text); }
+.now-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 22px; padding: 10px 14px;
+  background: #fff; border: 1px solid var(--accent-border); border-radius: 14px;
+  box-shadow: var(--shadow-sm); color: var(--text-2); font-size: 0.88rem;
+}
+.now-pill strong { color: var(--text); }
+.pulse-dot {
+  width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(37, 125, 224, 0.45); animation: pulse 2.1s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 125, 224, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(37, 125, 224, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 125, 224, 0); }
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.progress-card {
+  position: relative; padding: 26px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
+  box-shadow: var(--shadow-md);
+}
+.pc-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  color: var(--text-2); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.pc-head span:last-child { color: var(--text-3); font-size: 0.76rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.pc-main { display: flex; align-items: center; gap: 22px; margin: 22px 0 20px; }
+.ring {
+  width: 124px; height: 124px; flex: 0 0 auto; border-radius: 50%;
+  display: grid; place-items: center;
+  background: conic-gradient(var(--accent-strong) calc(var(--p, 5) * 1%), #e8edf4 0);
+}
+.ring-inner {
+  width: 96px; height: 96px; border-radius: 50%; background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(28, 36, 48, 0.05);
+}
+.ring-value { font-size: 2rem; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.ring-unit { margin-top: 5px; color: var(--text-2); font-size: 0.72rem; }
+.pc-caption strong { display: block; margin-bottom: 4px; font-size: 1.04rem; }
+.pc-caption p { margin: 0; color: var(--text-2); font-size: 0.85rem; line-height: 1.6; }
+.pc-status { display: grid; gap: 9px; padding-top: 16px; border-top: 1px solid var(--border); }
+.pc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85rem; }
+.pc-row span:first-child { color: var(--text-2); }
+.pc-row strong { text-align: right; }
+.pc-row .good-text { color: var(--good-ink); }
+.pc-row .accent-text { color: var(--accent-ink); }
+.pc-foot {
+  display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 12px;
+  border-top: 1px solid var(--border); color: var(--text-2); font-size: 0.78rem;
+}
+
+/* Sections */
+.section { padding: 56px 0; }
+.section-head { max-width: 780px; margin-bottom: 26px; }
+.eyebrow {
+  display: inline-block; margin-bottom: 10px;
+  color: var(--accent-ink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.section-title { margin: 0 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.2; letter-spacing: -0.025em; }
+.section-lead { margin: 0; max-width: 68ch; color: var(--text-2); }
+
+/* Journey map */
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.week-col {
+  padding: 16px; background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-sm);
+}
+.week-col.current { border-color: var(--accent-border); box-shadow: 0 0 0 3px rgba(37, 125, 224, 0.08), var(--shadow-sm); }
+.week-col-head { position: relative; display: block; margin-bottom: 12px; }
+.week-kicker { display: block; margin-bottom: 3px; padding-right: 86px; color: var(--text-3); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.week-name { font-size: 0.94rem; font-weight: 750; line-height: 1.35; letter-spacing: -0.01em; }
+.week-count { position: absolute; top: -2px; right: 0; padding: 4px 8px; border-radius: 999px; background: #f3f0e8; color: var(--text-2); font-size: 0.7rem; font-weight: 750; white-space: nowrap; }
+.week-col.current .week-count { background: var(--accent-soft); color: var(--accent-ink); }
+.day-list { display: grid; gap: 5px; }
+.day-link {
+  display: flex; align-items: center; gap: 9px; padding: 8px;
+  color: var(--text); text-decoration: none; border: 1px solid transparent; border-radius: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.day-link:hover { background: #f8f6f0; }
+.day-dot {
+  width: 28px; height: 28px; flex: 0 0 auto; display: grid; place-items: center;
+  border: 1px solid #d4d9e0; border-radius: 50%; background: #fff;
+  color: var(--text-2); font-size: 0.66rem; font-weight: 800;
+}
+.day-copy { min-width: 0; display: flex; flex-direction: column; line-height: 1.28; }
+.day-id { color: var(--text-3); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.07em; }
+.day-name { overflow: hidden; color: var(--text); font-size: 0.8rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.day-link.done .day-dot { border-color: var(--good-border); background: var(--good-soft); color: var(--good-ink); }
+.day-link.done .day-id { color: var(--good-ink); }
+.day-link.current { border-color: var(--accent-border); background: var(--accent-soft); }
+.day-link.current .day-dot { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+.day-link.current .day-id { color: var(--accent-ink); }
+.day-link.upcoming .day-name { color: var(--text-2); font-weight: 600; }
+.path-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--text-2); font-size: 0.8rem; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-mark {
+  width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid; border-radius: 50%;
+  font-size: 0.62rem; font-weight: 800;
+}
+.legend-mark.done { border-color: var(--good-border); background: var(--good-soft); color: var(--good-ink); }
+.legend-mark.current { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+.legend-mark.upcoming { border-color: #d4d9e0; background: #fff; color: var(--text-2); }
+.path-note { color: var(--text-3); font-size: 0.78rem; }
+
+.chain-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px;
+  margin-top: 18px; padding: 18px 20px;
+  background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-sm);
+}
+.chain-copy { flex: 1 1 230px; }
+.chain-copy strong { display: block; margin-bottom: 2px; font-size: 0.9rem; }
+.chain-copy span { color: var(--text-2); font-size: 0.82rem; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chain-step {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 999px; background: #fbfaf7;
+  color: var(--text-2); font-size: 0.78rem; font-weight: 650; white-space: nowrap;
+}
+.chain-step.done { border-color: var(--good-border); background: var(--good-soft); color: var(--good-ink); }
+.chain-step.current { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-ink); }
+.chain-arrow { color: var(--text-3); font-size: 0.8rem; }
+
+/* Code & inline code */
+code { font-family: var(--font-mono); }
+:not(pre) > code {
+  padding: 1px 6px; border: 1px solid #e6e1d5; border-radius: 6px;
+  background: #f0ede4; color: #334155; font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 0; padding: 14px 16px; overflow-x: auto;
+  border: 1px solid var(--code-border); border-radius: 12px; background: var(--code-bg);
+  color: var(--code-text); font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.65; tab-size: 4;
+}
+pre code { font: inherit; }
+
+/* Syntax bridge */
+.syntax-band { background: linear-gradient(180deg, #f1f6fd 0%, #f6f4ed 100%); border-block: 1px solid #e2eaf4; }
+.bridge-note {
+  display: block; max-width: 780px;
+  margin: 16px 0 0; padding: 11px 14px;
+  border: 1px solid var(--warn-border); border-radius: 12px; background: var(--warn-soft); color: var(--warn-ink);
+  font-size: 0.85rem; line-height: 1.65;
+}
+.bridge-note strong { color: var(--warn-ink); }
+.syntax-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; margin-bottom: 22px; }
+.panel { min-width: 0; padding: 20px 22px; background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-sm); }
+.panel-title { margin: 0 0 12px; font-size: 1rem; }
+.reading-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: reading; }
+.reading-list li { position: relative; padding-left: 34px; color: var(--text-2); font-size: 0.87rem; line-height: 1.65; counter-increment: reading; }
+.reading-list li::before {
+  content: counter(reading); position: absolute; left: 0; top: 1px;
+  width: 24px; height: 24px; display: grid; place-items: center;
+  border: 1px solid var(--accent-border); border-radius: 50%; background: var(--accent-soft);
+  color: var(--accent-ink); font-size: 0.7rem; font-weight: 800;
+}
+.reading-list strong { color: var(--text); }
+.cheat-wrap { overflow-x: auto; }
+.cheat-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.cheat-table th { padding: 0 8px 8px; border-bottom: 1px solid var(--border); color: var(--text-3); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-align: left; text-transform: uppercase; }
+.cheat-table td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.cheat-table tr:last-child td { border-bottom: 0; }
+.cheat-table td:first-child { color: var(--text-2); font-weight: 650; white-space: nowrap; }
+.syntax-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 24px 0 14px; }
+.filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 7px 13px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text-2); font-size: 0.8rem; font-weight: 650; cursor: pointer; }
+.chip:hover { background: #f8f6f0; color: var(--text); }
+.chip[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: #fff; }
+.toolbar-actions { display: flex; gap: 4px; }
+.text-btn { padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--accent-ink); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.text-btn:hover { background: var(--accent-soft); }
+.syntax-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.syntax-card { overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-sm); }
+.syntax-card summary { display: flex; align-items: flex-start; gap: 11px; padding: 15px 16px; cursor: pointer; list-style: none; }
+.syntax-card summary::-webkit-details-marker { display: none; }
+.syntax-card summary:hover { background: #fcfbf8; }
+.topic-no {
+  width: 28px; height: 28px; flex: 0 0 auto; display: grid; place-items: center;
+  border: 1px solid var(--accent-border); border-radius: 9px; background: var(--accent-soft);
+  color: var(--accent-ink); font-size: 0.68rem; font-weight: 800;
+}
+.topic-head { flex: 1; min-width: 0; }
+.topic-title { display: block; font-size: 0.93rem; font-weight: 750; line-height: 1.45; }
+.topic-why { display: block; margin-top: 3px; color: var(--text-2); font-size: 0.79rem; line-height: 1.5; }
+.chevron { flex: 0 0 auto; margin-top: 3px; color: var(--text-3); font-size: 0.76rem; transition: transform 0.15s ease; }
+details[open] > summary .chevron { transform: rotate(180deg); }
+.syntax-body { display: grid; gap: 11px; padding: 0 16px 16px; }
+.syntax-body p { margin: 0; }
+.compare { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 10px; }
+.compare-col { min-width: 0; }
+.compare pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.compare-label { display: block; margin-bottom: 5px; color: var(--text-3); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.note-box { padding: 11px 12px; border: 1px solid var(--border); border-radius: 11px; background: #f8f6f1; color: var(--text-2); font-size: 0.82rem; line-height: 1.65; }
+.note-box p { margin: 0; }
+.ref-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-2); font-size: 0.78rem; }
+.ref-line strong { color: var(--text); }
+.file-chip { display: inline-block; padding: 2px 7px; border: 1px solid var(--border); border-radius: 6px; background: #fbfaf7; color: #475569; font-family: var(--font-mono); font-size: 0.73rem; }
+.callout { padding: 10px 12px; border-radius: 11px; font-size: 0.82rem; line-height: 1.65; }
+.callout strong { font-weight: 750; }
+.callout-pitfall { border: 1px solid var(--warn-border); background: var(--warn-soft); color: var(--warn-ink); }
+.callout-exercise { border: 1px solid var(--good-border); background: var(--good-soft); color: var(--good-ink); }
+.quiz-title { margin: 26px 0 0; font-size: 1.05rem; }
+.quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.quiz-card { padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.quiz-card summary { position: relative; display: block; padding-left: 29px; color: var(--text); font-size: 0.86rem; font-weight: 650; cursor: pointer; list-style: none; }
+.quiz-card summary::-webkit-details-marker { display: none; }
+.quiz-card summary::before { content: "?"; position: absolute; left: 0; top: 1px; width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); font-size: 0.7rem; font-weight: 800; }
+.quiz-card p { margin: 9px 0 0 29px; color: var(--text-2); font-size: 0.82rem; }
+
+/* Today */
+.today-section { padding: 56px 0; }
+.today-card { padding: 30px; background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%); border: 1px solid var(--accent-border); border-radius: 28px; box-shadow: var(--shadow-md); }
+.today-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.today-head-copy { max-width: 730px; min-width: 0; }
+.today-head .section-title { margin-bottom: 8px; }
+.today-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.status-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--warn-border); border-radius: 999px; background: var(--warn-soft); color: var(--warn-ink); font-size: 0.78rem; font-weight: 750; white-space: nowrap; }
+.today-progress-box { min-width: 240px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: #fff; box-shadow: var(--shadow-sm); }
+.tp-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: var(--text-2); font-size: 0.78rem; font-weight: 650; }
+.tp-top strong { color: var(--text); }
+.progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: #e9e6dd; }
+.progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-strong)); transition: width 0.25s ease; }
+.tp-note { margin: 8px 0 0; color: var(--text-3); font-size: 0.72rem; }
+.today-complete { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--good-border); border-radius: 11px; background: var(--good-soft); color: var(--good-ink); font-size: 0.84rem; font-weight: 650; }
+.step-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.step { display: flex; align-items: flex-start; gap: 14px; min-width: 0; padding: 18px 18px 18px 16px; border: 1px solid var(--border); border-radius: 18px; background: #fff; transition: border-color 0.15s ease, background 0.15s ease; }
+.step.is-done { border-color: var(--good-border); background: #f9fcf9; }
+.step-check { position: relative; flex: 0 0 auto; display: block; margin-top: 2px; cursor: pointer; }
+.step-check input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.check-box { width: 24px; height: 24px; display: grid; place-items: center; border: 1.5px solid #b8c1cc; border-radius: 8px; background: #fff; transition: background 0.15s ease, border-color 0.15s ease; }
+.step-check input:checked + .check-box { border-color: var(--good); background: var(--good); }
+.step-check input:checked + .check-box::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg) translate(-1px, -1px); }
+.step-check input:focus-visible + .check-box { outline: 3px solid rgba(37, 125, 224, 0.4); outline-offset: 2px; }
+.step-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 6px; }
+.time-badge { padding: 3px 8px; border-radius: 999px; background: #f2efe7; color: var(--text-2); font-size: 0.7rem; font-weight: 750; white-space: nowrap; }
+.step-title { margin: 0; font-size: 1rem; line-height: 1.45; }
+.step-desc { margin: 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.78; }
+.step-desc + .step-desc, .step-desc + .code-card, .step-desc + .output-sample { margin-top: 10px; }
+.code-card { max-width: 100%; margin-top: 10px; overflow: hidden; border: 1px solid var(--code-border); border-radius: 13px; background: var(--code-bg); }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px 7px 14px; border-bottom: 1px solid var(--code-border); background: #efede5; }
+.code-label { color: var(--text-2); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.copy-btn { padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-2); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+.copy-btn:hover { color: var(--text); background: #fbfaf7; }
+.copy-btn.copied { border-color: var(--good-border); background: var(--good-soft); color: var(--good-ink); }
+.code-card pre { border: 0; border-radius: 0; background: transparent; }
+.output-sample { margin-top: 10px; }
+.output-sample summary { color: var(--accent-ink); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.output-sample pre { margin-top: 8px; }
+.step-note { margin: 10px 0 0; color: var(--text-2); font-size: 0.8rem; }
+.today-subgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px; margin-top: 22px; }
+.subpanel { padding: 18px 20px; border: 1px solid var(--border); border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }
+.subpanel h3 { margin: 0 0 10px; font-size: 1rem; }
+.accept-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.accept-list li { position: relative; padding-left: 24px; color: var(--text-2); font-size: 0.84rem; line-height: 1.65; }
+.accept-list li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border: 1.5px solid var(--accent-border); border-radius: 4px; background: var(--accent-soft); }
+.concept-grid { display: grid; gap: 10px; }
+.concept-card { padding: 12px 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); }
+.concept-card strong { display: block; margin-bottom: 3px; font-size: 0.86rem; }
+.concept-card p { margin: 0; color: var(--text-2); font-size: 0.8rem; line-height: 1.6; }
+.today-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 0.8rem; }
+.today-actions a { font-weight: 700; }
+.reset-btn { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-2); font-size: 0.76rem; font-weight: 650; cursor: pointer; }
+.reset-btn:hover { color: var(--text); background: #fbfaf7; }
+
+/* Roadmap */
+.roadmap-week { margin-bottom: 18px; padding: 22px; border: 1px solid var(--border); border-radius: 22px; background: #fff; box-shadow: var(--shadow-sm); }
+.roadmap-week.current-week { border-color: var(--accent-border); box-shadow: 0 0 0 3px rgba(37, 125, 224, 0.07), var(--shadow-sm); }
+.rw-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.rw-title-wrap { display: flex; align-items: flex-start; gap: 12px; }
+.rw-number { width: 44px; height: 44px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 13px; background: var(--text); color: #fff; font-size: 0.78rem; font-weight: 800; line-height: 1.05; text-align: center; }
+.rw-number small { display: block; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.08em; opacity: 0.75; }
+.rw-title { margin: 0 0 4px; font-size: 1.15rem; line-height: 1.35; }
+.rw-goal { margin: 0; color: var(--text-2); font-size: 0.86rem; }
+.rw-status { flex: 0 0 auto; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fbfaf7; color: var(--text-2); font-size: 0.72rem; font-weight: 750; white-space: nowrap; }
+.roadmap-week.current-week .rw-status { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-ink); }
+.rw-accept { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin: 0 0 16px; padding: 10px 12px; border: 1px dashed #e1dccf; border-radius: 11px; background: #faf8f2; color: var(--text-2); font-size: 0.8rem; }
+.rw-accept strong { color: var(--text); }
+.day-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.day-card { display: flex; flex-direction: column; min-height: 100%; padding: 13px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-soft); scroll-margin-top: 92px; }
+.day-card.done { border-color: var(--good-border); background: #f8fcf8; }
+.day-card.current { border-color: var(--accent-border); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(37, 125, 224, 0.07); }
+.dc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.dc-day { color: var(--text-3); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; }
+.day-card.done .dc-day { color: var(--good-ink); }
+.day-card.current .dc-day { color: var(--accent-ink); }
+.dc-status { padding: 2px 7px; border-radius: 999px; background: #f1eee6; color: var(--text-2); font-size: 0.66rem; font-weight: 750; white-space: nowrap; }
+.day-card.done .dc-status { background: var(--good-soft); color: var(--good-ink); }
+.day-card.current .dc-status { border: 1px solid var(--accent-border); background: #fff; color: var(--accent-ink); }
+.dc-title { margin: 0 0 6px; font-size: 0.9rem; line-height: 1.4; }
+.dc-summary { margin: 0 0 8px; color: var(--text-2); font-size: 0.78rem; line-height: 1.6; }
+.dc-outcome { margin: auto 0 0; padding-top: 8px; border-top: 1px solid rgba(28, 36, 48, 0.07); color: var(--text-3); font-size: 0.7rem; line-height: 1.5; }
+.dc-link { display: inline-block; margin-top: 8px; color: var(--accent-ink); font-size: 0.76rem; font-weight: 700; text-decoration: none; }
+.dc-link:hover { text-decoration: underline; }
+
+/* Habits, footer */
+.habits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.habit-card { padding: 18px 20px; border: 1px solid var(--border); border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); }
+.habit-card h3 { margin: 0 0 6px; font-size: 0.95rem; }
+.habit-card p { margin: 0; color: var(--text-2); font-size: 0.84rem; line-height: 1.7; }
+.file-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.file-links a { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text-2); font-size: 0.78rem; font-weight: 650; text-decoration: none; }
+.file-links a:hover { color: var(--text); background: #fbfaf7; }
+.sync-note { margin-top: 16px; color: var(--text-2); font-size: 0.82rem; }
+.site-footer { padding: 26px 0 36px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 0.8rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.footer-inner a { font-weight: 650; }
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .progress-card { max-width: 560px; }
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .header-inner { flex-wrap: wrap; gap: 4px 14px; padding: 8px 0; }
+  .main-nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 2px; margin-left: 0; }
+  .header-progress { margin-left: auto; }
+  .hero { padding-top: 44px; }
+  .section { padding: 42px 0; }
+}
+@media (max-width: 560px) {
+  .container { width: min(1180px, calc(100% - 28px)); }
+  .journey { grid-template-columns: 1fr; }
+  .pc-main { gap: 16px; }
+  .ring { width: 108px; height: 108px; }
+  .ring-inner { width: 84px; height: 84px; }
+}
+@media (max-width: 1080px) {
+  .day-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .syntax-intro, .today-subgrid { grid-template-columns: minmax(0, 1fr); }
+  .habits-grid { grid-template-columns: minmax(0, 1fr); }
+  .quiz-grid { grid-template-columns: minmax(0, 1fr); }
+  .today-progress-box { width: 100%; max-width: 100%; }
+}
+@media (max-width: 760px) {
+  .syntax-grid { grid-template-columns: minmax(0, 1fr); }
+  .day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-card { padding: 20px 16px; border-radius: 22px; }
+  .roadmap-week { padding: 18px 14px; border-radius: 18px; }
+  .step { gap: 10px; padding: 14px 12px; }
+  .today-head { gap: 14px; }
+}
+@media (max-width: 560px) {
+  .hero h1 { font-size: clamp(1.55rem, 7.5vw, 2.2rem); letter-spacing: -0.02em; }
+  .compare { grid-template-columns: 1fr; }
+  .day-grid { grid-template-columns: 1fr; }
+  .chain-card { padding: 14px; }
+  .panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Agent Learning 学习计划首页">
+      <span class="brand-mark" aria-hidden="true">AL</span>
+      <span class="brand-name">Agent Learning</span>
+    </a>
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#path">进度地图</a>
+      <a href="#syntax">Python 语法</a>
+      <a href="#today">今日 D2</a>
+      <a href="#roadmap">4 周路线</a>
+    </nav>
+    <a class="header-progress" href="#path" aria-label="当前学习进度：已完成 1 / 20 天，D2 待执行">
+      <span>1 / 20 天</span>
+      <span class="header-progress-bar" aria-hidden="true"><span></span></span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">4-Week Multi-Agent Roadmap</span>
+        <h1>4 周，做出一个<span class="hl">能讲清楚</span>的<br>Multi-Agent 项目</h1>
+        <p class="lead">面向有 C++ / Qt / C# 经验的工程师。每天 90 分钟：先补 Python 语法，再手写最小闭环，最后用 LangGraph、RAG 和 FastAPI 做成可演示的项目。</p>
+        <div class="hero-meta" aria-label="计划概况">
+          <span class="meta-pill"><strong>第 1 周</strong> · D2 待执行</span>
+          <span class="meta-pill">每天 <strong>90 分钟</strong></span>
+          <span class="meta-pill"><strong>20</strong> 个学习日</span>
+          <span class="meta-pill">全部使用虚构数据</span>
+        </div>
+        <p class="now-pill"><span class="pulse-dot" aria-hidden="true"></span><span>当前：<strong>第 1 周 · D2 结构化输出</strong> — 计划已就绪，待你验收</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#today">继续今日 D2 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#syntax">先补 Python 语法</a>
+        </div>
+      </div>
+
+      <aside class="progress-card" aria-label="学习进度概览">
+        <div class="pc-head"><span>连续进度</span><span>以 PROGRESS.md 为准</span></div>
+        <div class="pc-main">
+          <div class="ring" style="--p: 5;" role="img" aria-label="已完成 1 / 20 天，约 5%">
+            <div class="ring-inner" aria-hidden="true">
+              <span class="ring-value">1</span>
+              <span class="ring-unit">/ 20 天</span>
+            </div>
+          </div>
+          <div class="pc-caption">
+            <strong>你已经把第一步跑通了</strong>
+            <p>D1 的多轮对话与真实 API 验证已完成。现在停在 D2，把模型输出变成可校验的状态。</p>
+          </div>
+        </div>
+        <div class="pc-status">
+          <div class="pc-row"><span>已完成</span><strong class="good-text">✓ D1 环境与多轮对话</strong></div>
+          <div class="pc-row"><span>当前</span><strong class="accent-text">◉ D2 结构化输出</strong></div>
+          <div class="pc-row"><span>下一站</span><strong>D3 Tool Calling</strong></div>
+        </div>
+        <div class="pc-foot"><span>本周 1 / 5 天</span><span>整体进度 5%</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="path" aria-labelledby="path-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Learning Path</span>
+        <h2 class="section-title" id="path-title">一条线看完 4 周，你在这里</h2>
+        <p class="section-lead">不再是一段段孤立的笔记。你已经完成 D1，现在做 D2，下一步是 D3。每天的产出，就是下一天的输入。</p>
+      </div>
+
+      <div class="journey">
+        <article class="week-col current">
+          <div class="week-col-head">
+            <div>
+              <span class="week-kicker">Week 01 · 进行中</span>
+              <div class="week-name">Python + LLM API 最小闭环</div>
+            </div>
+            <span class="week-count">1 / 5 完成</span>
+          </div>
+          <div class="day-list">
+            <a class="day-link done" href="#day-d1" aria-label="D1 环境与多轮对话，已完成">
+              <span class="day-dot" aria-hidden="true">✓</span>
+              <span class="day-copy"><span class="day-id">D1 · 已完成</span><span class="day-name">环境与多轮对话</span></span>
+            </a>
+            <a class="day-link current" href="#today" aria-label="D2 结构化输出，今天当前">
+              <span class="day-dot" aria-hidden="true">2</span>
+              <span class="day-copy"><span class="day-id">D2 · 今天</span><span class="day-name">结构化输出</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d3" aria-label="D3 Tool Calling，待学">
+              <span class="day-dot" aria-hidden="true">3</span>
+              <span class="day-copy"><span class="day-id">D3 · 待学</span><span class="day-name">Tool Calling</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d4" aria-label="D4 项目状态记录器，待学">
+              <span class="day-dot" aria-hidden="true">4</span>
+              <span class="day-copy"><span class="day-id">D4 · 待学</span><span class="day-name">项目状态记录器</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d5" aria-label="D5 闭环验收与复盘，待学">
+              <span class="day-dot" aria-hidden="true">5</span>
+              <span class="day-copy"><span class="day-id">D5 · 待学</span><span class="day-name">闭环验收与复盘</span></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="week-col">
+          <div class="week-col-head">
+            <div>
+              <span class="week-kicker">Week 02 · 待开始</span>
+              <div class="week-name">LangGraph / LangChain 基础</div>
+            </div>
+            <span class="week-count">0 / 5</span>
+          </div>
+          <div class="day-list">
+            <a class="day-link upcoming" href="#day-d6" aria-label="D6 框架 quickstart，待学">
+              <span class="day-dot" aria-hidden="true">6</span>
+              <span class="day-copy"><span class="day-id">D6 · 待学</span><span class="day-name">框架 quickstart</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d7" aria-label="D7 项目状态图，待学">
+              <span class="day-dot" aria-hidden="true">7</span>
+              <span class="day-copy"><span class="day-id">D7 · 待学</span><span class="day-name">项目状态图</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d8" aria-label="D8 条件边与流转日志，待学">
+              <span class="day-dot" aria-hidden="true">8</span>
+              <span class="day-copy"><span class="day-id">D8 · 待学</span><span class="day-name">条件边与流转日志</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d9" aria-label="D9 Supervisor + Workers，待学">
+              <span class="day-dot" aria-hidden="true">9</span>
+              <span class="day-copy"><span class="day-id">D9 · 待学</span><span class="day-name">Supervisor + Workers</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d10" aria-label="D10 架构图与周演示，待学">
+              <span class="day-dot" aria-hidden="true">10</span>
+              <span class="day-copy"><span class="day-id">D10 · 待学</span><span class="day-name">架构图与周演示</span></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="week-col">
+          <div class="week-col-head">
+            <div>
+              <span class="week-kicker">Week 03 · 待开始</span>
+              <div class="week-name">RAG + Tool + 工程化</div>
+            </div>
+            <span class="week-count">0 / 5</span>
+          </div>
+          <div class="day-list">
+            <a class="day-link upcoming" href="#day-d11" aria-label="D11 公开文档与向量库，待学">
+              <span class="day-dot" aria-hidden="true">11</span>
+              <span class="day-copy"><span class="day-id">D11 · 待学</span><span class="day-name">公开文档与向量库</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d12" aria-label="D12 RAG 检索闭环，待学">
+              <span class="day-dot" aria-hidden="true">12</span>
+              <span class="day-copy"><span class="day-id">D12 · 待学</span><span class="day-name">RAG 检索闭环</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d13" aria-label="D13 工具接入，待学">
+              <span class="day-dot" aria-hidden="true">13</span>
+              <span class="day-copy"><span class="day-id">D13 · 待学</span><span class="day-name">工具接入</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d14" aria-label="D14 FastAPI 服务，待学">
+              <span class="day-dot" aria-hidden="true">14</span>
+              <span class="day-copy"><span class="day-id">D14 · 待学</span><span class="day-name">FastAPI 服务</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d15" aria-label="D15 联调与小评测，待学">
+              <span class="day-dot" aria-hidden="true">15</span>
+              <span class="day-copy"><span class="day-id">D15 · 待学</span><span class="day-name">联调与小评测</span></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="week-col">
+          <div class="week-col-head">
+            <div>
+              <span class="week-kicker">Week 04 · 待开始</span>
+              <div class="week-name">项目包装 + 面试准备</div>
+            </div>
+            <span class="week-count">0 / 5</span>
+          </div>
+          <div class="day-list">
+            <a class="day-link upcoming" href="#day-d16" aria-label="D16 README 与架构图，待学">
+              <span class="day-dot" aria-hidden="true">16</span>
+              <span class="day-copy"><span class="day-id">D16 · 待学</span><span class="day-name">README 与架构图</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d17" aria-label="D17 简历项目描述，待学">
+              <span class="day-dot" aria-hidden="true">17</span>
+              <span class="day-copy"><span class="day-id">D17 · 待学</span><span class="day-name">简历项目描述</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d18" aria-label="D18 高频追问（上），待学">
+              <span class="day-dot" aria-hidden="true">18</span>
+              <span class="day-copy"><span class="day-id">D18 · 待学</span><span class="day-name">高频追问（上）</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d19" aria-label="D19 高频追问（下），待学">
+              <span class="day-dot" aria-hidden="true">19</span>
+              <span class="day-copy"><span class="day-id">D19 · 待学</span><span class="day-name">高频追问（下）</span></span>
+            </a>
+            <a class="day-link upcoming" href="#day-d20" aria-label="D20 模拟面试与演示，待学">
+              <span class="day-dot" aria-hidden="true">20</span>
+              <span class="day-copy"><span class="day-id">D20 · 待学</span><span class="day-name">模拟面试与演示</span></span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="path-foot">
+        <div class="legend" aria-label="状态图例">
+          <span class="legend-item"><span class="legend-mark done" aria-hidden="true">✓</span>已完成</span>
+          <span class="legend-item"><span class="legend-mark current" aria-hidden="true">2</span>当前</span>
+          <span class="legend-item"><span class="legend-mark upcoming" aria-hidden="true">3</span>待学</span>
+        </div>
+        <span class="path-note">状态依据 PROGRESS.md · 点击任意一天可跳转到对应说明</span>
+      </div>
+
+      <div class="chain-card">
+        <div class="chain-copy">
+          <strong>本周的连贯路径</strong>
+          <span>D1 的 <code>messages</code> 调用是 D2 的输入；D2 的 <code>ProjectState</code> 会成为 D3/D4 工具与状态的契约。</span>
+        </div>
+        <div class="chain" aria-label="第 1 周路径">
+          <span class="chain-step done">✓ D1 多轮对话</span>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <span class="chain-step current">◉ D2 结构化输出</span>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <span class="chain-step">D3 Tool Calling</span>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <span class="chain-step">D4 状态记录器</span>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <span class="chain-step">D5 验收</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section syntax-band" id="syntax" aria-labelledby="syntax-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Python Bridge · 先补语法，再读代码</span>
+        <h2 class="section-title" id="syntax-title">读代码前，先花 10 分钟对齐 Python 语法</h2>
+        <p class="section-lead">你已经有 C++ / Qt / C# 的工程经验，不需要从头学 Python。下面按“读这份仓库会碰到什么”组织：每条都是 C++/C# 类比、最小代码、仓库位置和一个小练习。</p>
+        <p class="bridge-note"><strong>这次调整：</strong>之前直接给了成品代码。这一版把语法放在代码前，每个点都指向 <code>week1/</code> 的真实行号；先看懂语法，再回看当天代码。</p>
+      </div>
+
+      <div class="syntax-intro">
+        <div class="panel">
+          <h3 class="panel-title">建议阅读顺序</h3>
+          <ol class="reading-list">
+            <li><strong>先看顶部和常量</strong>：<code>import ...</code>、<code>SYSTEM_PROMPT</code> 告诉你程序依赖什么、约束是什么。</li>
+            <li><strong>先找入口</strong>：找到 <code>if __name__ == "__main__":</code>，从 <code>main()</code> 顺着流程读。</li>
+            <li><strong>遇到 <code>def</code> 再跳进去</strong>：<code>required_env</code>、<code>ask_model</code>、<code>parse_project_state</code> 都是被调用的 helper。</li>
+            <li><strong>暂时跳过类型标注</strong>：先理清数据怎么流，再回看 <code>list[dict[str, str]]</code> 这类注解。</li>
+            <li><strong>用测试验证理解</strong>：运行 <code>python week1/test_project_state.py -v</code>，对照 6 个用例看契约如何生效。</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">C++ / C# → Python 速查</h3>
+          <div class="cheat-wrap">
+            <table class="cheat-table">
+              <thead><tr><th>概念</th><th>C++ / C#</th><th>Python</th></tr></thead>
+              <tbody>
+                <tr><td>代码块</td><td><code>{ }</code></td><td><code>:</code> + 4 个空格缩进</td></tr>
+                <tr><td>语句结尾</td><td><code>;</code></td><td>换行即可，无分号</td></tr>
+                <tr><td>布尔 / 空值</td><td><code>true / false / null</code></td><td><code>True / False / None</code></td></tr>
+                <tr><td>字符串插值</td><td><code>$"{x}"</code> / <code>std::format</code></td><td><code>f"{x}"</code></td></tr>
+                <tr><td>列表</td><td><code>List&lt;T&gt;</code> / <code>std::vector&lt;T&gt;</code></td><td><code>list[T]</code> / <code>[...]</code></td></tr>
+                <tr><td>字典</td><td><code>Dictionary&lt;K,V&gt;</code> / <code>std::map</code></td><td><code>dict[K,V]</code> / <code>{k: v}</code></td></tr>
+                <tr><td>函数</td><td><code>string Fn(int x)</code></td><td><code>def fn(x: int) -&gt; str:</code></td></tr>
+                <tr><td>异常</td><td><code>try / catch / throw</code></td><td><code>try / except / raise</code></td></tr>
+                <tr><td>资源释放</td><td><code>using</code> / RAII</td><td><code>with ... as ...:</code></td></tr>
+                <tr><td>数据模型</td><td><code>record</code> / class + 校验器</td><td>Pydantic <code>BaseModel</code></td></tr>
+                <tr><td>入口</td><td><code>static void Main()</code></td><td><code>if __name__ == "__main__":</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="syntax-toolbar" role="group" aria-label="语法主题筛选">
+        <div class="filter-group" role="group" aria-label="按分类筛选">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">全部 12 个</button>
+          <button type="button" class="chip" data-filter="basics" aria-pressed="false">基础语法</button>
+          <button type="button" class="chip" data-filter="flow" aria-pressed="false">数据与控制流</button>
+          <button type="button" class="chip" data-filter="engineering" aria-pressed="false">函数与工程</button>
+          <button type="button" class="chip" data-filter="model" aria-pressed="false">类与 Pydantic</button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="text-btn" id="expand-all">全部展开</button>
+          <button type="button" class="text-btn" id="collapse-all">全部收起</button>
+        </div>
+      </div>
+
+      <div class="syntax-grid" id="syntax-grid">
+        <details class="syntax-card" data-group="basics" open>
+          <summary>
+            <span class="topic-no">01</span>
+            <span class="topic-head"><span class="topic-title">缩进、冒号与注释</span><span class="topic-why">Python 用缩进划分代码块，不用花括号和分号。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p>这是最先要跨过的差异：Python 的代码块由冒号 + 统一缩进决定，缩进错了程序结构就错了。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>if (timeout &lt;= 0) { throw ...; }</code> 的大括号换成了 <code>:</code> 加 4 个空格。注释用 <code>#</code>；三引号字符串常用于文件或函数说明。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>if timeout &lt;= 0:
+    raise ValueError("timeout must be positive")
+
+# 单行注释
+SYSTEM_PROMPT = """多行说明写在三引号里。"""</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L68–L69</span><code>if timeout &lt;= 0:</code> 下面缩进的两行都属于它。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong>不要混用 Tab 和空格；复制代码时保持缩进，否则会报 <code>IndentationError</code>。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>在脑子里给 <code>required_env</code> 的 if 块补回花括号，看看对应哪几行。</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="basics">
+          <summary>
+            <span class="topic-no">02</span>
+            <span class="topic-head"><span class="topic-title">变量、动态类型与类型注解</span><span class="topic-why">变量不用声明类型；类型注解只是提示，Pydantic 才做运行时校验。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p>Python 变量可以指向任何对象；<code>name: str</code> 和 <code>-&gt; str</code> 主要给阅读者和 IDE 看，并不会在运行时阻止错误类型。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>string name = "x";</code> 变成 <code>name = "x"</code>；<code>List&lt;string&gt;</code> 写成 <code>list[str]</code>。把注解理解成“更强的注释”，真正的契约校验交给第 11 条的 Pydantic。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
+name: str = "Demo-Gateway"
+items: list[str] = ["已完成"]</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L67</span><code>float(...)</code> 把环境变量字符串转成数字；<span class="file-chip">week1/project_state.py · L17–L22</span> 才是运行时校验。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong><code>timeout: str = 30</code> 不会自动报错；类型检查器或 Pydantic 才会。别把注解当成编译器检查。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>如果把 <code>"30"</code> 改成 <code>"abc"</code>，哪一行会报错？为什么？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="basics">
+          <summary>
+            <span class="topic-no">03</span>
+            <span class="topic-head"><span class="topic-title">字符串与 f-string</span><span class="topic-why">路径、提示词、错误信息都用字符串；f-string 是最常用的插值方式。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p>单引号和双引号等价；三引号可以跨行。前缀 <code>f</code> 让花括号里的表达式被求值，类似 C# 的 <code>$""</code>。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p>C# <code>$"{name}"</code> 或 C++20 <code>std::format("{}", name)</code> → Python <code>f"{name}"</code>。忘记写 <code>f</code> 会原样输出 <code>{name}</code>。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>name = "Demo-Gateway"
+print(f"- 项目：{name}")
+
+SYSTEM_PROMPT = """你是工业软件项目状态抽取器。"""</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day02_structured.py · L25–L35</span> 多行系统提示词；<span class="file-chip">L106</span> f-string 输出。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong>Windows 路径含反斜杠时，用 <code>r"..."</code> 或 <code>Path</code>；不要把密钥插进打印或日志里。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>把 <code>print(f"- 项目：{state.project_name}")</code> 去掉 <code>f</code>，输出会变成什么？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="flow">
+          <summary>
+            <span class="topic-no">04</span>
+            <span class="topic-head"><span class="topic-title">列表与字典：<code>messages</code> 的数据结构</span><span class="topic-why">多轮上下文、模型响应、JSON 状态都是 list 与 dict 的嵌套。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p>这一条直接对应 D1 的核心：<code>messages</code> 是一个列表，列表里每个元素是一个字典。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>list</code> ≈ <code>List&lt;T&gt;</code> / <code>std::vector</code>；<code>dict</code> ≈ <code>Dictionary&lt;K,V&gt;</code>。区别是 Python 字面量很轻：<code>[...]</code> 是列表，<code>{"role": "user"}</code> 是字典，不需要先定义类。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>messages: list[dict[str, str]] = [
+    {"role": "system", "content": SYSTEM_PROMPT},
+]
+messages.append({"role": "user", "content": user_text})
+answer = response.choices[0].message.content</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L44、L50、L73–L75</span> 追加用户消息、取回答、初始化列表。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong>下标从 0 开始；<code>append()</code> 原地修改列表；字典里每个键值对用逗号分隔，最后一个元素后也可保留逗号。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>两轮对话结束后，<code>messages</code> 的长度是多少？按顺序写出每个元素的 <code>role</code>。</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="flow">
+          <summary>
+            <span class="topic-no">05</span>
+            <span class="topic-head"><span class="topic-title">函数：<code>def</code>、参数与返回值</span><span class="topic-why">程序用函数拆分“读配置、调用模型、校验”，参数和返回值比 C# 更灵活。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p><code>def</code> 定义函数，<code>return</code> 返回结果。调用时可以按位置传参，也可以像 C# 命名参数一样用 <code>name=value</code> 传参。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>string RequiredEnv(string name)</code> → <code>def required_env(name: str) -&gt; str:</code>。没有 <code>new</code>、没有分号；函数体全靠缩进。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>def required_env(name: str) -&gt; str:
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(f"缺少配置 {name}")
+    return value</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L25–L34</span> <code>required_env</code>；<span class="file-chip">L37–L59</span> <code>ask_model</code>。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong>默认参数不要用可变对象（例如 <code>= []</code>）；本仓库没有踩这个坑，但读别人代码时会遇到。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>从 <code>ask_model</code> 的签名里找出：有哪些参数、各自是什么类型、返回什么类型？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="flow">
+          <summary>
+            <span class="topic-no">06</span>
+            <span class="topic-head"><span class="topic-title"><code>if</code> / <code>while</code> / <code>for</code> / <code>in</code> 与真值</span><span class="topic-why">命令行循环、退出判断、校验分支都靠这些控制流。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p><code>while True</code> 配合 <code>break</code> / <code>continue</code> 很常见；<code>in</code> 用来判断成员，类似 C# 的 <code>Contains</code>，但写起来像自然语言。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>while (true) { ... }</code> → <code>while True:</code>；<code>if (!x) continue;</code> → <code>if not x: continue</code>。空字符串、空列表、<code>None</code>、<code>0</code> 在 if 里都按“假”处理。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>while True:
+    user_text = input("你&gt; ").strip()
+    if user_text.lower() in EXIT_COMMANDS:
+        break
+    if not user_text:
+        continue</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L84–L95</span> 输入循环；<span class="file-chip">L29</span> <code>if not value or value.startswith(...)</code>。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong><code>=</code> 是赋值，<code>==</code> 才是比较；<code>EXIT_COMMANDS</code> 是集合 <code>{"exit", "quit", "q"}</code>，不是列表。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>如果用户在提示符只敲回车，代码会走哪条分支？为什么不会调用模型？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="engineering">
+          <summary>
+            <span class="topic-no">07</span>
+            <span class="topic-head"><span class="topic-title"><code>import</code> 模块与依赖</span><span class="topic-why">看懂顶部导入了哪些能力，并区分标准库、第三方包和本地模块。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p><code>import json</code> 引入整个模块；<code>from pathlib import Path</code> 只取模块里的一个名字。可以类比 <code>#include</code> 或 C# 的 <code>using</code>。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>#include &lt;vector&gt;</code> / <code>using System.Text.Json;</code> → <code>import json</code> / <code>from pathlib import Path</code>。本地文件 <code>week1/project_state.py</code> 也可以直接按模块名导入。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+from openai import OpenAI, OpenAIError
+from project_state import ProjectState</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L8–L12</span>；<span class="file-chip">week1/day02_structured.py · L5–L14</span>。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong>第三方包要先在 <code>.venv</code> 里安装；<code>from __future__ import annotations</code> 是兼容性开关，初学时可以先忽略。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong><code>ValidationError</code> 来自哪个第三方包？<code>parse_project_state</code> 来自哪个本地文件？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="engineering">
+          <summary>
+            <span class="topic-no">08</span>
+            <span class="topic-head"><span class="topic-title"><code>try</code> / <code>except</code> / <code>raise</code> 异常</span><span class="topic-why">模型调用会失败、JSON 会不合法；失败不能静默，也不能写脏状态。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p>Python 的异常语法和 C# 很像：<code>try/except</code> 相当于 <code>try/catch</code>，<code>raise</code> 相当于 <code>throw</code>；<code>as exc</code> 把异常对象拿出来检查。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>catch (ValidationError ex)</code> → <code>except ValidationError as exc:</code>。可以一次捕获多个类型：<code>except (RuntimeError, ValueError) as exc:</code>。捕获后 <code>raise ... from exc</code> 保留因果链。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>try:
+    state = parse_project_state(raw_text)
+except ValidationError as exc:
+    print("校验失败，不写入状态", file=sys.stderr)
+    raise SystemExit(1) from exc</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day02_structured.py · L95–L101</span> 校验失败处理；<span class="file-chip">day01_chat.py · L97–L103</span> 调用失败处理。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong>不要随便写裸的 <code>except:</code> 把异常吞掉；<code>except Exception</code> 很宽，<code>ask_model</code> 里是为了先回滚再 <code>raise</code> 才这样写。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>为什么校验失败后要退出并拒绝写状态，而不是继续往下写？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="engineering">
+          <summary>
+            <span class="topic-no">09</span>
+            <span class="topic-head"><span class="topic-title"><code>with</code> 上下文管理器</span><span class="topic-why">保证客户端、文件等资源在离开代码块时被释放；测试断言也用它。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p><code>with ... as ...:</code> 在进入时初始化资源，退出代码块时自动清理，类似 C# 的 <code>using</code> 或 C++ 的 RAII。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>using var client = new OpenAI(...);</code> → <code>with OpenAI(...) as client:</code>。离开缩进块自动调用 <code>__exit__</code> 做清理。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>with OpenAI(api_key=api_key, base_url=base_url) as client:
+    raw_text = request_state_json(client, model, PROJECT_UPDATE)</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L77–L82</span>；<span class="file-chip">week1/day02_structured.py · L83–L88</span> 客户端创建。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong><code>with</code> 只适用于支持上下文协议的对象；离开块后不要再用 <code>client</code> 变量。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>测试代码里的 <code>with self.assertRaises(ValidationError):</code> 和 <code>with OpenAI(...)</code> 有什么共同点？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="engineering">
+          <summary>
+            <span class="topic-no">10</span>
+            <span class="topic-head"><span class="topic-title"><code>Path</code>、环境变量与程序入口</span><span class="topic-why">脚本能正确定位 .env、读取配置、直接执行，跨设备少踩坑。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p><code>Path</code> 像 C++17 的 <code>std::filesystem::path</code> 或 C# 的 <code>Path</code>；<code>__file__</code> 是当前脚本路径；<code>os.getenv</code> 读取环境变量。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>Path(__file__).resolve().parents[1]</code> 从 <code>week1/day01_chat.py</code> 回到仓库根目录；<code>/ ".env"</code> 相当于 <code>Path.Combine</code>。不要写死 <code>D:\WorkSpace\...</code>。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>ROOT_DIR = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT_DIR / ".env")
+
+value = os.getenv("LLM_MODEL", "").strip()
+
+if __name__ == "__main__":
+    main()</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L14–L15</span> 定位 .env；<span class="file-chip">L27</span> 读环境变量；<span class="file-chip">L108–L109</span> 入口。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong><code>load_dotenv</code> 只把 .env 读进当前进程环境；不要打印或提交密钥。被其它文件 <code>import</code> 时，<code>main()</code> 不会自动执行。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>如果直接写死当前电脑的绝对路径，换到家里电脑会发生什么？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="model">
+          <summary>
+            <span class="topic-no">11</span>
+            <span class="topic-head"><span class="topic-title">类、Pydantic 与字段校验</span><span class="topic-why">把“项目状态”变成唯一契约；类型注解在这里真正生效。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p>Pydantic 的 <code>BaseModel</code> 会根据类体里的类型注解创建字段，并在构造实例时做运行时校验。可以类比 C# 的 <code>record</code> 加数据注解/校验器。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p><code>class ProjectState(BaseModel):</code> 像继承基类；<code>Field(min_length=1)</code> 是约束；<code>Literal[...]</code> 像枚举；没有 <code>new</code>，而是调用 <code>model_validate_json()</code> 创建实例。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>class ProjectState(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    project_name: str = Field(min_length=1)
+    phase: Literal["启动", "联调", "验收", "暂停"]
+    completed: list[str]
+    blockers: list[str]
+
+state = ProjectState.model_validate_json(raw_text)</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/project_state.py · L9–L31</span>；<span class="file-chip">week1/test_project_state.py · L26–L56</span> 对应 6 个校验用例。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong><code>extra="forbid"</code> 会拒绝契约外字段；如果模型多返回 <code>risk_level</code>，校验会失败——这是故意的，避免契约悄悄漂移。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>用一句话解释 <code>extra="forbid"</code> 防止什么问题。如果允许未知字段，会在什么场景下更方便？</div>
+          </div>
+        </details>
+
+        <details class="syntax-card" data-group="engineering">
+          <summary>
+            <span class="topic-no">12</span>
+            <span class="topic-head"><span class="topic-title">测试：<code>unittest</code>、<code>self</code> 与断言</span><span class="topic-why">D2 有 6 个离线用例；看懂测试就明白契约怎么被执行。</span></span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="syntax-body">
+            <p>测试类继承 <code>unittest.TestCase</code>，以 <code>test_</code> 开头的方法会被自动发现。<code>self</code> 相当于 C# 的 <code>this</code>，但必须在参数里显式写出来。</p>
+            <div class="compare">
+              <div class="compare-col">
+                <span class="compare-label">C++ / C# 视角</span>
+                <div class="note-box"><p>NUnit / xUnit 的 <code>Assert.Throws&lt;ValidationError&gt;(() =&gt; ...)</code> → <code>with self.assertRaises(ValidationError):</code>。<code>{**VALID_PAYLOAD, "phase": "联调中"}</code> 是复制字典并覆盖一个键，类似 C# 的对象展开。</p></div>
+              </div>
+              <div class="compare-col">
+                <span class="compare-label">Python 写法</span>
+                <pre><code>class ProjectStateTests(unittest.TestCase):
+    def test_invalid_phase_is_rejected(self) -&gt; None:
+        payload = {**VALID_PAYLOAD, "phase": "联调中"}
+        with self.assertRaises(ValidationError):
+            parse_project_state(as_json(payload))</code></pre>
+              </div>
+            </div>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/test_project_state.py · L26–L60</span>；运行 <code>python week1/test_project_state.py -v</code> 查看 6 个用例名。</p>
+            <div class="callout callout-pitfall"><strong>易错点：</strong>方法名不是 <code>test_</code> 开头就不会被执行；断言里的表达式必须先被调用，<code>assertRaises</code> 才能捕获异常。</div>
+            <div class="callout callout-exercise"><strong>小练习：</strong>找出 <code>test_unknown_field_is_rejected</code> 对应哪一行，并解释它验证了契约的哪条规则。</div>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="quiz-title">读完自测：6 个问题</h3>
+      <div class="quiz-grid">
+        <details class="quiz-card">
+          <summary><code>messages = [{"role": "user", "content": "hi"}]</code> 里，<code>messages</code> 和元素分别是什么类型？</summary>
+          <p><code>messages</code> 是 <code>list</code>，每个元素是 <code>dict[str, str]</code>。可以类比 <code>List&lt;Dictionary&lt;string, string&gt;&gt;</code>。</p>
+        </details>
+        <details class="quiz-card">
+          <summary><code>def f(x: str) -&gt; str</code> 会在运行时拒绝传入整数吗？</summary>
+          <p>不会。类型注解只是提示，给 IDE 和阅读者看；运行时真正校验的是 Pydantic 的 <code>BaseModel</code> 或其它显式校验代码。</p>
+        </details>
+        <details class="quiz-card">
+          <summary><code>with OpenAI(...) as client:</code> 与 C# 的哪个语法最接近？</summary>
+          <p><code>using</code>（或 C++ 的 RAII）。退出代码块时自动清理资源。</p>
+        </details>
+        <details class="quiz-card">
+          <summary><code>except Exception:</code> 和只捕获 <code>ValidationError</code> 有什么区别？</summary>
+          <p>前者范围很宽，可能把编程错误也吞掉；通常只捕获预期异常。<code>ask_model</code> 里用宽捕获是为了回滚 <code>messages.pop()</code> 后再 <code>raise</code>。</p>
+        </details>
+        <details class="quiz-card">
+          <summary><code>ProjectState</code> 的 <code>extra="forbid"</code> 防止什么？</summary>
+          <p>防止模型输出契约外的字段被悄悄忽略，让契约漂移或坏数据进入状态。代价是新增字段时必须同步修改模型和提示词。</p>
+        </details>
+        <details class="quiz-card">
+          <summary>为什么把 <code>main()</code> 放在 <code>if __name__ == "__main__":</code> 里？</summary>
+          <p>只有直接运行脚本时才执行主流程；当文件被其它模块 <code>import</code> 时不会自动运行，方便测试和复用。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="today-section" id="today" aria-labelledby="today-title">
+    <div class="container">
+      <div class="today-card">
+        <div class="today-head">
+          <div class="today-head-copy">
+            <span class="eyebrow">Today · Day 2 · 第 1 周</span>
+            <h2 class="section-title" id="today-title">把模型输出，变成可校验的项目状态</h2>
+            <p class="section-lead">今天不学新框架。用 Pydantic 给“项目状态”定一份契约，让模型返回 JSON 后先过校验；校验失败就不写状态。先看语法区 <a href="#syntax">④ 列表与字典、⑪ 类与 Pydantic</a>，再开始下面的步骤。</p>
+            <div class="today-meta">
+              <span class="meta-pill"><strong>90 分钟</strong> · 6 步</span>
+              <span class="meta-pill">前置：<strong>D1 已完成</strong></span>
+              <span class="meta-pill">产出：<strong>ProjectState</strong> + 7 个离线测试</span>
+              <span class="status-badge"><span aria-hidden="true">◷</span> 计划已就绪 · 待验收</span>
+            </div>
+          </div>
+          <div class="today-progress-box" aria-label="今日步骤进度">
+            <div class="tp-top"><strong>今日进度</strong><span id="today-progress-text" aria-live="polite">0 / 6 步完成</span></div>
+            <div class="progress-track" id="today-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="今日步骤完成进度">
+              <div class="progress-fill" id="today-progress-fill"></div>
+            </div>
+            <p class="tp-note">勾选只保存在当前浏览器（localStorage），跨设备以 PROGRESS.md 为准。</p>
+            <p class="today-complete" id="today-complete" hidden>6 步已全部勾选。记得填写笔记、更新 PROGRESS.md 并 push。</p>
+          </div>
+        </div>
+
+        <ol class="step-list">
+          <li class="step">
+            <label class="step-check" title="标记这一步完成">
+              <input type="checkbox" class="step-check-input" data-step="d2-step-1" aria-label="标记步骤 1 完成：确认环境与同步">
+              <span class="check-box" aria-hidden="true"></span>
+            </label>
+            <div class="step-main">
+              <div class="step-top"><span class="time-badge">0–10 分钟</span><h3 class="step-title">确认环境与同步</h3></div>
+              <p class="step-desc">确认仓库与远程同步，进入隔离环境，补齐依赖，并检查 <code>.env</code> 没有被 Git 跟踪。</p>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-setup">复制</button></div>
+                <pre><code id="code-setup">cd /d/WorkSpace/agent-learning
+git pull --ff-only
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+python -m pip check
+git status --short</code></pre>
+              </div>
+              <p class="step-note">换电脑时先按 README 重建 <code>.venv</code> 和 <code>.env</code>；不要把密钥或虚拟环境放进 Git。</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <label class="step-check" title="标记这一步完成">
+              <input type="checkbox" class="step-check-input" data-step="d2-step-2" aria-label="标记步骤 2 完成：读懂契约并跑离线测试">
+              <span class="check-box" aria-hidden="true"></span>
+            </label>
+            <div class="step-main">
+              <div class="step-top"><span class="time-badge">10–25 分钟</span><h3 class="step-title">读懂契约并跑离线测试</h3></div>
+              <p class="step-desc">打开 <code>week1/project_state.py</code>，看 <code>ProjectState</code> 的字段、<code>Literal</code> 枚举和 <code>extra="forbid"</code>。先跑 6 个离线测试——这一步不需要真实 API。</p>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-unit-tests">复制</button></div>
+                <pre><code id="code-unit-tests">python week1/test_project_state.py -v</code></pre>
+              </div>
+              <p class="step-note">预期看到 <code>Ran 6 tests</code> 和 <code>OK</code>。重点看每个测试名：它们在验证“合法解析”以及“非法输入必须被拒绝”。</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <label class="step-check" title="标记这一步完成">
+              <input type="checkbox" class="step-check-input" data-step="d2-step-3" aria-label="标记步骤 3 完成：分清请求与校验">
+              <span class="check-box" aria-hidden="true"></span>
+            </label>
+            <div class="step-main">
+              <div class="step-top"><span class="time-badge">25–45 分钟</span><h3 class="step-title">分清“请求 JSON”与“校验契约”</h3></div>
+              <p class="step-desc">打开 <code>week1/day02_structured.py</code>：<code>request_state_json()</code> 只负责用 JSON 模式拿到一个字符串；<code>parse_project_state()</code> 才负责按字段校验。失败时打印字段级错误并退出，<strong>不写入任何状态</strong>。</p>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Python · 核心分离</span><button type="button" class="copy-btn" data-copy="code-request-validate">复制</button></div>
+                <pre><code id="code-request-validate">response = client.chat.completions.create(
+    model=model,
+    messages=messages,
+    response_format={"type": "json_object"},
+)
+state = parse_project_state(raw_text)</code></pre>
+              </div>
+              <p class="step-desc">想一想：JSON 模式保证语法能解析，但谁能保证 <code>phase</code> 只能是四个值、缺字段会报错、未知字段会被拒绝？——只有 Pydantic 这一层契约校验。</p>
+            </div>
+          </li>
+
+          <li class="step">
+            <label class="step-check" title="标记这一步完成">
+              <input type="checkbox" class="step-check-input" data-step="d2-step-4" aria-label="标记步骤 4 完成：运行真实调用">
+              <span class="check-box" aria-hidden="true"></span>
+            </label>
+            <div class="step-main">
+              <div class="step-top"><span class="time-badge">45–60 分钟</span><h3 class="step-title">运行真实调用，检查语义</h3></div>
+              <p class="step-desc">用本机 <code>.env</code> 真实调用一次。检查语义是否正确：<code>phase</code> 为“联调”；阻塞项包含“偶发读取超时”和缺少请求日志；<code>open_questions</code> 保留未知频率，没有编造设备事实。</p>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-run-day02">复制</button></div>
+                <pre><code id="code-run-day02">python week1/day02_structured.py</code></pre>
+              </div>
+              <details class="output-sample">
+                <summary>查看预期输出（示意，措辞可能略有差异）</summary>
+                <pre><code>{
+  "project_name": "Demo-Gateway",
+  "phase": "联调",
+  "completed": ["Modbus TCP 周期读取", "断线重连"],
+  "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
+  "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
+  "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+}</code></pre>
+              </details>
+            </div>
+          </li>
+
+          <li class="step">
+            <label class="step-check" title="标记这一步完成">
+              <input type="checkbox" class="step-check-input" data-step="d2-step-5" aria-label="标记步骤 5 完成：自己加第 7 个测试">
+              <span class="check-box" aria-hidden="true"></span>
+            </label>
+            <div class="step-main">
+              <div class="step-top"><span class="time-badge">60–75 分钟</span><h3 class="step-title">自己加第 7 个测试</h3></div>
+              <p class="step-desc">在 <code>week1/test_project_state.py</code> 的 <code>ProjectStateTests</code> 中新增 <code>test_empty_lists_are_valid</code>，验证四个列表为空数组时仍然合法。改完后重跑测试，应变成 <strong>7 个通过</strong>。</p>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Python · 增加到测试类中</span><button type="button" class="copy-btn" data-copy="code-add-test">复制</button></div>
+                <pre><code id="code-add-test">def test_empty_lists_are_valid(self) -&gt; None:
+    payload = {
+        **VALID_PAYLOAD,
+        "completed": [],
+        "blockers": [],
+        "next_steps": [],
+        "open_questions": [],
+    }
+    state = parse_project_state(as_json(payload))
+    self.assertEqual(state.blockers, [])</code></pre>
+              </div>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-run-tests">复制</button></div>
+                <pre><code id="code-run-tests">python week1/test_project_state.py -v</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <label class="step-check" title="标记这一步完成">
+              <input type="checkbox" class="step-check-input" data-step="d2-step-6" aria-label="标记步骤 6 完成：记录、提交、收工">
+              <span class="check-box" aria-hidden="true"></span>
+            </label>
+            <div class="step-main">
+              <div class="step-top"><span class="time-badge">75–90 分钟</span><h3 class="step-title">记录、提交、收工</h3></div>
+              <p class="step-desc">填写 <code>notes/week1-day02.md</code> 的实验记录并回答 3 个自检问题；更新 <code>PROGRESS.md</code>，提交并推送。90 分钟到点硬停，不要临时加 D3。</p>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-git">复制</button></div>
+                <pre><code id="code-git">git status --short
+git add .
+git commit -m "feat(week1): add validated structured output for day 2"
+git push</code></pre>
+              </div>
+              <p class="step-note">提交前确认 <code>git status --short</code> 中没有 <code>.env</code>。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="today-subgrid">
+          <div class="subpanel">
+            <h3>验收标准</h3>
+            <ul class="accept-list">
+              <li>离线测试全部通过：原有 6 个 + 你新增的 1 个。</li>
+              <li><code>python week1/day02_structured.py</code> 返回通过校验的 JSON，<code>phase</code> 为“联调”。</li>
+              <li><code>blockers</code> 包含“偶发读取超时”和缺少请求日志。</li>
+              <li><code>open_questions</code> 保留未知信息，没有新增虚构设备事实。</li>
+              <li>能解释：为什么 JSON 模式不能替代 Pydantic 校验。</li>
+              <li>能解释：校验失败时为什么不能写入部分状态。</li>
+              <li><code>git status --short</code> 中没有 <code>.env</code>。</li>
+            </ul>
+          </div>
+          <div class="subpanel">
+            <h3>今日 3 个概念</h3>
+            <div class="concept-grid">
+              <div class="concept-card"><strong>1 · JSON 模式 ≠ 结构正确</strong><p>JSON 可解析不等于字段、类型、枚举和业务含义符合约定；契约由 Pydantic 执行。</p></div>
+              <div class="concept-card"><strong>2 · 模型输出是不可信输入</strong><p>先校验，再写入状态；校验失败必须 fail closed，不留下半成品数据。</p></div>
+              <div class="concept-card"><strong>3 · 契约优先</strong><p><code>ProjectState</code> 同时约束提示词、代码和测试；未知信息放进 <code>open_questions</code>，不要让模型猜。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="today-actions">
+          <span>完整 Markdown 计划：<a href="notes/week1-day02.md">notes/week1-day02.md</a> · 语法不熟先回看 <a href="#syntax">Python 语法先修</a></span>
+          <button type="button" class="reset-btn" id="reset-progress">重置今日勾选</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">4-Week Roadmap</span>
+        <h2 class="section-title" id="roadmap-title">4 周路线总览：每天一个可验收产物</h2>
+        <p class="section-lead">每周 5 个主任务日，另有 2 天用于补漏、重做和休息。先跑通闭环，再上框架；所有示例只用虚构数据。</p>
+      </div>
+
+      <article class="roadmap-week current-week" aria-labelledby="week1-title">
+        <div class="rw-head">
+          <div class="rw-title-wrap">
+            <span class="rw-number" aria-hidden="true"><small>WEEK</small>01</span>
+            <div>
+              <h3 class="rw-title" id="week1-title">第 1 周 · Python + LLM API 最小闭环</h3>
+              <p class="rw-goal">能用 Python 调用 OpenAI 兼容 API，完成多轮对话、结构化输出和 tool calling，并做出项目状态记录器。</p>
+            </div>
+          </div>
+          <span class="rw-status">进行中 · 1 / 5 完成</span>
+        </div>
+        <p class="rw-accept"><strong>周验收</strong> 命令行可运行，能展示主脑状态和子任务结果；密钥不入库，能解释消息列表与工具调用链路。</p>
+        <div class="day-grid">
+          <article class="day-card done" id="day-d1">
+            <div class="dc-top"><span class="dc-day">DAY 01</span><span class="dc-status">✓ 已完成</span></div>
+            <h4 class="dc-title">环境与多轮对话</h4>
+            <p class="dc-summary">venv、依赖、.env、单次请求、messages 多轮上下文、超时与异常；真实 API 已验证。</p>
+            <p class="dc-outcome">前置：无<br>产出：day01_chat.py · week1-day01.md</p>
+            <a class="dc-link" href="notes/week1-day01.md">查看 D1 笔记 →</a>
+          </article>
+          <article class="day-card current" id="day-d2">
+            <div class="dc-top"><span class="dc-day">DAY 02</span><span class="dc-status">◉ 今天</span></div>
+            <h4 class="dc-title">结构化输出</h4>
+            <p class="dc-summary">用 Pydantic 定义 <code>ProjectState</code>；模型返回 JSON，校验失败不写状态。计划已就绪，待验收。</p>
+            <p class="dc-outcome">前置：D1 messages 调用<br>产出：project_state.py · 7 个测试</p>
+            <a class="dc-link" href="#today">回到今日任务 ↑</a>
+          </article>
+          <article class="day-card upcoming" id="day-d3">
+            <div class="dc-top"><span class="dc-day">DAY 03</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">Tool Calling</h4>
+            <p class="dc-summary">至少两个工具：查询虚构项目状态、写入受控本地文件；理解 tool_calls 调用回路。</p>
+            <p class="dc-outcome">前置：D2 ProjectState<br>产出：2 个工具 + 调用链路</p>
+          </article>
+          <article class="day-card upcoming" id="day-d4">
+            <div class="dc-top"><span class="dc-day">DAY 04</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">项目状态记录器</h4>
+            <p class="dc-summary">主脚本把主脑状态保存到本地 JSON/SQLite，子任务执行后写回结果。</p>
+            <p class="dc-outcome">前置：D3 工具调用<br>产出：可持久化的状态记录器</p>
+          </article>
+          <article class="day-card upcoming" id="day-d5">
+            <div class="dc-top"><span class="dc-day">DAY 05</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">闭环验收与复盘</h4>
+            <p class="dc-summary">命令行演示“主脑状态 + 子任务结果”，补测试、错误处理和本周笔记。</p>
+            <p class="dc-outcome">前置：D1–D4<br>产出：第 1 周可运行闭环 + 复盘</p>
+          </article>
+        </div>
+      </article>
+
+      <article class="roadmap-week" aria-labelledby="week2-title">
+        <div class="rw-head">
+          <div class="rw-title-wrap">
+            <span class="rw-number" aria-hidden="true"><small>WEEK</small>02</span>
+            <div>
+              <h3 class="rw-title" id="week2-title">第 2 周 · LangGraph / LangChain 基础</h3>
+              <p class="rw-goal">把手写编排改写成显式状态图，实现 Supervisor + 2 个 Worker 的最小多 Agent。</p>
+            </div>
+          </div>
+          <span class="rw-status">待开始 · 0 / 5</span>
+        </div>
+        <p class="rw-accept"><strong>周验收</strong> 代码可运行，架构图与实际节点一致，日志能看到状态流转。</p>
+        <div class="day-grid">
+          <article class="day-card upcoming" id="day-d6">
+            <div class="dc-top"><span class="dc-day">DAY 06</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">框架 quickstart</h4>
+            <p class="dc-summary">安装 langgraph / langchain，跑通官方最小示例，理解 State、Node、Edge。</p>
+            <p class="dc-outcome">前置：第 1 周闭环<br>产出：最小示例 + 术语笔记</p>
+          </article>
+          <article class="day-card upcoming" id="day-d7">
+            <div class="dc-top"><span class="dc-day">DAY 07</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">项目状态图</h4>
+            <p class="dc-summary">State 包含项目目标、当前阶段、子任务结果；实现规划、执行、汇总节点。</p>
+            <p class="dc-outcome">前置：D6 框架基础<br>产出：可运行的 StateGraph 草图</p>
+          </article>
+          <article class="day-card upcoming" id="day-d8">
+            <div class="dc-top"><span class="dc-day">DAY 08</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">条件边与流转日志</h4>
+            <p class="dc-summary">根据执行结果决定继续、重试或结束，日志能显示状态变化。</p>
+            <p class="dc-outcome">前置：D7 状态图<br>产出：条件边 + 流转日志</p>
+          </article>
+          <article class="day-card upcoming" id="day-d9">
+            <div class="dc-top"><span class="dc-day">DAY 09</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">Supervisor + Workers</h4>
+            <p class="dc-summary">Supervisor 拆任务；Worker A 生成方案/代码，Worker B 校验/总结。</p>
+            <p class="dc-outcome">前置：D8 条件边<br>产出：1 个 Supervisor + 2 个 Worker</p>
+          </article>
+          <article class="day-card upcoming" id="day-d10">
+            <div class="dc-top"><span class="dc-day">DAY 10</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">架构图与周演示</h4>
+            <p class="dc-summary">画出 StateGraph，准备示例输入输出，讲清状态如何合并。</p>
+            <p class="dc-outcome">前置：D9 多 Agent<br>产出：架构图 + 周演示</p>
+          </article>
+        </div>
+      </article>
+
+      <article class="roadmap-week" aria-labelledby="week3-title">
+        <div class="rw-head">
+          <div class="rw-title-wrap">
+            <span class="rw-number" aria-hidden="true"><small>WEEK</small>03</span>
+            <div>
+              <h3 class="rw-title" id="week3-title">第 3 周 · RAG + Tool + 工程化</h3>
+              <p class="rw-goal">让 Agent 能查本地公开知识库、调用受控工具，并通过 FastAPI 提供服务。</p>
+            </div>
+          </div>
+          <span class="rw-status">待开始 · 0 / 5</span>
+        </div>
+        <p class="rw-accept"><strong>周验收</strong> HTTP 可调用 Agent；能回答文档内问题并给出来源；能通过工具修改本地合成数据。</p>
+        <div class="day-grid">
+          <article class="day-card upcoming" id="day-d11">
+            <div class="dc-top"><span class="dc-day">DAY 11</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">公开文档与向量库</h4>
+            <p class="dc-summary">准备 20–50 篇公开技术文档，用 Chroma 或 FAISS 完成 embedding 与入库。</p>
+            <p class="dc-outcome">前置：第 2 周项目<br>产出：本地向量库</p>
+          </article>
+          <article class="day-card upcoming" id="day-d12">
+            <div class="dc-top"><span class="dc-day">DAY 12</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">RAG 检索闭环</h4>
+            <p class="dc-summary">检索、拼接上下文、生成答案并返回引用来源；记录召回是否命中。</p>
+            <p class="dc-outcome">前置：D11 向量库<br>产出：带引用的 RAG 闭环</p>
+          </article>
+          <article class="day-card upcoming" id="day-d13">
+            <div class="dc-top"><span class="dc-day">DAY 13</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">工具接入</h4>
+            <p class="dc-summary">引入文件读写、HTTP API、SQLite 查询中的 2–3 个，并加路径/参数限制。</p>
+            <p class="dc-outcome">前置：D12 RAG<br>产出：受控工具集</p>
+          </article>
+          <article class="day-card upcoming" id="day-d14">
+            <div class="dc-top"><span class="dc-day">DAY 14</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">FastAPI 服务</h4>
+            <p class="dc-summary">提供 <code>/chat</code>，加入请求模型、日志、错误处理和超时控制。</p>
+            <p class="dc-outcome">前置：D13 工具<br>产出：HTTP 可调用的 FastAPI 服务</p>
+          </article>
+          <article class="day-card upcoming" id="day-d15">
+            <div class="dc-top"><span class="dc-day">DAY 15</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">联调与小评测</h4>
+            <p class="dc-summary">验证文档内问题、工具修改本地数据、异常输入和超时，整理失败案例。</p>
+            <p class="dc-outcome">前置：D14 服务<br>产出：联调记录 + 小评测</p>
+          </article>
+        </div>
+      </article>
+
+      <article class="roadmap-week" aria-labelledby="week4-title">
+        <div class="rw-head">
+          <div class="rw-title-wrap">
+            <span class="rw-number" aria-hidden="true"><small>WEEK</small>04</span>
+            <div>
+              <h3 class="rw-title" id="week4-title">第 4 周 · 项目包装 + 面试准备</h3>
+              <p class="rw-goal">形成可演示、可阅读、可讲述的完整项目，不堆无关功能。</p>
+            </div>
+          </div>
+          <span class="rw-status">待开始 · 0 / 5</span>
+        </div>
+        <p class="rw-accept"><strong>周验收</strong> 能演示，能讲清“为什么这样设计、失败怎么办、如何验证效果”，不把 AI 生成的细节冒充自己的底层理解。</p>
+        <div class="day-grid">
+          <article class="day-card upcoming" id="day-d16">
+            <div class="dc-top"><span class="dc-day">DAY 16</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">README 与架构图</h4>
+            <p class="dc-summary">整理背景、架构、目录、启动命令、示例输入输出与安全边界。</p>
+            <p class="dc-outcome">前置：第 3 周服务<br>产出：可读、可演示的项目入口</p>
+          </article>
+          <article class="day-card upcoming" id="day-d17">
+            <div class="dc-top"><span class="dc-day">DAY 17</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">简历项目描述</h4>
+            <p class="dc-summary">写背景、角色、技术栈、成果、难点；只写能演示和解释的内容。</p>
+            <p class="dc-outcome">前置：D16 README<br>产出：简历项目段落</p>
+          </article>
+          <article class="day-card upcoming" id="day-d18">
+            <div class="dc-top"><span class="dc-day">DAY 18</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">高频追问（上）</h4>
+            <p class="dc-summary">StateGraph 流转、上下文截断/摘要、RAG 召回优化、防止死循环和乱调工具。</p>
+            <p class="dc-outcome">前置：项目主体完成<br>产出：问答提纲（上）</p>
+          </article>
+          <article class="day-card upcoming" id="day-d19">
+            <div class="dc-top"><span class="dc-day">DAY 19</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">高频追问（下）</h4>
+            <p class="dc-summary">多 Agent 状态覆盖、幂等与并发、评测集、成本/时延和失败恢复。</p>
+            <p class="dc-outcome">前置：D18 上篇<br>产出：问答提纲（下）+ 评测清单</p>
+          </article>
+          <article class="day-card upcoming" id="day-d20">
+            <div class="dc-top"><span class="dc-day">DAY 20</span><span class="dc-status">○ 待学</span></div>
+            <h4 class="dc-title">模拟面试与演示</h4>
+            <p class="dc-summary">录 3 分钟 demo 或写清运行命令，完成一次 15 分钟项目讲解。</p>
+            <p class="dc-outcome">前置：D1–D19<br>产出：可演示 demo + 模拟面试</p>
+          </article>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="habits" aria-labelledby="habits-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How To Use</span>
+        <h2 class="section-title" id="habits-title">让这份计划真的用起来</h2>
+        <p class="section-lead">每天打开这一页，先看顶部进度与今日 D2，再按步骤执行；卡在语法时回到“Python 语法先修”，不要把时间花在反复切换工具上。</p>
+      </div>
+      <div class="habits-grid">
+        <article class="habit-card">
+          <h3>先语法，后代码</h3>
+          <p>每个新语法点先看 C++/C# 类比和最小片段，再回看仓库行号。看不懂的实现，不要假装看懂。</p>
+        </article>
+        <article class="habit-card">
+          <h3>每天只推进一个闭环</h3>
+          <p>90 分钟到点硬停。先做到“能运行 + 能验收”，再考虑优化和扩展；不提前学 D3 或 LangGraph。</p>
+        </article>
+        <article class="habit-card">
+          <h3>只放虚构数据与公开资料</h3>
+          <p>不放公司源码、内部文档、客户数据或真实密钥。模型调用和学习计划中的示例都使用 Demo-Gateway 等虚构信息。</p>
+        </article>
+      </div>
+      <div class="file-links" aria-label="仓库文件入口">
+        <a href="README.md">README.md</a>
+        <a href="LEARNING_PLAN.md">LEARNING_PLAN.md</a>
+        <a href="PROGRESS.md">PROGRESS.md</a>
+        <a href="notes/week1-day01.md">notes/week1-day01.md</a>
+        <a href="notes/week1-day02.md">notes/week1-day02.md</a>
+        <a href="week1/day01_chat.py">week1/day01_chat.py</a>
+        <a href="week1/day02_structured.py">week1/day02_structured.py</a>
+      </div>
+      <p class="sync-note"><strong>同步说明：</strong>学习进度以 <code>PROGRESS.md</code> 为准；本页只做展示和本地打卡，不会自动修改仓库。勾选状态仅保存在当前浏览器（localStorage）；换电脑前先 <code>git pull --ff-only</code>，再把本地进度写回 <code>PROGRESS.md</code>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Agent Learning · 4 周学习计划 · 更新于 2026-12-21 · 单文件离线页面</span>
+    <span><a href="#top">回到顶部 ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const STORE_KEY = "agent-learning-plan:checklist:v1";
+  const boxes = Array.from(document.querySelectorAll(".step-check-input"));
+  const total = boxes.length;
+  const progressText = document.getElementById("today-progress-text");
+  const progressFill = document.getElementById("today-progress-fill");
+  const progressTrack = document.getElementById("today-progress-track");
+  const completeNote = document.getElementById("today-complete");
+  const resetBtn = document.getElementById("reset-progress");
+  let saved = {};
+
+  try {
+    const raw = window.localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
+    }
+  } catch (error) {
+    saved = {};
+  }
+
+  const persist = () => {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(saved));
+    } catch (error) {
+      /* localStorage may be unavailable for local files in some browsers. */
+    }
+  };
+
+  function render() {
+    let done = 0;
+    boxes.forEach((box) => {
+      const id = box.dataset.step;
+      const checked = Boolean(saved[id]);
+      box.checked = checked;
+      const step = box.closest(".step");
+      if (step) step.classList.toggle("is-done", checked);
+      if (checked) done += 1;
+    });
+    if (progressText) progressText.textContent = `${done} / ${total} 步完成`;
+    if (progressFill) progressFill.style.width = total ? `${(done / total) * 100}%` : "0%";
+    if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(done));
+    if (completeNote) completeNote.hidden = !(total > 0 && done === total);
+  }
+
+  boxes.forEach((box) => {
+    box.addEventListener("change", () => {
+      saved[box.dataset.step] = box.checked;
+      persist();
+      render();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      if (window.confirm("确定清空今天已勾选的步骤吗？")) {
+        saved = {};
+        persist();
+        render();
+      }
+    });
+  }
+
+  render();
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return "copied";
+      } catch (error) {
+        /* Fall through to the textarea fallback. */
+      }
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.setAttribute("aria-label", "复制失败时的命令文本，请按 Ctrl+C 复制");
+    textarea.style.position = "fixed";
+    textarea.style.left = "50%";
+    textarea.style.top = "12%";
+    textarea.style.transform = "translateX(-50%)";
+    textarea.style.width = "min(86vw, 560px)";
+    textarea.style.height = "140px";
+    textarea.style.opacity = "0";
+    textarea.style.zIndex = "999";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    if (copied) {
+      textarea.remove();
+      return "copied";
+    }
+    /* Leave the text selected and visible so the user can press Ctrl+C. */
+    textarea.style.opacity = "1";
+    textarea.style.padding = "10px";
+    textarea.style.border = "1px solid var(--accent-border)";
+    textarea.style.borderRadius = "10px";
+    textarea.style.background = "#fff";
+    textarea.style.color = "var(--text)";
+    textarea.style.fontFamily = "var(--font-mono)";
+    textarea.select();
+    window.setTimeout(() => textarea.remove(), 8000);
+    return "selected";
+  }
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.getAttribute("data-copy"));
+      if (!target) return;
+      const original = btn.textContent;
+      const result = await copyText(target.innerText);
+      btn.textContent = result === "copied" ? "已复制" : "已选中，按 Ctrl+C";
+      btn.classList.add("copied");
+      window.setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove("copied");
+      }, result === "copied" ? 1600 : 5000);
+    });
+  });
+
+  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+  const cards = Array.from(document.querySelectorAll(".syntax-card"));
+
+  function applyFilter(filter) {
+    filterButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter)));
+    cards.forEach((card) => {
+      card.hidden = !(filter === "all" || card.dataset.group === filter);
+    });
+  }
+
+  filterButtons.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
+
+  const expandAll = document.getElementById("expand-all");
+  const collapseAll = document.getElementById("collapse-all");
+  if (expandAll) {
+    expandAll.addEventListener("click", () => {
+      cards.forEach((card) => { if (!card.hidden) card.open = true; });
+    });
+  }
+  if (collapseAll) {
+    collapseAll.addEventListener("click", () => cards.forEach((card) => { card.open = false; }));
+  }
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 工业软件工程师的 Agent 学习与项目实验仓库。所有示例均使用公开资料和虚构数据，不包含公司源码、内部文档、客户数据或真实密钥。
 
+> **可视化学习计划**：用浏览器直接打开 [learning-plan.html](learning-plan.html) —— 浅色界面、连续进度轴、D2 可勾选清单与 Python 语法先修。单文件离线，无外部依赖。
+
 ## Week 1 / Day 1：最小多轮对话
 
 目标不是学习 LangGraph，而是先跑通最小 Python 闭环：
@@ -132,6 +134,7 @@ python week1/day02_structured.py
 CLAUDE.md          导师协作与安全规则
 PROGRESS.md        当前进度、阻塞和跨设备接续块
 LEARNING_PLAN.md   四周路线与每日拆分
+learning-plan.html 浅色可交互学习计划页（浏览器直接打开）
 week1/             第 1 周自制练习
 notes/             公开资料笔记与个人总结
 conversations/     仅在明确要求时保存脱敏后的对话备份
