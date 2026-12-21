@@ -55,6 +55,17 @@ class ProjectStateTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             parse_project_state("{not-json")
 
+    def test_empty_lists_are_valid(self) -> None:
+        payload = {
+        **VALID_PAYLOAD,
+        "completed": [],
+        "blockers": [],
+        "next_steps": [],
+        "open_questions": [],
+        }
+        state = parse_project_state(as_json(payload))
+        self.assertEqual(state.blockers, [])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

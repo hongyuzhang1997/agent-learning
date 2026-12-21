@@ -75,6 +75,10 @@ messages = [system, user]   （request_state_json 内部临时构造一次）
 
 通过校验后，它在 Python 里变成 `ProjectState` 对象，可以写 `state.phase`、`state.blockers`，而不是用字典下标 `state["phase"]`。
 
+**注意方向**：不是把 BaseModel 数据传进去“组成 JSON”，而是把模型返回的 JSON 字符串传给 `ProjectState.model_validate_json(raw_text)`，由 Pydantic 解析并校验，返回 `ProjectState` 对象。需要打印或存盘时，才用 `state.model_dump()` 转字典，或用 `model_dump_json()` 转 JSON 字符串（`day02_structured.py` 里打印用的就是 `state.model_dump()`）。
+
+**校验通过 ≠ 内容真实**：Pydantic 只检查结构、类型、枚举和约束。模型如果把真实的“联调”错写成“验收”，Pydantic 无法判断；那要靠提示词、测试、人工核对或评测。
+
 **校验失败的样子**
 
 - `phase` 为 `"联调中"`：不在枚举内 → `ValidationError`。
@@ -86,11 +90,11 @@ messages = [system, user]   （request_state_json 内部临时构造一次）
 
 ## 当前状态
 
-- **当前周/天**：第 1 周 / D2（计划已保存，待执行）
-- **已完成**：D1 已验收并提交推送到 `origin/main`（`6e364ed`）
+- **当前周/天**：第 1 周 / D2（已完成验收）→ 下一步 D3
+- **已完成**：D1 已验收并提交推送到 `origin/main`（`6e364ed`）；D2 已完成并填写实验记录（7 个测试通过 + 真实调用通过）
 - **D2 起始产物**：`week1/project_state.py`、`week1/day02_structured.py`、`week1/test_project_state.py`、本笔记、`README.md`、`requirements.txt`
 - **当前阻塞**：无
-- **第一步命令**：`source .venv/Scripts/activate && python week1/test_project_state.py -v`
+- **第一步命令**：`python week1/test_project_state.py -v`（应输出 7 个测试通过）
 
 ## 今日 90 分钟任务清单
 
@@ -259,11 +263,14 @@ git push
 
 ## 实验记录
 
-- 离线测试结果（`python week1/test_project_state.py -v`）：
-- 真实调用结果（`python week1/day02_structured.py`）：
+- 离线测试结果（`python week1/test_project_state.py -v`）：7 个测试全部通过（`Ran 7 tests in 0.001s`，`OK`），包含新增的 `test_empty_lists_are_valid`。
+- 真实调用结果（`python week1/day02_structured.py`）：校验通过，`phase=联调`；输出包含 2 项已完成、2 项阻塞、1 项下一步、1 项待确认。
 - 模型输出中的 `phase`、`blockers`、`open_questions`：
-- 注入的错误数据与对应报错：
-- 仍不理解的点：
+  - phase：联调
+  - blockers：现场偶发读取超时；尚缺少请求耗时和异常类型日志
+  - open_questions：偶发读取超时的发生频率尚不清楚
+- 注入的错误数据与对应报错：非法 JSON、缺失字段（blockers）、非法 phase（联调中）、未知字段（risk_level）、空 project_name 均抛出 `ValidationError`，对应测试通过。
+- 仍不理解的点：无
 
 ## 完成后粘贴进 PROGRESS.md 的接续块
 

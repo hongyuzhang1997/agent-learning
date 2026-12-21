@@ -2,12 +2,12 @@
 
 ## 当前状态（每次会话先更新这里）
 
-- **当前周/天**：第 1 周 / D2（计划与 HTML 学习页已就绪，待执行）
+- **当前周/天**：第 1 周 / D2（已完成验收）→ 下一步 D3
 - **日期**：2026-12-21
-- **已完成产物**：D1 已验收并推送到 `origin/main`（`6e364ed`）；D2 起始代码、测试和笔记已保存；新增浅色 HTML 学习计划页（连续进度轴 + Python 语法先修 + D2 交互清单）。
-- **当前阻塞**：无；D2 尚未执行验收。
-- **当前目标**：先用浏览器打开 `learning-plan.html` 看语法先修与 D2 步骤，再完成 D2 结构化输出。
-- **下一步命令**：`cmd.exe /c start learning-plan.html`（Git Bash），或直接在资源管理器双击；然后运行 `source .venv/Scripts/activate && python week1/test_project_state.py -v`
+- **已完成产物**：D1 已验收并推送（`6e364ed`）；D2 完成：`ProjectState` 契约、JSON 模式真实调用、7 个离线测试、实验记录；浅色 HTML 学习页与 `ProjectState` 说明已推送（`99137b1`）。
+- **当前阻塞**：无。
+- **当前目标**：提交 D2 验收收尾改动；下一会话进入 D3 Tool Calling（查询虚构项目状态、写入受控本地文件）。
+- **下一步命令**：`git status --short` 检查并提交 D2 收尾改动；下一会话先 `git pull --ff-only`，再领取 D3 任务。
 
 > 只有实际运行并观察到结果后，才能把对应事项改成“已验证”。
 
@@ -15,21 +15,21 @@
 
 <!-- 会话结束时用最新内容替换本节；保留历史块到下方。 -->
 
-- **日期与学习时长**：2026-12-21；本次整理学习页 ____ 分钟（按实际填写）；D1 已记 30 分钟，D2 待完成后填写。
+- **日期与学习时长**：2026-12-21；D2 学习 120 分钟（2 小时）。
 - **今日完成**：
-  - 生成 `learning-plan.html`：浅色阅读界面、D1–D20 连续进度轴、今日 D2 六步可勾选清单、12 个 Python 语法先修卡片（C++/C# 对照 + 仓库行号 + 自测）；
-  - 在 `CLAUDE.md` 记录教学偏好：先做语法桥接，计划优先浅色 HTML；
-  - 在 `README.md`、`LEARNING_PLAN.md` 增加可视化计划入口；
-  - D2 学习内容仍未由本人执行验收。
+  - 完成 D2 结构化输出：理解 `ProjectState` 契约、JSON 模式与 Pydantic 校验的职责；
+  - 在 `week1/test_project_state.py` 新增 `test_empty_lists_are_valid`；`python week1/test_project_state.py -v` 7 个测试全部通过；
+  - 运行 `python week1/day02_structured.py` 真实调用通过校验：`phase=联调`，阻塞项和待确认项正确；
+  - 填写 `notes/week1-day02.md` 实验记录；
+  - 补充 `ProjectState` 说明（含数据流方向与校验边界）到 `learning-plan.html` 与笔记。
 - **关键代码/文件路径**：
-  - `learning-plan.html`：单文件离线学习页（无外部请求；localStorage 只保存今日勾选）。
-  - `CLAUDE.md`、`README.md`、`LEARNING_PLAN.md`：语法先修/浅色页面约定与入口。
-  - `week1/project_state.py`、`week1/day02_structured.py`、`week1/test_project_state.py`、`notes/week1-day02.md`：D2 起始材料（未验收）。
+  - `week1/project_state.py`、`week1/day02_structured.py`、`week1/test_project_state.py`。
+  - `notes/week1-day02.md`、`learning-plan.html`、`PROGRESS.md`。
 - **已验证/未验证**：
-  - 已验证（工具侧）：HTML 结构、锚点、无重复 id、Node 语法检查；浏览器自动化验证 12 个语法卡片、20 个 day 卡、6 个步骤勾选与 localStorage 持久化、筛选、展开/收起、复制回退；1280/1024/911/768/390/320 宽度无横向溢出；无外部 URL；D2 离线 6 测试与真实调用结果见历史记录。
-  - 未验证：你本人打开 HTML 的阅读体验与真实复制按钮；你本人完成 D2 的 7 个测试、真实调用验收、笔记与提交；D2 之后任务均未开始。
+  - 已验证：7 个离线测试全部通过（`Ran 7 tests in 0.001s` / `OK`）；真实调用通过 `ProjectState` 校验；非法 JSON、缺失字段、非法 phase、未知字段、空 project_name 均被拒绝。
+  - 未验证：其他模型/服务商兼容性；自动重试与修复策略（D3/D4 再处理）；D3–D20 尚未开始。
 - **当前阻塞**：无。
-- **下次第一步**：先 `git pull --ff-only`，打开 `learning-plan.html` 看“Python 语法先修”，再按“今日 D2”从 0–10 分钟步骤执行；先跑 `python week1/test_project_state.py -v`。
+- **下次第一步**：先 `git pull --ff-only`，再进入 D3：Tool Calling（工具定义、查询虚构项目状态、写入受控本地文件、理解 `tool_calls` 回路）。
 - **面试可讲的 3 个概念**：
   1. JSON 模式不等于 schema 校验：Pydantic 负责字段、类型、枚举和未知字段边界。
   2. 模型输出不可信：先校验后写状态，失败 fail closed，不写半成品。

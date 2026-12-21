@@ -114,7 +114,7 @@ img, svg { display: block; max-width: 100%; }
   display: block; width: 82px; height: 6px; border-radius: 999px;
   background: #e7e4dc; overflow: hidden;
 }
-.header-progress-bar span { display: block; height: 100%; width: 5%; border-radius: inherit; background: var(--accent-strong); }
+.header-progress-bar span { display: block; height: 100%; width: 10%; border-radius: inherit; background: var(--accent-strong); }
 
 /* Buttons */
 .btn {
@@ -441,6 +441,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 }
 .today-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .status-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--warn-border); border-radius: 999px; background: var(--warn-soft); color: var(--warn-ink); font-size: 0.78rem; font-weight: 750; white-space: nowrap; }
+.status-badge.done { border-color: var(--good-border); background: var(--good-soft); color: var(--good-ink); }
 .today-progress-box { min-width: 240px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: #fff; box-shadow: var(--shadow-sm); }
 .tp-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: var(--text-2); font-size: 0.78rem; font-weight: 650; }
 .tp-top strong { color: var(--text); }
@@ -595,11 +596,11 @@ details[open] > summary .chevron { transform: rotate(180deg); }
       <a href="#path">进度地图</a>
       <a href="#syntax">Python 语法</a>
       <a href="#project-state">ProjectState</a>
-      <a href="#today">今日 D2</a>
+      <a href="#today">D2 回顾</a>
       <a href="#roadmap">4 周路线</a>
     </nav>
-    <a class="header-progress" href="#path" aria-label="当前学习进度：已完成 1 / 20 天，D2 待执行">
-      <span>1 / 20 天</span>
+    <a class="header-progress" href="#path" aria-label="当前学习进度：已完成 2 / 20 天，D3 待执行">
+      <span>2 / 20 天</span>
       <span class="header-progress-bar" aria-hidden="true"><span></span></span>
     </a>
   </div>
@@ -613,14 +614,14 @@ details[open] > summary .chevron { transform: rotate(180deg); }
         <h1>4 周，做出一个<span class="hl">能讲清楚</span>的<br>Multi-Agent 项目</h1>
         <p class="lead">面向有 C++ / Qt / C# 经验的工程师。每天 90 分钟：先补 Python 语法，再手写最小闭环，最后用 LangGraph、RAG 和 FastAPI 做成可演示的项目。</p>
         <div class="hero-meta" aria-label="计划概况">
-          <span class="meta-pill"><strong>第 1 周</strong> · D2 待执行</span>
+          <span class="meta-pill"><strong>第 1 周</strong> · D3 待执行</span>
           <span class="meta-pill">每天 <strong>90 分钟</strong></span>
           <span class="meta-pill"><strong>20</strong> 个学习日</span>
           <span class="meta-pill">全部使用虚构数据</span>
         </div>
-        <p class="now-pill"><span class="pulse-dot" aria-hidden="true"></span><span>当前：<strong>第 1 周 · D2 结构化输出</strong> — 计划已就绪，待你验收</span></p>
+        <p class="now-pill"><span class="pulse-dot" aria-hidden="true"></span><span>已完成：<strong>第 1 周 · D2 结构化输出</strong> — 7 个测试通过，下一步 D3 Tool Calling</span></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#today">继续今日 D2 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="#today">查看 D2 验收记录 <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href="#syntax">先补 Python 语法</a>
         </div>
       </div>
@@ -628,23 +629,23 @@ details[open] > summary .chevron { transform: rotate(180deg); }
       <aside class="progress-card" aria-label="学习进度概览">
         <div class="pc-head"><span>连续进度</span><span>以 PROGRESS.md 为准</span></div>
         <div class="pc-main">
-          <div class="ring" style="--p: 5;" role="img" aria-label="已完成 1 / 20 天，约 5%">
+          <div class="ring" style="--p: 10;" role="img" aria-label="已完成 2 / 20 天，约 10%">
             <div class="ring-inner" aria-hidden="true">
-              <span class="ring-value">1</span>
+              <span class="ring-value">2</span>
               <span class="ring-unit">/ 20 天</span>
             </div>
           </div>
           <div class="pc-caption">
-            <strong>你已经把第一步跑通了</strong>
-            <p>D1 的多轮对话与真实 API 验证已完成。现在停在 D2，把模型输出变成可校验的状态。</p>
+            <strong>D1、D2 已经跑通</strong>
+            <p>多轮对话与结构化输出都已完成。下一步 D3：Tool Calling，让模型学会调用工具。</p>
           </div>
         </div>
         <div class="pc-status">
-          <div class="pc-row"><span>已完成</span><strong class="good-text">✓ D1 环境与多轮对话</strong></div>
-          <div class="pc-row"><span>当前</span><strong class="accent-text">◉ D2 结构化输出</strong></div>
-          <div class="pc-row"><span>下一站</span><strong>D3 Tool Calling</strong></div>
+          <div class="pc-row"><span>已完成</span><strong class="good-text">✓ D1 多轮对话<br>✓ D2 结构化输出</strong></div>
+          <div class="pc-row"><span>下一步</span><strong class="accent-text">◉ D3 Tool Calling</strong></div>
+          <div class="pc-row"><span>再下一站</span><strong>D4 项目状态记录器</strong></div>
         </div>
-        <div class="pc-foot"><span>本周 1 / 5 天</span><span>整体进度 5%</span></div>
+        <div class="pc-foot"><span>本周 2 / 5 天</span><span>整体进度 10%</span></div>
       </aside>
     </div>
   </section>
@@ -654,7 +655,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
       <div class="section-head">
         <span class="eyebrow">Learning Path</span>
         <h2 class="section-title" id="path-title">一条线看完 4 周，你在这里</h2>
-        <p class="section-lead">不再是一段段孤立的笔记。你已经完成 D1，现在做 D2，下一步是 D3。每天的产出，就是下一天的输入。</p>
+        <p class="section-lead">不再是一段段孤立的笔记。你已经完成 D1、D2，下一步是 D3。每天的产出，就是下一天的输入。</p>
       </div>
 
       <div class="journey">
@@ -664,20 +665,20 @@ details[open] > summary .chevron { transform: rotate(180deg); }
               <span class="week-kicker">Week 01 · 进行中</span>
               <div class="week-name">Python + LLM API 最小闭环</div>
             </div>
-            <span class="week-count">1 / 5 完成</span>
+            <span class="week-count">2 / 5 完成</span>
           </div>
           <div class="day-list">
             <a class="day-link done" href="#day-d1" aria-label="D1 环境与多轮对话，已完成">
               <span class="day-dot" aria-hidden="true">✓</span>
               <span class="day-copy"><span class="day-id">D1 · 已完成</span><span class="day-name">环境与多轮对话</span></span>
             </a>
-            <a class="day-link current" href="#today" aria-label="D2 结构化输出，今天当前">
-              <span class="day-dot" aria-hidden="true">2</span>
-              <span class="day-copy"><span class="day-id">D2 · 今天</span><span class="day-name">结构化输出</span></span>
+            <a class="day-link done" href="#today" aria-label="D2 结构化输出，已完成">
+              <span class="day-dot" aria-hidden="true">✓</span>
+              <span class="day-copy"><span class="day-id">D2 · 已完成</span><span class="day-name">结构化输出</span></span>
             </a>
-            <a class="day-link upcoming" href="#day-d3" aria-label="D3 Tool Calling，待学">
+            <a class="day-link current" href="#day-d3" aria-label="D3 Tool Calling，下一步">
               <span class="day-dot" aria-hidden="true">3</span>
-              <span class="day-copy"><span class="day-id">D3 · 待学</span><span class="day-name">Tool Calling</span></span>
+              <span class="day-copy"><span class="day-id">D3 · 下一步</span><span class="day-name">Tool Calling</span></span>
             </a>
             <a class="day-link upcoming" href="#day-d4" aria-label="D4 项目状态记录器，待学">
               <span class="day-dot" aria-hidden="true">4</span>
@@ -804,9 +805,9 @@ details[open] > summary .chevron { transform: rotate(180deg); }
         <div class="chain" aria-label="第 1 周路径">
           <span class="chain-step done">✓ D1 多轮对话</span>
           <span class="chain-arrow" aria-hidden="true">→</span>
-          <span class="chain-step current">◉ D2 结构化输出</span>
+          <span class="chain-step done">✓ D2 结构化输出</span>
           <span class="chain-arrow" aria-hidden="true">→</span>
-          <span class="chain-step">D3 Tool Calling</span>
+          <span class="chain-step current">◉ D3 Tool Calling</span>
           <span class="chain-arrow" aria-hidden="true">→</span>
           <span class="chain-step">D4 状态记录器</span>
           <span class="chain-arrow" aria-hidden="true">→</span>
@@ -833,7 +834,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
             <li><strong>先找入口</strong>：找到 <code>if __name__ == "__main__":</code>，从 <code>main()</code> 顺着流程读。</li>
             <li><strong>遇到 <code>def</code> 再跳进去</strong>：<code>required_env</code>、<code>ask_model</code>、<code>parse_project_state</code> 都是被调用的 helper。</li>
             <li><strong>暂时跳过类型标注</strong>：先理清数据怎么流，再回看 <code>list[dict[str, str]]</code> 这类注解。</li>
-            <li><strong>用测试验证理解</strong>：运行 <code>python week1/test_project_state.py -v</code>，对照 6 个用例看契约如何生效。</li>
+            <li><strong>用测试验证理解</strong>：运行 <code>python week1/test_project_state.py -v</code>，对照 7 个用例看契约如何生效。</li>
           </ol>
         </div>
         <div class="panel">
@@ -1178,7 +1179,7 @@ if __name__ == "__main__":
 state = ProjectState.model_validate_json(raw_text)</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/project_state.py · L9–L31</span>；<span class="file-chip">week1/test_project_state.py · L26–L56</span> 对应 6 个校验用例。</p>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/project_state.py · L9–L31</span>；<span class="file-chip">week1/test_project_state.py · L26–L67</span> 对应 7 个校验用例。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong><code>extra="forbid"</code> 会拒绝契约外字段；如果模型多返回 <code>risk_level</code>，校验会失败——这是故意的，避免契约悄悄漂移。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>用一句话解释 <code>extra="forbid"</code> 防止什么问题。如果允许未知字段，会在什么场景下更方便？</div>
           </div>
@@ -1187,7 +1188,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
         <details class="syntax-card" data-group="engineering">
           <summary>
             <span class="topic-no">12</span>
-            <span class="topic-head"><span class="topic-title">测试：<code>unittest</code>、<code>self</code> 与断言</span><span class="topic-why">D2 有 6 个离线用例；看懂测试就明白契约怎么被执行。</span></span>
+            <span class="topic-head"><span class="topic-title">测试：<code>unittest</code>、<code>self</code> 与断言</span><span class="topic-why">D2 有 7 个离线用例；看懂测试就明白契约怎么被执行。</span></span>
             <span class="chevron" aria-hidden="true">▾</span>
           </summary>
           <div class="syntax-body">
@@ -1206,7 +1207,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
             parse_project_state(as_json(payload))</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/test_project_state.py · L26–L60</span>；运行 <code>python week1/test_project_state.py -v</code> 查看 6 个用例名。</p>
+            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/test_project_state.py · L26–L67</span>；运行 <code>python week1/test_project_state.py -v</code> 查看 7 个用例名。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>方法名不是 <code>test_</code> 开头就不会被执行；断言里的表达式必须先被调用，<code>assertRaises</code> 才能捕获异常。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>找出 <code>test_unknown_field_is_rejected</code> 对应哪一行，并解释它验证了契约的哪条规则。</div>
           </div>
@@ -1248,7 +1249,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
       <div class="today-card">
         <div class="today-head">
           <div class="today-head-copy">
-            <span class="eyebrow">Today · Day 2 · 第 1 周</span>
+            <span class="eyebrow">Day 2 · 已完成验收 · 第 1 周</span>
             <h2 class="section-title" id="today-title">把模型输出，变成可校验的项目状态</h2>
             <p class="section-lead">今天不学新框架。用 Pydantic 给“项目状态”定一份契约，让模型返回 JSON 后先过校验；校验失败就不写状态。先看语法区 <a href="#syntax">④ 列表与字典、⑪ 类与 Pydantic</a>，再开始下面的步骤。</p>
             <p class="scope-note"><strong>D2 不维护多轮会话：</strong><code>messages</code> 只在 <code>request_state_json()</code> 中临时构造一次（<code>system</code> + <code>user</code>），不带历史、不追加 assistant、不落盘。今天的产出是经过校验的 <code>ProjectState</code>；多轮 <code>messages</code> 的维护是 D1 的内容，状态持久化在 D4。</p>
@@ -1256,7 +1257,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
               <span class="meta-pill"><strong>90 分钟</strong> · 6 步</span>
               <span class="meta-pill">前置：<strong>D1 已完成</strong></span>
               <span class="meta-pill">产出：<strong>ProjectState</strong> + 7 个离线测试</span>
-              <span class="status-badge"><span aria-hidden="true">◷</span> 计划已就绪 · 待验收</span>
+              <span class="status-badge done"><span aria-hidden="true">✓</span> 已完成验收 · 7/7 测试通过</span>
             </div>
           </div>
           <div class="today-progress-box" aria-label="今日步骤进度">
@@ -1310,6 +1311,8 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
     next_steps: list[str]
     open_questions: list[str]</code></pre>
               <p class="ps-note"><code>ProjectState</code> 是“类 / 契约”，<code>state</code> 是按它创建出来的“对象 / 数据”，就像 C# 里 <code>class ProjectState</code> 和 <code>new ProjectState(...)</code> 的区别。</p>
+              <p class="ps-note"><strong>注意方向：</strong>不是把 BaseModel 数据传进去“组成 JSON”；而是把模型返回的 JSON 字符串传给 <code>ProjectState.model_validate_json(raw_text)</code>，由 Pydantic 解析并校验，返回 <code>ProjectState</code> 对象。需要打印或存盘时，才用 <code>state.model_dump()</code> 转字典，或用 <code>model_dump_json()</code> 转 JSON 字符串。</p>
+              <p class="ps-note"><strong>校验通过 ≠ 内容真实：</strong>Pydantic 只能检查结构、类型、枚举和约束；模型是否把“联调”编成了“验收”，Pydantic 无法判断，那要靠提示词、测试、人工核对或评测。</p>
             </div>
           </div>
 
@@ -1384,7 +1387,7 @@ git status --short</code></pre>
             </label>
             <div class="step-main">
               <div class="step-top"><span class="time-badge">10–25 分钟</span><h3 class="step-title">读懂契约并跑离线测试</h3></div>
-              <p class="step-desc">打开 <code>week1/project_state.py</code>，看 <code>ProjectState</code> 的字段、<code>Literal</code> 枚举和 <code>extra="forbid"</code>。先跑 6 个离线测试——这一步不需要真实 API。</p>
+              <p class="step-desc">打开 <code>week1/project_state.py</code>，看 <code>ProjectState</code> 的字段、<code>Literal</code> 枚举和 <code>extra="forbid"</code>。先跑离线测试——这一步不需要真实 API。</p>
               <div class="code-card">
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-unit-tests">复制</button></div>
                 <pre><code id="code-unit-tests">python week1/test_project_state.py -v</code></pre>
@@ -1536,7 +1539,7 @@ git push</code></pre>
               <p class="rw-goal">能用 Python 调用 OpenAI 兼容 API，完成多轮对话、结构化输出和 tool calling，并做出项目状态记录器。</p>
             </div>
           </div>
-          <span class="rw-status">进行中 · 1 / 5 完成</span>
+          <span class="rw-status">进行中 · 2 / 5 完成</span>
         </div>
         <p class="rw-accept"><strong>周验收</strong> 命令行可运行，能展示主脑状态和子任务结果；密钥不入库，能解释消息列表与工具调用链路。</p>
         <div class="day-grid">
@@ -1547,15 +1550,15 @@ git push</code></pre>
             <p class="dc-outcome">前置：无<br>产出：day01_chat.py · week1-day01.md</p>
             <a class="dc-link" href="notes/week1-day01.md">查看 D1 笔记 →</a>
           </article>
-          <article class="day-card current" id="day-d2">
-            <div class="dc-top"><span class="dc-day">DAY 02</span><span class="dc-status">◉ 今天</span></div>
+          <article class="day-card done" id="day-d2">
+            <div class="dc-top"><span class="dc-day">DAY 02</span><span class="dc-status">✓ 已完成</span></div>
             <h4 class="dc-title">结构化输出</h4>
-            <p class="dc-summary">用 Pydantic 定义 <code>ProjectState</code>；模型返回 JSON，校验失败不写状态。计划已就绪，待验收。</p>
+            <p class="dc-summary">用 Pydantic 定义 <code>ProjectState</code>；模型返回 JSON，校验失败不写状态。已完成验收：7 个测试通过，真实调用 phase=联调。</p>
             <p class="dc-outcome">前置：D1 messages 调用<br>产出：project_state.py · 7 个测试</p>
-            <a class="dc-link" href="#today">回到今日任务 ↑</a>
+            <a class="dc-link" href="notes/week1-day02.md">查看 D2 笔记与记录 →</a>
           </article>
-          <article class="day-card upcoming" id="day-d3">
-            <div class="dc-top"><span class="dc-day">DAY 03</span><span class="dc-status">○ 待学</span></div>
+          <article class="day-card current" id="day-d3">
+            <div class="dc-top"><span class="dc-day">DAY 03</span><span class="dc-status">◉ 下一步</span></div>
             <h4 class="dc-title">Tool Calling</h4>
             <p class="dc-summary">至少两个工具：查询虚构项目状态、写入受控本地文件；理解 tool_calls 调用回路。</p>
             <p class="dc-outcome">前置：D2 ProjectState<br>产出：2 个工具 + 调用链路</p>
@@ -1720,7 +1723,7 @@ git push</code></pre>
       <div class="section-head">
         <span class="eyebrow">How To Use</span>
         <h2 class="section-title" id="habits-title">让这份计划真的用起来</h2>
-        <p class="section-lead">每天打开这一页，先看顶部进度与今日 D2，再按步骤执行；卡在语法时回到“Python 语法先修”，不要把时间花在反复切换工具上。</p>
+        <p class="section-lead">每天打开这一页，先看顶部进度与当前任务，再按步骤执行；卡在语法时回到“Python 语法先修”，不要把时间花在反复切换工具上。</p>
       </div>
       <div class="habits-grid">
         <article class="habit-card">
