@@ -510,6 +510,11 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 .d3-mini { padding: 13px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-soft); }
 .d3-mini h4 { margin: 0 0 4px; font-size: 0.9rem; }
 .d3-mini p { margin: 0; color: var(--text-2); font-size: 0.82rem; line-height: 1.65; }
+.d3-mini pre { margin: 8px 0; font-size: 0.78rem; }
+.d3-code { margin-top: 12px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+.d3-code h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.d3-code p { margin: 6px 0 0; color: var(--text-2); font-size: 0.84rem; line-height: 1.72; }
+.d3-code pre { margin-top: 8px; font-size: 0.8rem; }
 @media (max-width: 900px) {
   .story-grid, .trace-grid, .d3-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -922,7 +927,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 SYSTEM_PROMPT = """多行说明写在三引号里。"""</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L68–L69</span><code>if timeout &lt;= 0:</code> 下面缩进的两行都属于它。</p>
+            <p class="ref-line"><strong>在本项目里：</strong>读取 <code>timeout</code> 后，<code>if timeout &lt;= 0:</code> 下面缩进的两行都属于这个 if 块。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>不要混用 Tab 和空格；复制代码时保持缩进，否则会报 <code>IndentationError</code>。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>在脑子里给 <code>required_env</code> 的 if 块补回花括号，看看对应哪几行。</div>
           </div>
@@ -948,7 +953,7 @@ name: str = "Demo-Gateway"
 items: list[str] = ["已完成"]</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L67</span><code>float(...)</code> 把环境变量字符串转成数字；<span class="file-chip">week1/project_state.py · L17–L22</span> 才是运行时校验。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>float(...)</code> 把环境变量字符串转成数字；真正按字段做运行时校验的是 Pydantic 的 <code>ProjectState</code>。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong><code>timeout: str = 30</code> 不会自动报错；类型检查器或 Pydantic 才会。别把注解当成编译器检查。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>如果把 <code>"30"</code> 改成 <code>"abc"</code>，哪一行会报错？为什么？</div>
           </div>
@@ -975,7 +980,7 @@ print(f"- 项目：{name}")
 SYSTEM_PROMPT = """你是工业软件项目状态抽取器。"""</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day02_structured.py · L25–L35</span> 多行系统提示词；<span class="file-chip">L106</span> f-string 输出。</p>
+            <p class="ref-line"><strong>在本项目里：</strong>系统提示词用三引号写成多行；<code>print(f"- 项目：{state.project_name}")</code> 用 f-string 输出。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>Windows 路径含反斜杠时，用 <code>r"..."</code> 或 <code>Path</code>；不要把密钥插进打印或日志里。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>把 <code>print(f"- 项目：{state.project_name}")</code> 去掉 <code>f</code>，输出会变成什么？</div>
           </div>
@@ -1003,7 +1008,7 @@ messages.append({"role": "user", "content": user_text})
 answer = response.choices[0].message.content</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L44、L50、L73–L75</span> 追加用户消息、取回答、初始化列表。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>messages</code> 初始化后，用 <code>append()</code> 追加用户消息；模型回答在 <code>response.choices[0].message.content</code>。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>下标从 0 开始；<code>append()</code> 原地修改列表；字典里每个键值对用逗号分隔，最后一个元素后也可保留逗号。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>两轮对话结束后，<code>messages</code> 的长度是多少？按顺序写出每个元素的 <code>role</code>。</div>
           </div>
@@ -1031,7 +1036,7 @@ answer = response.choices[0].message.content</code></pre>
     return value</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L25–L34</span> <code>required_env</code>；<span class="file-chip">L37–L59</span> <code>ask_model</code>。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>required_env</code> 负责读取必填配置；<code>ask_model</code> 负责追加用户消息、调用模型、再追加 assistant 回答。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>默认参数不要用可变对象（例如 <code>= []</code>）；本仓库没有踩这个坑，但读别人代码时会遇到。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>从 <code>ask_model</code> 的签名里找出：有哪些参数、各自是什么类型、返回什么类型？</div>
           </div>
@@ -1060,7 +1065,7 @@ answer = response.choices[0].message.content</code></pre>
         continue</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L84–L95</span> 输入循环；<span class="file-chip">L29</span> <code>if not value or value.startswith(...)</code>。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>while True</code> 循环读取输入；命中 <code>EXIT_COMMANDS</code> 就 <code>break</code>，空输入就 <code>continue</code>。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong><code>=</code> 是赋值，<code>==</code> 才是比较；<code>EXIT_COMMANDS</code> 是集合 <code>{"exit", "quit", "q"}</code>，不是列表。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>如果用户在提示符只敲回车，代码会走哪条分支？为什么不会调用模型？</div>
           </div>
@@ -1089,7 +1094,7 @@ from openai import OpenAI, OpenAIError
 from project_state import ProjectState</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L8–L12</span>；<span class="file-chip">week1/day02_structured.py · L5–L14</span>。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>os</code>、<code>pathlib</code>、<code>json</code> 是标准库；<code>dotenv</code>、<code>openai</code>、<code>pydantic</code> 是第三方包；<code>project_state</code> 是本地模块。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>第三方包要先在 <code>.venv</code> 里安装；<code>from __future__ import annotations</code> 是兼容性开关，初学时可以先忽略。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong><code>ValidationError</code> 来自哪个第三方包？<code>parse_project_state</code> 来自哪个本地文件？</div>
           </div>
@@ -1117,7 +1122,7 @@ except ValidationError as exc:
     raise SystemExit(1) from exc</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day02_structured.py · L95–L101</span> 校验失败处理；<span class="file-chip">day01_chat.py · L97–L103</span> 调用失败处理。</p>
+            <p class="ref-line"><strong>在本项目里：</strong>校验失败时打印字段级错误并退出；请求失败时打印错误类型和信息，程序继续运行。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>不要随便写裸的 <code>except:</code> 把异常吞掉；<code>except Exception</code> 很宽，<code>ask_model</code> 里是为了先回滚再 <code>raise</code> 才这样写。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>为什么校验失败后要退出并拒绝写状态，而不是继续往下写？</div>
           </div>
@@ -1142,7 +1147,7 @@ except ValidationError as exc:
     raw_text = request_state_json(client, model, PROJECT_UPDATE)</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L77–L82</span>；<span class="file-chip">week1/day02_structured.py · L83–L88</span> 客户端创建。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>with OpenAI(...) as client:</code> 创建客户端；离开缩进块时自动释放资源。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong><code>with</code> 只适用于支持上下文协议的对象；离开块后不要再用 <code>client</code> 变量。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>测试代码里的 <code>with self.assertRaises(ValidationError):</code> 和 <code>with OpenAI(...)</code> 有什么共同点？</div>
           </div>
@@ -1172,7 +1177,7 @@ if __name__ == "__main__":
     main()</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/day01_chat.py · L14–L15</span> 定位 .env；<span class="file-chip">L27</span> 读环境变量；<span class="file-chip">L108–L109</span> 入口。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>ROOT_DIR / ".env"</code> 定位配置文件；<code>os.getenv("LLM_MODEL", "").strip()</code> 读环境变量；只有直接运行脚本时才进入 <code>main()</code>。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong><code>load_dotenv</code> 只把 .env 读进当前进程环境；不要打印或提交密钥。被其它文件 <code>import</code> 时，<code>main()</code> 不会自动执行。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>如果直接写死当前电脑的绝对路径，换到家里电脑会发生什么？</div>
           </div>
@@ -1204,7 +1209,7 @@ if __name__ == "__main__":
 state = ProjectState.model_validate_json(raw_text)</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/project_state.py · L9–L31</span>；<span class="file-chip">week1/test_project_state.py · L26–L67</span> 对应 7 个校验用例。</p>
+            <p class="ref-line"><strong>在本项目里：</strong><code>ProjectState</code> 定义 6 个字段与约束；<code>ProjectState.model_validate_json(raw_text)</code> 把 JSON 变成对象；7 个测试验证合法与非法样本。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong><code>extra="forbid"</code> 会拒绝契约外字段；如果模型多返回 <code>risk_level</code>，校验会失败——这是故意的，避免契约悄悄漂移。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>用一句话解释 <code>extra="forbid"</code> 防止什么问题。如果允许未知字段，会在什么场景下更方便？</div>
           </div>
@@ -1232,7 +1237,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
             parse_project_state(as_json(payload))</code></pre>
               </div>
             </div>
-            <p class="ref-line"><strong>仓库对应</strong><span class="file-chip">week1/test_project_state.py · L26–L67</span>；运行 <code>python week1/test_project_state.py -v</code> 查看 7 个用例名。</p>
+            <p class="ref-line"><strong>在本项目里：</strong>测试类继承 <code>unittest.TestCase</code>；<code>with self.assertRaises(ValidationError):</code> 断言非法输入一定被拒绝。</p>
             <div class="callout callout-pitfall"><strong>易错点：</strong>方法名不是 <code>test_</code> 开头就不会被执行；断言里的表达式必须先被调用，<code>assertRaises</code> 才能捕获异常。</div>
             <div class="callout callout-exercise"><strong>小练习：</strong>找出 <code>test_unknown_field_is_rejected</code> 对应哪一行，并解释它验证了契约的哪条规则。</div>
           </div>
@@ -1308,6 +1313,34 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
           </div>
         </div>
 
+        <h3 class="d3-h3">开始前要用的前置知识（已写在本页，不用翻文件）</h3>
+        <div class="d3-grid">
+          <div class="d3-mini">
+            <h4>D1 · <code>messages</code> 是什么</h4>
+            <pre><code>messages = [
+    {"role": "system", "content": "你是工业软件项目助理"},
+    {"role": "user", "content": "查询 Demo-Gateway 的状态"},
+    {"role": "assistant", "content": "……"},
+]</code></pre>
+            <p>每次调用模型都把完整 <code>messages</code> 发过去；模型本身不记得上一轮。D3 会在后面追加 <code>tool_calls</code> 和 <code>tool</code> 两种消息。</p>
+          </div>
+          <div class="d3-mini">
+            <h4>D2 · <code>ProjectState</code> 是什么</h4>
+            <pre><code>class ProjectState(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    project_name: str = Field(min_length=1)
+    phase: Literal["启动", "联调", "验收", "暂停"]
+    completed: list[str]
+    blockers: list[str]
+    next_steps: list[str]
+    open_questions: list[str]
+
+state = ProjectState.model_validate_json(raw_text)</code></pre>
+            <p>把模型返回的 JSON 校验成可信对象。D3 的 <code>get_project_status</code> 读取虚构数据后，也会用这个 <code>ProjectState</code> 校验，再把结果发给模型。</p>
+          </div>
+        </div>
+
         <h3 class="d3-h3">先看完整流程（真实运行轨迹）</h3>
         <div class="trace-grid">
           <div class="trace-step">
@@ -1335,6 +1368,157 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
           <div class="d3-mini"><h4>④ 回路与安全边界</h4><p>最多循环 <code>MAX_ROUNDS=6</code>；工具名白名单、Pydantic 参数校验、写入路径限制在 <code>runtime/outbox</code>。</p></div>
         </div>
 
+        <h3 class="d3-h3">把代码读懂：按这条链路的顺序</h3>
+        <p class="step-desc">下面把所有需要的代码直接列在页面里，不用再打开其它文件。读的时候，把每段代码对应回上面的 Round 1 / 2 / 3。</p>
+
+        <div class="d3-code">
+          <h4>① 虚构数据：<code>get_project_status</code> 读到的内容</h4>
+          <pre><code>{
+  "Demo-Gateway": {
+    "project_name": "Demo-Gateway",
+    "phase": "联调",
+    "completed": ["Modbus TCP 周期读取", "断线重连"],
+    "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
+    "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
+    "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+  }
+}</code></pre>
+          <p>读取后执行 <code>ProjectState.model_validate(payload)</code>：字段缺失、类型不对或 <code>phase</code> 不在枚举内，都会被拒绝，不会把坏数据交给模型。</p>
+        </div>
+
+        <div class="d3-code">
+          <h4>② 工具参数模型：模型传来的参数先过这里</h4>
+          <pre><code>class GetProjectStatusArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    project_name: str = Field(min_length=1, max_length=64)
+
+class WriteProjectNoteArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    filename: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,60}\.md$")
+    content: str = Field(min_length=1, max_length=4000)</code></pre>
+          <p>同一份模型既用于本地校验（<code>model_validate_json</code>），也通过 <code>model_json_schema()</code> 生成给模型看的工具菜单。文件名正则只允许字母、数字、下划线和连字符，不允许 <code>/</code>、<code>..</code> 或 <code>.txt</code>。</p>
+        </div>
+
+        <div class="d3-code">
+          <h4>③ 两个工具函数：真正干活的地方</h4>
+          <pre><code>def _load_projects() -> dict[str, ProjectState]:
+    raw = json.loads(PROJECTS_FILE.read_text(encoding="utf-8"))
+    return {name: ProjectState.model_validate(payload) for name, payload in raw.items()}
+
+def get_project_status(args: GetProjectStatusArgs) -> ProjectState:
+    projects = _load_projects()
+    if args.project_name not in projects:
+        raise ToolError(f"未找到项目：{args.project_name}")
+    return projects[args.project_name]
+
+def write_project_note(args: WriteProjectNoteArgs, outbox_dir=None) -> str:
+    base_dir = (outbox_dir or OUTBOX_DIR).resolve()
+    base_dir.mkdir(parents=True, exist_ok=True)
+    target = (base_dir / args.filename).resolve()
+    if not target.is_relative_to(base_dir):
+        raise ToolError("目标路径越出 outbox 目录，已拒绝写入")
+    target.write_text(args.content, encoding="utf-8")
+    if outbox_dir is None:
+        return target.relative_to(ROOT_DIR.resolve()).as_posix()
+    return str(target)</code></pre>
+          <p>其中 <code>ROOT_DIR</code> 是仓库根目录，<code>OUTBOX_DIR = ROOT_DIR / "runtime" / "outbox"</code>。<code>get_project_status</code> 只读；<code>write_project_note</code> 只能写入 <code>runtime/outbox</code>，并且解析后的路径必须仍在该目录内。</p>
+        </div>
+
+        <div class="d3-code">
+          <h4>④ 把工具菜单交给模型</h4>
+          <pre><code>def build_tool_definitions() -> list[dict]:
+    return [
+        {"type": "function", "function": {
+            "name": "get_project_status",
+            "description": "只读查询虚构项目的当前状态。",
+            "parameters": GetProjectStatusArgs.model_json_schema(),
+        }},
+        {"type": "function", "function": {
+            "name": "write_project_note",
+            "description": "把 Markdown 写入受控目录 runtime/outbox。",
+            "parameters": WriteProjectNoteArgs.model_json_schema(),
+        }},
+    ]</code></pre>
+          <p>调用模型时传 <code>tools=build_tool_definitions()</code>，<code>tool_choice="auto"</code>。模型只拿到菜单，拿不到你的 Python 代码，也不能自己执行它们。</p>
+        </div>
+
+        <div class="d3-code">
+          <h4>⑤ 核心循环：模型 → 工具 → 模型</h4>
+          <pre><code>for round_no in range(1, MAX_ROUNDS + 1):
+    response = client.chat.completions.create(
+        model=model, messages=messages, tools=tools, tool_choice="auto",
+    )
+    message = response.choices[0].message
+    tool_calls = message.tool_calls or []
+
+    if not tool_calls:                       # 没有工单 → 最终答复
+        return (message.content or "").strip()
+
+    # 1) 先把 assistant 的工单追加进历史
+    messages.append({
+        "role": "assistant",
+        "content": message.content or "",
+        "tool_calls": [
+            {"id": c.id, "type": "function",
+             "function": {"name": c.function.name, "arguments": c.function.arguments}}
+            for c in tool_calls
+        ],
+    })
+    # 2) 逐个执行工具，把结果以 role="tool" 回传
+    for call in tool_calls:
+        result = execute_tool(call.function.name, call.function.arguments)
+        messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+else:
+    raise RuntimeError(f"超过最大工具调用轮数 {MAX_ROUNDS}")</code></pre>
+          <p>每一轮都重新发送累积的 <code>messages</code>。所以上一轮追加的 assistant 工单和 tool 结果，模型下一轮都能看到。</p>
+        </div>
+
+        <div class="d3-code">
+          <h4>⑥ <code>execute_tool</code>：统一做白名单、校验与错误兜底</h4>
+          <pre><code>def execute_tool(name: str, arguments_json: str) -> str:
+    try:
+        if name == "get_project_status":
+            args = GetProjectStatusArgs.model_validate_json(arguments_json)
+            state = get_project_status(args)
+            payload = {"ok": True, "project": state.model_dump()}
+        elif name == "write_project_note":
+            args = WriteProjectNoteArgs.model_validate_json(arguments_json)
+            saved_path = write_project_note(args)
+            payload = {"ok": True, "saved_path": saved_path}
+        else:
+            raise ToolError(f"未知工具：{name}")
+    except (ValidationError, ToolError, OSError) as exc:
+        payload = {"ok": False, "error": str(exc)}
+    return json.dumps(payload, ensure_ascii=False)</code></pre>
+          <p>实际代码会把 <code>ValidationError</code> 格式化成字段级错误。无论哪种失败，都返回 <code>{"ok": false, "error": "..."}</code> 回传给模型，程序本身不崩溃。</p>
+        </div>
+
+        <div class="d3-code">
+          <h4>⑦ 运行后应该看到什么</h4>
+          <pre><code>[round 1] finish_reason=tool_calls, tool_calls=1
+  [tool_call] get_project_status({"project_name": "Demo-Gateway"})
+  [tool_result] {"ok": true, "project": {"project_name": "Demo-Gateway", ...}}
+[round 2] finish_reason=tool_calls, tool_calls=1
+  [tool_call] write_project_note({"filename": "demo-gateway-next-step.md", "content": "..."})
+  [tool_result] {"ok": true, "saved_path": "runtime/outbox/demo-gateway-next-step.md"}
+[round 3] finish_reason=stop, tool_calls=0
+
+最终答复：已完成 ...</code></pre>
+          <p>生成的 <code>runtime/outbox/demo-gateway-next-step.md</code> 大致包含：</p>
+          <pre><code># Demo-Gateway 明日行动清单
+
+- 当前阶段：联调
+- 已完成：Modbus TCP 周期读取、断线重连
+
+## 明日行动项
+1. 补齐日志埋点：记录 slave_id、寄存器地址、耗时、异常类型
+2. 定位偶发读取超时
+3. 量化超时发生频率
+
+## 待确认问题
+- 偶发读取超时的发生频率尚不清楚</code></pre>
+        </div>
+
         <ol class="step-list">
           <li class="step">
             <div class="step-main">
@@ -1354,7 +1538,7 @@ python week1/test_project_state.py -v</code></pre>
           <li class="step">
             <div class="step-main">
               <div class="step-top"><span class="time-badge">10–25 分钟</span><h3 class="step-title">读懂两个工具与安全边界</h3></div>
-              <p class="step-desc">打开 <a href="week1/demo_tools.py">week1/demo_tools.py</a> 和 <a href="week1/fixtures/demo_projects.json">week1/fixtures/demo_projects.json</a>：看两个工具的 Pydantic 参数、文件名正则、<code>runtime/outbox</code> 路径限制，以及 <code>execute_tool</code> 如何把错误变成 <code>{"ok": false}</code>。</p>
+              <p class="step-desc">读上面的「开始前要用的前置知识」和「把代码读懂」①②③：重点看两个工具的参数模型、文件名正则、<code>runtime/outbox</code> 路径限制，以及 <code>execute_tool</code> 如何把错误变成 <code>{"ok": false}</code>。</p>
               <p class="step-note">注意：<code>get_project_status</code> 直接复用 D2 的 <code>ProjectState</code> 校验 fixture——这就是 D2 → D3 的连续性。</p>
             </div>
           </li>
@@ -1389,15 +1573,15 @@ python week1/test_project_state.py -v</code></pre>
 
           <li class="step">
             <div class="step-main">
-              <div class="step-top"><span class="time-badge">65–80 分钟</span><h3 class="step-title">自测与可选小实验</h3></div>
-              <p class="step-desc">回答文末 4 个自检问题。可选实验：把 <code>week1/day03_tool_calling.py</code> 的 <code>DEMO_TASK</code> 临时改成“只查询 Demo-Gateway 的状态，不要写文件”，重跑，观察模型是否只调用一次 <code>get_project_status</code>；看完后恢复原任务。</p>
+              <div class="step-top"><span class="time-badge">65–80 分钟</span><h3 class="step-title">自测：讲清整条流程</h3></div>
+              <p class="step-desc">对照上面的运行日志与生成文件示例，回答文末 4 个自检问题。如果能不看资料说清“模型提了哪些工具调用、程序在哪里校验、结果如何回传”，就掌握了今天的核心。</p>
             </div>
           </li>
 
           <li class="step">
             <div class="step-main">
               <div class="step-top"><span class="time-badge">80–90 分钟</span><h3 class="step-title">记录、提交、收工</h3></div>
-              <p class="step-desc">填写 <a href="notes/week1-day03.md">notes/week1-day03.md</a> 的实验记录，更新 <code>PROGRESS.md</code>，提交推送。90 分钟到点硬停。</p>
+              <p class="step-desc">把今天的实验结果写进 <code>notes/week1-day03.md</code> 的实验记录，更新 <code>PROGRESS.md</code>，提交推送。90 分钟到点硬停。</p>
               <div class="code-card">
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-d3-git">复制</button></div>
                 <pre><code id="code-d3-git">git status --short
@@ -1410,9 +1594,29 @@ git push</code></pre>
           </li>
         </ol>
 
+        <h3 class="d3-h3">自测：4 个问题（能答对就掌握）</h3>
+        <div class="quiz-grid">
+          <details class="quiz-card">
+            <summary>模型调用 <code>write_project_note(filename="../evil.md")</code>，在哪一步被拒绝？模型会收到什么？</summary>
+            <p><code>WriteProjectNoteArgs</code> 的文件名 <code>pattern</code> 校验失败；<code>execute_tool</code> 捕获 <code>ValidationError</code>，返回 <code>{"ok": false, "error": "..."}</code>。不会写文件，程序也不会崩溃。</p>
+          </details>
+          <details class="quiz-card">
+            <summary>为什么 <code>role="tool"</code> 的消息必须带 <code>tool_call_id</code>，并且要和 assistant 的 <code>tool_calls[].id</code> 对上？</summary>
+            <p>它把“工具结果”和“具体哪一次调用”配对起来。模型可能一轮发出多个 <code>tool_calls</code>，也可能连续多轮调用；没有 id 就无法知道结果属于哪张工单。</p>
+          </details>
+          <details class="quiz-card">
+            <summary>D3 的 <code>messages</code> 和 D1 的多轮 <code>messages</code> 有什么相同和不同？</summary>
+            <p>相同：都是列表，都靠调用方维护并在每轮重发。不同：D3 多出 <code>assistant.tool_calls</code> 和 <code>role="tool"</code> 消息，是“模型—工具”交互历史，用来完成一次任务，仍然只在内存里，没有落盘。</p>
+          </details>
+          <details class="quiz-card">
+            <summary><code>MAX_ROUNDS</code> 防的是什么？如果没有它会怎样？</summary>
+            <p>防止模型反复调用工具，导致死循环、延迟和费用失控。超过上限就报错停止；正常任务一般 2–3 轮就结束。</p>
+          </details>
+        </div>
+
         <div class="today-actions">
-          <span>完整主线、代码拆解与自检：<a href="notes/week1-day03.md">notes/week1-day03.md</a></span>
-          <span>工具：<a href="week1/demo_tools.py">demo_tools.py</a> · 回路：<a href="week1/day03_tool_calling.py">day03_tool_calling.py</a></span>
+          <span>本页已包含理解与运行 D3 所需的全部前置知识、核心代码和预期输出，不需要翻其它文件。</span>
+          <span>做完后把结果记入 <code>notes/week1-day03.md</code> 的实验记录即可。</span>
         </div>
       </div>
     </div>
@@ -1561,12 +1765,12 @@ git status --short</code></pre>
             </label>
             <div class="step-main">
               <div class="step-top"><span class="time-badge">10–25 分钟</span><h3 class="step-title">读懂契约并跑离线测试</h3></div>
-              <p class="step-desc">打开 <code>week1/project_state.py</code>，看 <code>ProjectState</code> 的字段、<code>Literal</code> 枚举和 <code>extra="forbid"</code>。先跑离线测试——这一步不需要真实 API。</p>
+              <p class="step-desc">读上面的 <code>ProjectState</code> 契约（字段、<code>Literal</code> 枚举和 <code>extra="forbid"</code> 都已在页面里）。先跑离线测试——这一步不需要真实 API。</p>
               <div class="code-card">
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-unit-tests">复制</button></div>
                 <pre><code id="code-unit-tests">python week1/test_project_state.py -v</code></pre>
               </div>
-              <p class="step-note">预期看到 <code>Ran 6 tests</code> 和 <code>OK</code>。重点看每个测试名：它们在验证“合法解析”以及“非法输入必须被拒绝”。</p>
+              <p class="step-note">预期看到 <code>Ran 7 tests</code> 和 <code>OK</code>。重点看每个测试名：它们在验证“合法解析”以及“非法输入必须被拒绝”。</p>
             </div>
           </li>
 
@@ -1577,14 +1781,19 @@ git status --short</code></pre>
             </label>
             <div class="step-main">
               <div class="step-top"><span class="time-badge">25–45 分钟</span><h3 class="step-title">分清“请求 JSON”与“校验契约”</h3></div>
-              <p class="step-desc">打开 <code>week1/day02_structured.py</code>：<code>request_state_json()</code> 只负责用 JSON 模式拿到一个字符串；<code>parse_project_state()</code> 才负责按字段校验。失败时打印字段级错误并退出，<strong>不写入任何状态</strong>。</p>
+              <p class="step-desc">看下面的当天核心代码：<code>request_state_json()</code> 只负责用 JSON 模式拿到一个字符串；<code>parse_project_state()</code> 才负责按字段校验。失败时打印字段级错误并退出，<strong>不写入任何状态</strong>。</p>
               <div class="code-card">
-                <div class="code-head"><span class="code-label">Python · 核心分离</span><button type="button" class="copy-btn" data-copy="code-request-validate">复制</button></div>
-                <pre><code id="code-request-validate">response = client.chat.completions.create(
+                <div class="code-head"><span class="code-label">Python · 请求与校验分离</span><button type="button" class="copy-btn" data-copy="code-request-validate">复制</button></div>
+                <pre><code id="code-request-validate">def parse_project_state(raw_text: str) -> ProjectState:
+    return ProjectState.model_validate_json(raw_text)
+
+# 调用处：先拿 JSON 字符串，再交给契约校验
+response = client.chat.completions.create(
     model=model,
     messages=messages,
     response_format={"type": "json_object"},
 )
+raw_text = response.choices[0].message.content or ""
 state = parse_project_state(raw_text)</code></pre>
               </div>
               <p class="step-desc">想一想：JSON 模式保证语法能解析，但谁能保证 <code>phase</code> 只能是四个值、缺字段会报错、未知字段会被拒绝？——只有 Pydantic 这一层契约校验。</p>
@@ -1689,7 +1898,7 @@ git push</code></pre>
         </div>
 
         <div class="today-actions">
-          <span>完整 Markdown 计划：<a href="notes/week1-day02.md">notes/week1-day02.md</a> · 语法不熟先回看 <a href="#syntax">Python 语法先修</a></span>
+          <span>本页已包含 D2 的契约、示例、代码与验收；做完后把结果记入 <code>notes/week1-day02.md</code> 即可。</span>
           <button type="button" class="reset-btn" id="reset-progress">重置今日勾选</button>
         </div>
       </div>
