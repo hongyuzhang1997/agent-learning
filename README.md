@@ -144,7 +144,18 @@ cat runtime/outbox/handoff-sodiumtrike.md
 - [test_tools.py](week1/test_tools.py)：8 个离线测试。
 - [week1-day03.md](notes/week1-day03.md)：主线、流程、概念与自检。
 
-验收：8 个离线测试通过；真实运行完成“查询状态 → 写交接摘要 → 最终答复”；`runtime/outbox/handoff-sodiumtrike.md` 包含当前阶段、已完成、当前阻塞、下一步、待确认问题；`runtime/outbox/` 生成的文件被 Git 忽略；路径穿越与非法参数被拒绝。
+### D3 浏览器界面
+
+```bash
+python week1/day03_web.py
+# 浏览器打开 http://127.0.0.1:8765
+```
+
+- [day03_web.py](week1/day03_web.py)：本地 HTTP 服务，仅监听 `127.0.0.1`。
+- [ui/day03.html](week1/ui/day03.html)：原生 HTML/CSS/JS 界面，展示项目状态、工具日志、最终答复与交接摘要预览。
+- 接口：`GET /api/status`、`POST /api/handoff`；后端复用 `run_tool_loop` 与 `execute_tool`。
+
+验收：8 个离线测试通过；真实运行完成“查询状态 → 写交接摘要 → 最终答复”；`runtime/outbox/handoff-sodiumtrike.md` 包含当前阶段、已完成、当前阻塞、下一步、待确认问题；浏览器界面可以查看状态并一键生成摘要；`runtime/outbox/` 生成的文件被 Git 忽略；路径穿越与非法参数被拒绝。
 
 ## 目录
 

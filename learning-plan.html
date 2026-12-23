@@ -1285,7 +1285,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
             <div class="today-meta">
               <span class="meta-pill"><strong>90 分钟</strong> · 6 步</span>
               <span class="meta-pill">前置：<strong>D2 已完成</strong></span>
-              <span class="meta-pill">产出：<strong>2 个工具 + 交接摘要 + 8 个测试</strong></span>
+              <span class="meta-pill">产出：<strong>2 个工具 + 交接摘要 + 网页界面</strong></span>
               <span class="status-badge"><span aria-hidden="true">◷</span> 计划已就绪 · 待执行</span>
             </div>
           </div>
@@ -1538,6 +1538,19 @@ else:
           <p>摘要里的每个事实都来自 <code>get_project_status</code> 的返回；模型只负责组织和措辞，不能自己补“阻塞”或“下一步”。</p>
         </div>
 
+        <div class="d3-code">
+          <h4>⑧ 浏览器界面：同一套工具，多一个入口</h4>
+          <pre><code>python week1/day03_web.py
+# 浏览器打开：http://127.0.0.1:8765</code></pre>
+          <p>页面读取 <code>GET /api/status</code> 展示 ProjectState；点击“生成交接摘要”时请求 <code>POST /api/handoff</code>。后端复用 <code>run_tool_loop</code>（只是把默认的 <code>print</code> 日志换成收集到列表），把 <code>logs</code>、<code>final</code>、<code>handoff</code> 和写入路径返回给浏览器。界面用原生 HTML/CSS/JS，没有前端框架；服务只监听 <code>127.0.0.1</code>。</p>
+          <pre><code>浏览器（HTML / CSS / JS）
+  ├─ GET  /api/status   → execute_tool("get_project_status", ...) → ProjectState
+  └─ POST /api/handoff  → run_tool_loop(..., log=lines.append)
+                          → 读取 runtime/outbox/handoff-sodiumtrike.md
+                          → 返回 { logs, final, handoff, saved_path }</code></pre>
+          <p>界面会显示：项目状态、三步流程（查询 → 写摘要 → 最终答复）、工具调用日志、最终答复、交接摘要预览与“复制摘要”按钮。</p>
+        </div>
+
         <ol class="step-list">
           <li class="step">
             <div class="step-main">
@@ -1576,7 +1589,7 @@ python week1/test_project_state.py -v</code></pre>
 
           <li class="step">
             <div class="step-main">
-              <div class="step-top"><span class="time-badge">40–65 分钟</span><h3 class="step-title">运行真实 Tool Calling 回路</h3></div>
+              <div class="step-top"><span class="time-badge">40–70 分钟</span><h3 class="step-title">运行真实 Tool Calling 回路（CLI + 网页界面）</h3></div>
               <p class="step-desc">观察日志中的 3 轮：Round 1 查询状态、Round 2 写文件、Round 3 最终答复。确认模型没有直接执行代码，而是只提交了 <code>tool_calls</code>。</p>
               <div class="code-card">
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-d3-run">复制</button></div>
@@ -1587,19 +1600,25 @@ python week1/test_project_state.py -v</code></pre>
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-d3-cat">复制</button></div>
                 <pre><code id="code-d3-cat">cat runtime/outbox/handoff-sodiumtrike.md</code></pre>
               </div>
+              <p class="step-desc">再试网页界面：另开一个终端启动本地服务，用浏览器查看和操作同一套工具链路。</p>
+              <div class="code-card">
+                <div class="code-head"><span class="code-label">Git Bash · 第二个终端</span><button type="button" class="copy-btn" data-copy="code-d3-ui">复制</button></div>
+                <pre><code id="code-d3-ui">python week1/day03_web.py</code></pre>
+              </div>
+              <p class="step-note">浏览器打开 <code>http://127.0.0.1:8765</code>，点击“生成交接摘要”，查看项目状态、工具日志、最终答复和交接摘要预览；按 <code>Ctrl+C</code> 停止服务。</p>
             </div>
           </li>
 
           <li class="step">
             <div class="step-main">
-              <div class="step-top"><span class="time-badge">65–80 分钟</span><h3 class="step-title">自测：讲清整条流程</h3></div>
-              <p class="step-desc">对照上面的运行日志与生成文件示例，回答文末 5 个自检问题。如果能不看资料说清“模型提了哪些工具调用、程序在哪里校验、结果如何回传”，就掌握了今天的核心。</p>
+              <div class="step-top"><span class="time-badge">70–82 分钟</span><h3 class="step-title">自测：讲清整条流程</h3></div>
+              <p class="step-desc">对照上面的运行日志与生成文件示例，回答文末 6 个自检问题。如果能不看资料说清“模型提了哪些工具调用、程序在哪里校验、界面如何复用同一套后端”，就掌握了今天的核心。</p>
             </div>
           </li>
 
           <li class="step">
             <div class="step-main">
-              <div class="step-top"><span class="time-badge">80–90 分钟</span><h3 class="step-title">记录、提交、收工</h3></div>
+              <div class="step-top"><span class="time-badge">82–90 分钟</span><h3 class="step-title">记录、提交、收工</h3></div>
               <p class="step-desc">把今天的实验结果写进 <code>notes/week1-day03.md</code> 的实验记录，更新 <code>PROGRESS.md</code>，提交推送。90 分钟到点硬停。</p>
               <div class="code-card">
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-d3-git">复制</button></div>
@@ -1613,7 +1632,7 @@ git push</code></pre>
           </li>
         </ol>
 
-        <h3 class="d3-h3">自测：5 个问题（能答对就掌握）</h3>
+        <h3 class="d3-h3">自测：6 个问题（能答对就掌握）</h3>
         <div class="quiz-grid">
           <details class="quiz-card">
             <summary>模型调用 <code>write_project_note(filename="../evil.md")</code>，在哪一步被拒绝？模型会收到什么？</summary>
@@ -1634,6 +1653,10 @@ git push</code></pre>
           <details class="quiz-card">
             <summary>如果 <code>get_project_status</code> 的结果里没有“当前阻塞”，模型可以自己补一个吗？为什么？</summary>
             <p>不可以。模型只能组织工具返回的事实；缺失的信息应标为“未知 / 待确认”，而不是编造。交接摘要里每个事实都要能追溯到工具结果。</p>
+          </details>
+          <details class="quiz-card">
+            <summary>浏览器点击“生成交接摘要”后，后端实际做了什么？它复用了哪条链路？</summary>
+            <p>浏览器请求 <code>POST /api/handoff</code>；本地 Python 服务调用与 CLI 相同的 <code>run_tool_loop</code>，模型提交 <code>tool_calls</code>，<code>execute_tool</code> 校验并执行工具，文件写入 <code>handoff-sodiumtrike.md</code>，服务读取文件后把 <code>logs / final / handoff / saved_path</code> 返回页面。界面不是第二套逻辑。</p>
           </details>
         </div>
 
@@ -1966,8 +1989,8 @@ git push</code></pre>
           <article class="day-card current" id="day-d3">
             <div class="dc-top"><span class="dc-day">DAY 03</span><span class="dc-status">◉ 下一步</span></div>
             <h4 class="dc-title">Tool Calling</h4>
-            <p class="dc-summary">用 <code>get_project_status</code> 查询虚构项目 SodiumTrike-Demo 状态，再用 <code>write_project_note</code> 生成给子对话的交接摘要；理解 tool_calls 回路。</p>
-            <p class="dc-outcome">前置：D2 ProjectState<br>产出：2 个工具 + 交接摘要</p>
+            <p class="dc-summary">用 <code>get_project_status</code> 查询虚构项目 SodiumTrike-Demo 状态，再用 <code>write_project_note</code> 生成给子对话的交接摘要；配一个本地网页界面。</p>
+            <p class="dc-outcome">前置：D2 ProjectState<br>产出：2 个工具 + 交接摘要 + 网页界面</p>
             <a class="dc-link" href="#d3">回到 D3 主线 ↑</a>
           </article>
           <article class="day-card upcoming" id="day-d4">

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -65,7 +66,12 @@ def to_assistant_message(message) -> dict:
     }
 
 
-def run_tool_loop(client: OpenAI, model: str, task: str) -> str:
+def run_tool_loop(
+    client: OpenAI,
+    model: str,
+    task: str,
+    log: Callable[[str], None] = print,
+) -> str:
     """Run model -> tool calls -> tool results -> model until final answer."""
     tools = build_tool_definitions()
     messages: list[dict] = [
@@ -82,8 +88,8 @@ def run_tool_loop(client: OpenAI, model: str, task: str) -> str:
         )
         message = response.choices[0].message
         tool_calls = message.tool_calls or []
-        print(f"[round {round_no}] finish_reason={response.choices[0].finish_reason}, "
-              f"tool_calls={len(tool_calls)}")
+        log(f"[round {round_no}] finish_reason={response.choices[0].finish_reason}, "
+            f"tool_calls={len(tool_calls)}")
 
         if not tool_calls:
             final = (message.content or "").strip()
@@ -93,10 +99,10 @@ def run_tool_loop(client: OpenAI, model: str, task: str) -> str:
 
         messages.append(to_assistant_message(message))
         for call in tool_calls:
-            print(f"  [tool_call] {call.function.name}({call.function.arguments})")
+            log(f"  [tool_call] {call.function.name}({call.function.arguments})")
             result = execute_tool(call.function.name, call.function.arguments)
             preview = result if len(result) <= 240 else result[:240] + "..."
-            print(f"  [tool_result] {preview}")
+            log(f"  [tool_result] {preview}")
             messages.append(
                 {"role": "tool", "tool_call_id": call.id, "content": result}
             )

@@ -103,7 +103,7 @@ assistant { content: "", tool_calls: [{ id, type, function: { name, arguments } 
 tool      { tool_call_id: <同一个 id>, content: "工具返回的 JSON 字符串" }
 ```
 
-## 五、代码怎么读（对应页面里的 7 段内联代码）
+## 五、代码怎么读（对应页面里的 8 段内联代码）
 
 1. **虚构数据**：`SodiumTrike-Demo` 的 6 个字段与 `ProjectState` 一致；读取后用 `ProjectState.model_validate(payload)` 校验。
 2. **工具参数模型**：
@@ -115,10 +115,23 @@ tool      { tool_call_id: <同一个 id>, content: "工具返回的 JSON 字符�
    - `write_project_note` 把路径解析到 `runtime/outbox`，`is_relative_to` 检查通过后才写文件。
 4. **`execute_tool`**：按工具名分发；解析/校验参数；异常统一转为 `{"ok": false, "error": ...}`。
 5. **`run_tool_loop`**：调用模型；有 `tool_calls` 时追加 assistant 工单和 tool 结果；无 `tool_calls` 时返回最终文本；超过 `MAX_ROUNDS` 报错。
+6. **浏览器界面**：`day03_web.py` 用标准库 HTTP 服务提供 `/api/status` 和 `/api/handoff`；`ui/day03.html` 用原生 HTML/CSS/JS 展示状态、日志、最终答复和交接摘要预览。
 
 > 完整代码、预期日志与生成文件示例都已在 `learning-plan.html#d3` 页面内联，不需要打开其它文件。
 
-## 六、90 分钟任务清单
+## 六、浏览器界面（同一套工具，多一个入口）
+
+```bash
+python week1/day03_web.py
+# 浏览器打开 http://127.0.0.1:8765
+```
+
+- `GET /api/status`：只读返回 `SodiumTrike-Demo` 的 ProjectState 和当前任务；
+- `POST /api/handoff`：调用与 CLI 相同的 `run_tool_loop`，把模型申请的工具调用执行完，返回 `logs`、`final`、`handoff` 和 `saved_path`；
+- 页面提供“生成交接摘要”“刷新项目状态”“复制摘要”按钮；服务只监听 `127.0.0.1`，不依赖前端框架，也不暴露密钥。
+- 浏览器界面不是第二套逻辑，只是复用同一套工具调用回路的外壳；第 2 周换成 LangGraph 时，界面和 API 都可以继续复用。
+
+## 七、90 分钟任务清单
 
 ### 0–10 分钟：确认环境与主线
 
@@ -148,7 +161,7 @@ python week1/test_tools.py -v
 
 预期：`Ran 8 tests` 和 `OK`。测试覆盖未知项目、未知工具、非法参数、路径穿越、空内容。
 
-### 40–65 分钟：运行真实调用回路
+### 40–70 分钟：运行真实调用回路（CLI + 网页界面）
 
 ```bash
 python week1/day03_tool_calling.py
@@ -162,11 +175,20 @@ cat runtime/outbox/handoff-sodiumtrike.md
 
 确认文件在 `runtime/outbox/`，内容包含当前阶段、已完成、当前阻塞、下一步、待确认问题，且 `runtime/` 被 Git 忽略。
 
-### 65–80 分钟：自测
+再用浏览器界面操作一次（另开一个终端）：
 
-回答页面文末的 5 个自检问题，能讲清：哪些内容必须来自工具返回、模型可能在哪里出错、程序在哪一层拦截。
+```bash
+python week1/day03_web.py
+# 浏览器打开 http://127.0.0.1:8765，点击“生成交接摘要”
+```
 
-### 80–90 分钟：记录、提交、收工
+页面会显示项目状态、三步流程、工具调用日志、最终答复和交接摘要预览；按 `Ctrl+C` 停止服务。
+
+### 70–82 分钟：自测
+
+回答页面文末的 6 个自检问题，能讲清：哪些内容必须来自工具返回、模型可能在哪里出错、程序在哪一层拦截、界面如何复用同一套后端。
+
+### 82–90 分钟：记录、提交、收工
 
 填写本文件的实验记录，更新 `PROGRESS.md`，提交推送：
 
@@ -191,7 +213,8 @@ git -c http.curloptResolve="+github.com:443:20.205.243.166,20.6.7.17" push
 - [ ] `python week1/day03_tool_calling.py` 日志中出现 `get_project_status` 和 `write_project_note` 两次工具调用。
 - [ ] 生成 `runtime/outbox/handoff-sodiumtrike.md`，内容包含五个部分：当前阶段、已完成、当前阻塞、下一步、待确认问题。
 - [ ] 交接摘要的每个事实都来自 `get_project_status` 的返回，没有编造。
-- [ ] 能解释 `tool_calls`、`tool_call_id`、`role="tool"`、`MAX_ROUNDS`。
+- [ ] 浏览器打开 `http://127.0.0.1:8765` 能查看项目状态，并点击“生成交接摘要”看到日志、最终答复和摘要预览。
+- [ ] 能解释 `tool_calls`、`tool_call_id`、`role="tool"`、`MAX_ROUNDS`，以及界面接口如何复用 `run_tool_loop`。
 - [ ] `git status --short` 中没有 `.env` 和 `runtime/` 文件。
 
 ## 五分钟自检
@@ -201,11 +224,13 @@ git -c http.curloptResolve="+github.com:443:20.205.243.166,20.6.7.17" push
 3. D3 的 `messages` 和 D1 的多轮 `messages` 有什么相同和不同？D3 结束后这些消息保存在哪里？
 4. `MAX_ROUNDS` 防的是什么问题？如果没有它会怎样？
 5. 如果 `get_project_status` 的结果里没有“当前阻塞”，模型应该怎么处理？为什么不能自己补一个？
+6. 浏览器点击“生成交接摘要”后，后端实际做了什么？它复用了哪条链路？
 
 ## 实验记录
 
 - 离线测试结果（`python week1/test_tools.py -v`）：
 - 真实调用结果（`python week1/day03_tool_calling.py`）：
+- 浏览器界面结果（`python week1/day03_web.py` → `http://127.0.0.1:8765`）：
 - 工具调用链（工具名 + 参数摘要）：
 - 生成的文件路径与内容摘要：
 - 报错与处理（脱敏）：
@@ -215,9 +240,9 @@ git -c http.curloptResolve="+github.com:443:20.205.243.166,20.6.7.17" push
 
 ```markdown
 - **日期与学习时长**：____；____ 分钟（按实际填写）。
-- **今日完成**：完成 D3 Tool Calling；用 `get_project_status` + `write_project_note` 生成 `SodiumTrike-Demo` 子对话交接摘要；8 个离线测试通过。
-- **关键代码/文件路径**：`week1/demo_tools.py`、`week1/day03_tool_calling.py`、`week1/test_tools.py`、`week1/fixtures/demo_projects.json`、`learning-plan.html`。
-- **已验证**：8 个离线测试全部通过；真实调用完成 查询 → 写交接摘要 → 最终答复；非法工具、非法参数、路径穿越被拒绝；runtime 输出被 Git 忽略。
+- **今日完成**：完成 D3 Tool Calling；用 `get_project_status` + `write_project_note` 生成 `SodiumTrike-Demo` 子对话交接摘要；CLI 与浏览器界面都跑通；8 个离线测试通过。
+- **关键代码/文件路径**：`week1/demo_tools.py`、`week1/day03_tool_calling.py`、`week1/day03_web.py`、`week1/ui/day03.html`、`week1/test_tools.py`、`week1/fixtures/demo_projects.json`、`learning-plan.html`。
+- **已验证**：8 个离线测试全部通过；真实调用完成 查询 → 写交接摘要 → 最终答复；浏览器界面能展示状态、日志、最终答复和摘要预览；非法工具、非法参数、路径穿越被拒绝；runtime 输出被 Git 忽略。
 - **未验证**：其他模型/服务商兼容性；D4 状态持久化尚未开始。
 - **当前阻塞**：无 / 填写脱敏后的错误信息。
 - **明日第一步**：先 `git pull --ff-only`，进入 D4：项目状态记录器（把 ProjectState 保存到本地 JSON/SQLite，生成可恢复的交接状态）。

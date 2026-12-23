@@ -4,10 +4,10 @@
 
 - **当前周/天**：第 1 周 / D3（材料已按“交接助手”方向更新，待执行）
 - **日期**：2026-12-23
-- **已完成产物**：D1、D2 已验收并推送；D3 起始代码、虚构数据、8 个离线测试、主线笔记与 HTML 专区已按新方向改版：虚构项目 `SodiumTrike-Demo`（嵌入式 / 上位机 / App），任务改为“查询项目状态 → 生成给下一个子对话的交接摘要”。
+- **已完成产物**：D1、D2 已验收并推送；D3 起始代码、虚构数据、8 个离线测试、主线笔记、HTML 专区与本地网页界面已按新方向改版：虚构项目 `SodiumTrike-Demo`（嵌入式 / 上位机 / App），任务改为“查询项目状态 → 生成给下一个子对话的交接摘要”。
 - **当前阻塞**：无；D3 尚未由本人执行验收。
-- **当前目标**：按新主线完成 D3：`get_project_status` → 生成 `handoff-sodiumtrike.md` → 最终答复，并理解 tool_calls 回路。
-- **下一步命令**：`source .venv/Scripts/activate && python week1/test_tools.py -v`
+- **当前目标**：按新主线完成 D3：`get_project_status` → 生成 `handoff-sodiumtrike.md` → 最终答复，并理解 tool_calls 回路；同时体验浏览器界面。
+- **下一步命令**：`source .venv/Scripts/activate && python week1/test_tools.py -v`；界面：`python week1/day03_web.py` → `http://127.0.0.1:8765`
 
 > 只有实际运行并观察到结果后，才能把对应事项改成“已验证”。
 
@@ -18,16 +18,17 @@
 - **日期与学习时长**：2026-12-23；D2 已记 120 分钟（2 小时）；D3 学习时长待完成后填写。
 - **今日完成**：
   - 按“研发主脑 / 交接助手”方向改版 D3：虚构项目统一为 `SodiumTrike-Demo`（嵌入式 / 上位机 / App），任务改为查询状态后生成给下一个子对话的交接摘要；
+  - 新增本地网页界面：`week1/day03_web.py`（标准库 HTTP 服务，仅监听 127.0.0.1）+ `week1/ui/day03.html`（原生 HTML/CSS/JS）；提供 `GET /api/status`、`POST /api/handoff`，复用同一套 `run_tool_loop` 与 `execute_tool`；
   - 同步更新 `week1/fixtures/demo_projects.json`、`week1/demo_tools.py`、`week1/day03_tool_calling.py`、`week1/test_tools.py`、`notes/week1-day03.md`、`README.md`、`learning-plan.html`；
-  - HTML D3 继续保持自包含：前置 `messages` / `ProjectState`、7 段核心代码、预期日志和交接摘要样例都已内联；删除语法卡片的行号/出处标记。
+  - HTML D3 继续保持自包含：前置 `messages` / `ProjectState`、8 段核心代码与界面说明、预期日志和交接摘要样例都已内联；删除语法卡片的行号/出处标记。
 - **关键代码/文件路径**：
-  - `week1/demo_tools.py`、`week1/day03_tool_calling.py`、`week1/test_tools.py`、`week1/fixtures/demo_projects.json`。
+  - `week1/demo_tools.py`、`week1/day03_tool_calling.py`、`week1/day03_web.py`、`week1/ui/day03.html`、`week1/test_tools.py`、`week1/fixtures/demo_projects.json`。
   - `notes/week1-day03.md`、`learning-plan.html`、`README.md`、`PROGRESS.md`。
 - **已验证/未验证**：
-  - 已验证（准备阶段）：8 个离线测试全部通过；真实调用完成 3 轮：`get_project_status("SodiumTrike-Demo")` → `write_project_note("handoff-sodiumtrike.md")` → 最终答复；生成 `runtime/outbox/handoff-sodiumtrike.md`，内容包含当前阶段、已完成、当前阻塞、下一步、待确认问题；`runtime/` 被 Git 忽略。
-  - 未验证（你的 D3 验收）：本人运行 8 个测试、运行 `day03_tool_calling.py`、填写实验记录、更新进度；D4 尚未开始。
+  - 已验证（准备阶段）：8 个离线测试全部通过；真实调用完成 3 轮：`get_project_status("SodiumTrike-Demo")` → `write_project_note("handoff-sodiumtrike.md")` → 最终答复；生成 `runtime/outbox/handoff-sodiumtrike.md`；浏览器界面（无头 Edge）能加载状态、点击“生成交接摘要”、显示日志/最终答复/摘要预览；`runtime/` 被 Git 忽略。
+  - 未验证（你的 D3 验收）：本人运行 8 个测试、运行 `day03_tool_calling.py`、运行 `day03_web.py` 并在浏览器操作、填写实验记录、更新进度；D4 尚未开始。
 - **当前阻塞**：无。
-- **下次第一步**：先 `git pull --ff-only`，打开 `learning-plan.html#d3` 或 `notes/week1-day03.md`，按“主线 → 流程 → 概念 → 代码”阅读；先跑 `python week1/test_tools.py -v`。
+- **下次第一步**：先 `git pull --ff-only`，打开 `learning-plan.html#d3` 或 `notes/week1-day03.md`，按“主线 → 流程 → 概念 → 代码”阅读；先跑 `python week1/test_tools.py -v`，再运行 `python week1/day03_web.py` 打开 `http://127.0.0.1:8765` 体验界面。
 - **面试可讲的 3 个概念**：
   1. 模型只生成 `tool_calls`，不直接执行代码；真正执行的是程序的白名单工具。
   2. 工具结果以 `role="tool"` + 相同 `tool_call_id` 回传，模型下一轮才能看到结果。

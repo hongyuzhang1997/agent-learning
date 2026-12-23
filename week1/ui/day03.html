@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SodiumTrike-Demo · 交接摘要界面</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f4ee;
+  --surface: #ffffff;
+  --surface-soft: #fbfaf7;
+  --text: #1c2430;
+  --text-2: #5b6673;
+  --text-3: #7a8490;
+  --border: rgba(28, 36, 48, 0.11);
+  --border-strong: rgba(28, 36, 48, 0.18);
+  --accent: #257de0;
+  --accent-strong: #1b64be;
+  --accent-ink: #1757ac;
+  --accent-soft: #eaf3ff;
+  --accent-border: #b9d6fa;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e8f6ea;
+  --good-border: #a8d6ae;
+  --warn-ink: #7a4a00;
+  --warn-soft: #fff4df;
+  --warn-border: #f1d59f;
+  --bad-ink: #9b1c1c;
+  --bad-soft: #fff0f0;
+  --bad-border: #f0b4b4;
+  --code-bg: #f3f1ea;
+  --code-border: #e3ded1;
+  --code-text: #202833;
+  --shadow: 0 1px 2px rgba(28, 36, 48, 0.04), 0 12px 32px rgba(28, 36, 48, 0.06);
+  --radius: 20px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text);
+  background: linear-gradient(180deg, #fbfaf6 0, var(--page) 380px);
+  font-family: var(--font-sans); font-size: 16px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; }
+code { font-family: var(--font-mono); }
+:not(pre) > code { padding: 1px 6px; border: 1px solid #e6e1d5; border-radius: 6px; background: #f0ede4; color: #334155; font-size: 0.86em; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 14px 16px; overflow: auto; border: 1px solid var(--code-border); border-radius: 12px; background: var(--code-bg); color: var(--code-text); font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.65; }
+:focus-visible { outline: 3px solid rgba(37, 125, 224, 0.45); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+.topbar { border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-ink)); color: #fff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 8px 16px rgba(27, 100, 190, 0.2); }
+.brand strong { display: block; font-size: 0.96rem; line-height: 1.3; }
+.brand small { display: block; color: var(--text-2); font-size: 0.74rem; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text-2); font-size: 0.76rem; font-weight: 650; white-space: nowrap; }
+.pill.subtle { background: var(--surface-soft); font-weight: 600; }
+
+.container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.hero { padding: 38px 0 24px; }
+.eyebrow { display: inline-block; color: var(--accent-ink); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 8px; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -0.03em; }
+.hl { color: var(--accent-ink); background: linear-gradient(transparent 68%, #fbe4a8 68%); padding: 0 0.05em; }
+.lead { margin: 0; max-width: 76ch; color: var(--text-2); font-size: 0.96rem; line-height: 1.8; }
+
+.app-grid { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 16px; align-items: start; }
+.output-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px; margin-top: 16px; align-items: stretch; }
+.panel { min-width: 0; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.output-panel { margin-top: 16px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.panel-head h2 { margin: 0; font-size: 1.03rem; }
+.panel-sub { margin: -4px 0 14px; color: var(--text-3); font-size: 0.8rem; }
+.phase { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 0.76rem; font-weight: 750; white-space: nowrap; }
+
+.state-block { margin-top: 13px; }
+.state-block h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 6px; color: var(--text-2); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; }
+.state-block h3::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.state-block.blockers h3::before { background: var(--warn-border); }
+.state-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.state-list li { position: relative; padding: 8px 10px 8px 28px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); color: var(--text-2); font-size: 0.84rem; line-height: 1.6; }
+.state-list li::before { content: "✓"; position: absolute; left: 9px; top: 8px; color: var(--good-ink); font-size: 0.72rem; font-weight: 800; }
+.state-list.blockers li::before { content: "!"; color: var(--warn-ink); }
+.state-list .empty { color: var(--text-3); font-style: italic; }
+.state-list .empty::before { content: "–"; color: var(--text-3); }
+
+.task-box { padding: 12px 14px; border: 1px solid var(--accent-border); border-radius: 13px; background: var(--accent-soft); }
+.task-box span { display: block; margin-bottom: 3px; color: var(--accent-ink); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.task-box p { margin: 0; color: var(--text); font-size: 0.86rem; line-height: 1.7; }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.flow li { display: flex; align-items: flex-start; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); color: var(--text-2); font-size: 0.78rem; line-height: 1.45; }
+.flow-num { width: 22px; height: 22px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #d4d9e0; border-radius: 50%; background: #fff; color: var(--text-2); font-size: 0.68rem; font-weight: 800; }
+.flow strong { display: block; color: var(--text); font-size: 0.8rem; }
+.flow small { display: block; color: var(--text-3); font-family: var(--font-mono); font-size: 0.66rem; }
+.flow li.done { border-color: var(--good-border); background: var(--good-soft); }
+.flow li.done .flow-num { border-color: var(--good-border); background: var(--good-ink); color: #fff; }
+.flow li.active { border-color: var(--accent-border); background: var(--accent-soft); }
+.flow li.active .flow-num { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 15px; border: 1px solid transparent; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 750; transition: background 0.15s ease, transform 0.15s ease; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:disabled { cursor: wait; opacity: 0.65; }
+.btn.primary { background: var(--accent-strong); color: #fff; box-shadow: 0 8px 18px rgba(27, 100, 190, 0.2); }
+.btn.primary:hover:not(:disabled) { background: var(--accent-ink); }
+.btn.ghost { background: #fff; border-color: var(--border-strong); color: var(--text); }
+.btn.ghost:hover:not(:disabled) { background: var(--surface-soft); }
+.btn.small { min-height: 32px; padding: 0 11px; font-size: 0.76rem; background: #fff; border-color: var(--border-strong); color: var(--text-2); }
+.btn.small:hover:not(:disabled) { background: var(--surface-soft); color: var(--text); }
+.status-text { margin: 12px 0 0; color: var(--text-2); font-size: 0.8rem; }
+.status-text.busy { color: var(--accent-ink); font-weight: 650; }
+.status-text.ok { color: var(--good-ink); font-weight: 650; }
+.status-text.bad { color: var(--bad-ink); font-weight: 650; }
+.error-box { margin-top: 11px; padding: 10px 12px; border: 1px solid var(--bad-border); border-radius: 11px; background: var(--bad-soft); color: var(--bad-ink); font-size: 0.82rem; line-height: 1.65; overflow-wrap: anywhere; }
+.foot-note { margin: 14px 0 0; color: var(--text-3); font-size: 0.74rem; }
+
+.log-box { max-height: 290px; min-height: 150px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.77rem; }
+.answer-box { min-height: 150px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); color: var(--text-2); font-size: 0.86rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer-box.muted { font-style: italic; color: var(--text-3); }
+.saved-path { margin: -4px 0 10px; color: var(--text-2); font-size: 0.8rem; }
+.handoff-box { max-height: 360px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.82rem; background: #fffdf9; }
+.page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 22px 0 34px; color: var(--text-3); font-size: 0.76rem; }
+
+@media (max-width: 900px) {
+  .app-grid, .output-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .container { width: min(1180px, calc(100% - 28px)); }
+  .topbar-inner { padding: 8px 0; }
+  .pill { white-space: normal; }
+  .panel { padding: 16px; border-radius: 16px; }
+  .flow { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ST</span>
+      <div>
+        <strong>SodiumTrike-Demo</strong>
+        <small>研发主脑 · 交接摘要界面（虚构 Demo）</small>
+      </div>
+    </div>
+    <span class="pill">本地网页界面 · 127.0.0.1</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow">Day 3 · Tool Calling · 浏览器界面</span>
+    <h1>给下一个子对话的<br><span class="hl">交接摘要</span></h1>
+    <p class="lead">在浏览器里查看项目状态、点击生成交接摘要。模型只提交 <code>tool_calls</code>，本机 Python 程序校验并执行白名单工具，再把摘要写入 <code>runtime/outbox/</code>。页面与本页数据全部为虚构。</p>
+  </section>
+
+  <div class="app-grid">
+    <section class="panel state-panel" aria-labelledby="state-title">
+      <div class="panel-head">
+        <h2 id="state-title">项目状态</h2>
+        <span class="phase" id="phase">加载中…</span>
+      </div>
+      <p class="panel-sub" id="projectName">SodiumTrike-Demo</p>
+
+      <div class="state-block">
+        <h3>已完成</h3>
+        <ul class="state-list" id="completedList"></ul>
+      </div>
+      <div class="state-block blockers">
+        <h3>当前阻塞</h3>
+        <ul class="state-list blockers" id="blockersList"></ul>
+      </div>
+      <div class="state-block">
+        <h3>下一步</h3>
+        <ul class="state-list" id="nextStepsList"></ul>
+      </div>
+      <div class="state-block">
+        <h3>待确认问题</h3>
+        <ul class="state-list" id="openQuestionsList"></ul>
+      </div>
+    </section>
+
+    <section class="panel run-panel" aria-labelledby="run-title">
+      <div class="panel-head">
+        <h2 id="run-title">生成交接摘要</h2>
+        <span class="pill subtle">调用真实模型与本地工具</span>
+      </div>
+
+      <div class="task-box">
+        <span>任务</span>
+        <p id="taskText">加载中…</p>
+      </div>
+
+      <ol class="flow" aria-label="调用流程">
+        <li id="step-1"><span class="flow-num">1</span><div><strong>查询状态</strong><small>get_project_status</small></div></li>
+        <li id="step-2"><span class="flow-num">2</span><div><strong>写交接摘要</strong><small>write_project_note</small></div></li>
+        <li id="step-3"><span class="flow-num">3</span><div><strong>最终答复</strong><small>assistant.content</small></div></li>
+      </ol>
+
+      <div class="actions">
+        <button id="runBtn" class="btn primary" type="button">生成交接摘要</button>
+        <button id="refreshBtn" class="btn ghost" type="button">刷新项目状态</button>
+      </div>
+      <p id="statusText" class="status-text" role="status" aria-live="polite">就绪。</p>
+      <div id="errorBox" class="error-box" role="alert" hidden></div>
+      <p class="foot-note">接口：<code>GET /api/status</code> · <code>POST /api/handoff</code> · 仅监听本机</p>
+    </section>
+  </div>
+
+  <div class="output-grid">
+    <section class="panel" aria-labelledby="log-title">
+      <div class="panel-head"><h2 id="log-title">工具调用日志</h2></div>
+      <pre id="logBox" class="log-box">点击“生成交接摘要”后，这里显示真实的 tool_calls 日志。</pre>
+    </section>
+    <section class="panel" aria-labelledby="answer-title">
+      <div class="panel-head"><h2 id="answer-title">最终答复</h2></div>
+      <div id="finalAnswer" class="answer-box muted">尚未运行。</div>
+    </section>
+  </div>
+
+  <section class="panel output-panel" aria-labelledby="handoff-title">
+    <div class="panel-head">
+      <h2 id="handoff-title">交接摘要预览</h2>
+      <button id="copyBtn" class="btn small" type="button" hidden>复制摘要</button>
+    </div>
+    <p class="saved-path">写入路径：<code id="savedPath">runtime/outbox/handoff-sodiumtrike.md</code></p>
+    <pre id="handoffPreview" class="handoff-box">生成后在此预览。</pre>
+  </section>
+
+  <footer class="page-footer">
+    <span>SodiumTrike-Demo · Day 3 Tool Calling Demo · 所有项目数据为虚构</span>
+    <span>界面：HTML / CSS / JS · 后端：Python 本地服务</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const phaseEl = $("phase");
+  const statusEl = $("statusText");
+  const errorBox = $("errorBox");
+  const runBtn = $("runBtn");
+  const refreshBtn = $("refreshBtn");
+  const copyBtn = $("copyBtn");
+  let handoffText = "";
+  let running = false;
+
+  function setStatus(text, kind = "") {
+    statusEl.textContent = text;
+    statusEl.className = `status-text ${kind}`.trim();
+  }
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.hidden = false;
+  }
+
+  function clearError() {
+    errorBox.hidden = true;
+    errorBox.textContent = "";
+  }
+
+  function setFlow(states) {
+    for (let i = 1; i <= 3; i += 1) {
+      const el = $(`step-${i}`);
+      el.className = "";
+      if (states[i - 1]) el.classList.add(states[i - 1]);
+    }
+  }
+
+  function renderList(id, items) {
+    const ul = $(id);
+    ul.innerHTML = "";
+    const list = Array.isArray(items) ? items : [];
+    if (list.length === 0) {
+      const li = document.createElement("li");
+      li.className = "empty";
+      li.textContent = "无";
+      ul.appendChild(li);
+      return;
+    }
+    for (const item of list) {
+      const li = document.createElement("li");
+      li.textContent = String(item);
+      ul.appendChild(li);
+    }
+  }
+
+  function renderStatus(payload) {
+    const project = payload.project || {};
+    $("projectName").textContent = payload.project?.project_name || "SodiumTrike-Demo";
+    phaseEl.textContent = project.phase || "未知";
+    renderList("completedList", project.completed);
+    renderList("blockersList", project.blockers);
+    renderList("nextStepsList", project.next_steps);
+    renderList("openQuestionsList", project.open_questions);
+    if (payload.task) $("taskText").textContent = payload.task;
+    if (payload.saved_path) $("savedPath").textContent = payload.saved_path;
+  }
+
+  async function loadStatus() {
+    clearError();
+    try {
+      const response = await fetch("/api/status", { cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || `加载项目状态失败（HTTP ${response.status}）`);
+      }
+      renderStatus(data);
+      if (!running) setStatus("项目状态已加载。", "ok");
+    } catch (error) {
+      phaseEl.textContent = "加载失败";
+      showError(error.message || String(error));
+      if (!running) setStatus("无法读取项目状态。", "bad");
+    }
+  }
+
+  function markStepsFromLogs(logs) {
+    const hasGet = logs.some((line) => line.includes("get_project_status"));
+    const hasWrite = logs.some((line) => line.includes("write_project_note"));
+    setFlow([hasGet ? "done" : "", hasWrite ? "done" : "", "done"]);
+  }
+
+  async function runHandoff() {
+    if (running) return;
+    running = true;
+    runBtn.disabled = true;
+    refreshBtn.disabled = true;
+    copyBtn.hidden = true;
+    runBtn.textContent = "正在调用模型与工具…";
+    clearError();
+    setStatus("正在调用模型并执行工具，通常需要 10–30 秒…", "busy");
+    setFlow(["active", "", ""]);
+    $("logBox").textContent = "正在运行，请稍候…";
+    $("finalAnswer").textContent = "正在运行…";
+    $("finalAnswer").classList.add("muted");
+    $("handoffPreview").textContent = "正在生成…";
+    handoffText = "";
+
+    try {
+      const response = await fetch("/api/handoff", { method: "POST" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || `生成失败（HTTP ${response.status}）`);
+      }
+      const logs = Array.isArray(data.logs) ? data.logs : [];
+      $("logBox").textContent = logs.length ? logs.join("\n") : "（无日志）";
+      $("finalAnswer").textContent = data.final || "（模型没有返回文本）";
+      $("finalAnswer").classList.remove("muted");
+      handoffText = data.handoff || "";
+      $("handoffPreview").textContent = handoffText || "（没有读取到交接摘要文件）";
+      $("savedPath").textContent = data.saved_path || "runtime/outbox/handoff-sodiumtrike.md";
+      markStepsFromLogs(logs);
+      copyBtn.hidden = !handoffText;
+      setStatus("已完成：交接摘要已写入受控文件。", "ok");
+      runBtn.textContent = "重新生成交接摘要";
+    } catch (error) {
+      setFlow(["", "", ""]);
+      setStatus("运行失败，详见下方错误信息。", "bad");
+      $("logBox").textContent = "运行失败，没有完整日志。";
+      $("finalAnswer").textContent = "运行失败。";
+      $("finalAnswer").classList.add("muted");
+      $("handoffPreview").textContent = "未生成交接摘要。";
+      showError(error.message || String(error));
+      runBtn.textContent = "重试生成";
+    } finally {
+      running = false;
+      runBtn.disabled = false;
+      refreshBtn.disabled = false;
+    }
+  }
+
+  async function copyHandoff() {
+    if (!handoffText) return;
+    const original = copyBtn.textContent;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(handoffText);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = handoffText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        if (!ok) throw new Error("copy failed");
+      }
+      copyBtn.textContent = "已复制";
+    } catch (error) {
+      copyBtn.textContent = "复制失败";
+    }
+    window.setTimeout(() => { copyBtn.textContent = original; }, 1600);
+  }
+
+  runBtn.addEventListener("click", runHandoff);
+  refreshBtn.addEventListener("click", loadStatus);
+  copyBtn.addEventListener("click", copyHandoff);
+  loadStatus();
+})();
+</script>
+</body>
+</html>
