@@ -43,12 +43,12 @@ from workbench.server.protocol import (
     RunStatus,
     SubTask,
 )
+from workbench.server.project_store import ProjectStateStore
 from workbench.server.store import EventStore
+from workbench.server.tools import HANDOFF_FILENAME, get_project_status_tool, write_handoff_tool
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-PROJECTS_FILE = ROOT_DIR / "week1" / "fixtures" / "demo_projects.json"
 DEFAULT_OUTBOX_DIR = ROOT_DIR / "runtime" / "outbox"
-HANDOFF_FILENAME = "handoff-sodiumtrike.md"
 MAX_ATTEMPTS = 2
 
 
@@ -263,7 +263,6 @@ class LangChainRuntime:
 
 class WorkbenchState(TypedDict, total=False):
     project_name: str
-    project_state: dict[str, Any]
     user_task: str
     plan: list[dict[str, Any]]
     wave: int
@@ -275,19 +274,11 @@ class WorkbenchState(TypedDict, total=False):
     error: str
 
 
-def load_project_state(project_name: str) -> dict[str, Any]:
-    try:
-        raw = json.loads(PROJECTS_FILE.read_text(encoding="utf-8"))
-    except OSError:
-        return {}
-    value = raw.get(project_name)
-    return value if isinstance(value, dict) else {}
-
-
 def build_workbench_graph(
     store: EventStore,
     run_id: str,
     runtime: WorkbenchRuntime,
+    project_store: ProjectStateStore,
     *,
     max_attempts: int = MAX_ATTEMPTS,
     outbox_dir: Path | str | None = None,
@@ -302,8 +293,8 @@ def build_workbench_graph(
 
     def supervisor_plan(state: WorkbenchState) -> dict[str, Any]:
         project_name = state["project_name"]
-        project_state = state.get("project_state", {})
         user_task = state["user_task"]
+        project_state = get_project_status_tool(project_store, project_name).model_dump(mode="json")
 
         plan = runtime.plan(project_name, project_state, user_task)
         tasks: list[dict[str, Any]] = []
@@ -346,7 +337,6 @@ def build_workbench_graph(
                 "worker",
                 {
                     "project_name": state["project_name"],
-                    "project_state": state.get("project_state", {}),
                     "user_task": state["user_task"],
                     "subtask": task,
                     "attempt": 1,
@@ -369,9 +359,12 @@ def build_workbench_graph(
             AgentStartedPayload(task_id=task_id, agent=agent, attempt=attempt, note=note),
         )
 
+        project_state = get_project_status_tool(
+            project_store, state["project_name"]
+        ).model_dump(mode="json")
         output = runtime.work(
             state["project_name"],
-            state.get("project_state", {}),
+            project_state,
             state["user_task"],
             subtask,
             attempt,
@@ -405,6 +398,9 @@ def build_workbench_graph(
         if not current_results:
             return {"error": f"第 {wave} 轮没有收到任何子 Agent 输出", "pending": []}
 
+        project_state = get_project_status_tool(
+            project_store, state["project_name"]
+        ).model_dump(mode="json")
         accepted = list(state.get("accepted", []))
         new_reviews: list[dict[str, Any]] = []
         pending: list[dict[str, Any]] = []
@@ -421,7 +417,7 @@ def build_workbench_graph(
             }
             decision = runtime.review(
                 state["project_name"],
-                state.get("project_state", {}),
+                project_state,
                 subtask,
                 result,
                 attempt,
@@ -493,7 +489,6 @@ def build_workbench_graph(
                 "worker",
                 {
                     "project_name": state["project_name"],
-                    "project_state": state.get("project_state", {}),
                     "user_task": state["user_task"],
                     "subtask": item["subtask"],
                     "attempt": item["attempt"],
@@ -506,16 +501,17 @@ def build_workbench_graph(
 
     def aggregator(state: WorkbenchState) -> dict[str, Any]:
         accepted = state.get("accepted", [])
+        project_state = get_project_status_tool(
+            project_store, state["project_name"]
+        ).model_dump(mode="json")
         result = runtime.aggregate(
             state["project_name"],
-            state.get("project_state", {}),
+            project_state,
             state["user_task"],
             accepted,
         )
         summary = result.summary.strip()
-
-        outbox.mkdir(parents=True, exist_ok=True)
-        (outbox / HANDOFF_FILENAME).write_text(summary, encoding="utf-8")
+        write_handoff_tool(summary, outbox)
         artifact = f"runtime/outbox/{HANDOFF_FILENAME}"
 
         emit(
@@ -572,6 +568,7 @@ async def run_langgraph(
     runtime: WorkbenchRuntime | None = None,
     max_attempts: int = MAX_ATTEMPTS,
     outbox_dir: Path | str | None = None,
+    project_store: ProjectStateStore | None = None,
 ) -> dict[str, Any]:
     """Run one M2 LangGraph execution and keep the EventStore status in sync."""
     if not user_task.strip():
@@ -584,8 +581,10 @@ async def run_langgraph(
         _fail(store, run_id, exc)
         return {"error": f"{type(exc).__name__}: {exc}"}
 
-    project_state = load_project_state(project_name)
     try:
+        if project_store is None:
+            project_store = ProjectStateStore(store.db_path)
+        get_project_status_tool(project_store, project_name)
         store.append_event(
             run_id,
             EventType.RUN_STARTED,
@@ -595,12 +594,12 @@ async def run_langgraph(
             store,
             run_id,
             runtime,
+            project_store,
             max_attempts=max_attempts,
             outbox_dir=outbox_dir,
         )
         initial: WorkbenchState = {
             "project_name": project_name,
-            "project_state": project_state,
             "user_task": user_task,
             "plan": [],
             "wave": 1,

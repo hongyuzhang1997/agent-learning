@@ -77,23 +77,27 @@ PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" QT_QPA_PLATFORM=offscreen \
 
 其他电脑如果是 VS 2022，把生成器改为 `"Visual Studio 17 2022"`；直接跑 `check_env.py --smoke --client-build` 会自动选择本机最新的 VS 生成器。
 
-## 当前进度（M1 后端 + M2 LangGraph + M3 Qt 客户端壳）
+## 当前进度（M1 后端 + M2 LangGraph + M3 Qt 客户端壳 + M4 第一阶段）
 
 已完成：
 
 - [server/protocol.py](server/protocol.py)：事件类型、Payload Pydantic 模型、Run 请求/记录模型。
 - [server/store.py](server/store.py)：SQLite 运行表 + 事件日志（按 `seq` 严格递增、支持断点续传）。
 - [server/mock_orchestrator.py](server/mock_orchestrator.py)：M1 脚本化事件流（快速确定性演示；`WORKBENCH_ORCHESTRATOR=mock`）。
-- [server/langgraph_orchestrator.py](server/langgraph_orchestrator.py)：**M2 真实 LangGraph 编排（默认）**——Supervisor 规划 → `Send` 并行 Workers → Reviewer 结构化审核（`revise` 退回、`reject` 失败）→ Aggregator 汇总并写 `handoff-sodiumtrike.md`。
-- [server/test_langgraph_orchestrator.py](server/test_langgraph_orchestrator.py)：3 个离线测试（fake runtime，不调用网络）。
-- [server/app.py](server/app.py)：FastAPI 路由 + SSE 流；`WORKBENCH_ORCHESTRATOR=langgraph|mock` 选择编排器。
-- [server/test_workbench.py](server/test_workbench.py)：3 个离线测试（协议/存储/mock API）。
+- [server/project_store.py](server/project_store.py)：**M4 项目状态持久化**——SQLite `project_states` 表，首次从 `week1/fixtures/demo_projects.json` 校验并种子化；按项目名 `get/save/list`，复用 D2 的 `ProjectState` 契约。
+- [server/tools.py](server/tools.py)：**M4 受控工具**——`get_project_status_tool`（读取项目状态）、`write_handoff_tool`（只允许写入 `runtime/outbox`，拒绝空摘要与路径穿越）。
+- [server/langgraph_orchestrator.py](server/langgraph_orchestrator.py)：**M2/M4 真实 LangGraph 编排（默认）**——Supervisor 规划 → `Send` 并行 Workers → Reviewer 结构化审核（`revise` 退回、`reject` 失败）→ Aggregator 汇总并写 `handoff-sodiumtrike.md`；Supervisor/Worker/Reviewer/Aggregator 均通过工具读取 `ProjectState`，Aggregator 通过 `write_handoff_tool` 落盘。
+- [server/app.py](server/app.py)：FastAPI 路由 + SSE 流；`WORKBENCH_ORCHESTRATOR=langgraph|mock` 选择编排器；新增项目状态查询接口。
+- 离线测试 9 个：`test_workbench.py`（3 个：协议/存储/mock API）、`test_langgraph_orchestrator.py`（3 个：并行/修订/聚合、reject 失败、API + `/api/projects`）、`test_project_store.py`（3 个：种子与持久化、未知项目、工具路径与空摘要拒绝）。
 
-M2 真实模型实测：3 个子任务并行 → 3 次自动审核 → 汇总完成（约 40.9 秒），`runtime/outbox/handoff-sodiumtrike.md` 已生成。
-默认模型超时 `WORKBENCH_LLM_TIMEOUT_SECONDS=120`（与 D3 的 30 秒分开）。
+实测记录：
+
+- M2 真实模型：3 个子任务并行 → 3 次自动审核 → 汇总完成（约 40.9 秒），`runtime/outbox/handoff-sodiumtrike.md` 已生成。
+- M4 真实后端（`WORKBENCH_DB_PATH=runtime/workbench/m4-real.db`）：`GET /api/projects/SodiumTrike-Demo` 返回 `phase=联调` 和 2 个阻塞项；`smoke_client` 完成一次真实 LangGraph 运行（3 任务并行、全部一次 pass、聚合完成并写 handoff 文件）。
+- 默认模型超时 `WORKBENCH_LLM_TIMEOUT_SECONDS=120`（与 D3 的 30 秒分开）。
 
 ```bash
-.venv/Scripts/python.exe -m unittest workbench.server.test_workbench workbench.server.test_langgraph_orchestrator -v
+.venv/Scripts/python.exe -m unittest workbench.server.test_workbench workbench.server.test_langgraph_orchestrator workbench.server.test_project_store -v
 .venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787
 ```
 
@@ -159,9 +163,11 @@ Qt/C++ 客户端（workbench/client-qt，M3 壳已实现）
 FastAPI 服务端（workbench.server.app）
    │
    ├─ EventStore（SQLite：runtime/workbench/workbench.db）
+   ├─ ProjectStateStore（同库 project_states 表；D2 ProjectState 契约；/api/projects）
+   ├─ tools.py（get_project_status_tool / write_handoff_tool，受控落盘 runtime/outbox）
    └─ Orchestrator
         M1：mock_orchestrator（WORKBENCH_ORCHESTRATOR=mock，快速确定性演示）
-        M2：langgraph_orchestrator（默认）：Supervisor → Workers → Reviewer → Aggregator
+        M2/M4：langgraph_orchestrator（默认）：Supervisor → Workers → Reviewer → Aggregator
 ```
 
 ## 事件协议（SSE 的 `event:` 与 `data.type` 一致）
@@ -184,6 +190,8 @@ FastAPI 服务端（workbench.server.app）
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/health` | 健康检查 |
+| GET | `/api/projects` | 已持久化项目状态列表 |
+| GET | `/api/projects/{project_name}` | 读取单个项目的 `ProjectState`（未知项目 404） |
 | GET | `/api/runs?limit=20` | 最近运行列表 |
 | POST | `/api/runs` | 创建运行，body：`{"project_name":"SodiumTrike-Demo","task":"生成交接摘要"}` |
 | GET | `/api/runs/{run_id}` | 运行快照：`run` + 全部 `events` |
@@ -242,7 +250,7 @@ curl -N "http://127.0.0.1:8787/api/runs/<真实run_id>/events"
 - **M1（完成）**：事件协议 + SQLite 事件日志 + FastAPI + 模拟多 Agent 后端。
 - **M2（完成）**：真实 LangGraph StateGraph：Supervisor 规划、`Send` 并行 Workers、Reviewer 结构化审核（revise 退回 / reject 失败，最多 2 次）、Aggregator 汇总；`LangChainRuntime` 调用 `.env` 中的 OpenAI 兼容模型；事件协议不变。
 - **M3（壳完成）**：Qt/C++ 桌面客户端（运行记录、任务输入、计划表、子 Agent 时间线、自动审核、汇总）；已用 mock 和 offscreen 自动冒烟联调。
-- **M4（下一步）**：接入真实项目工具与 D2 `ProjectState` 状态持久化、按需加 RAG、打包与面试材料。
+- **M4（进行中）**：第一阶段已完成——D2 `ProjectState` SQLite 持久化（`project_store.py`）、受控工具（`tools.py`）、图节点接入与 `/api/projects` 接口；下一步按需加 RAG、项目状态更新写入、打包与面试材料。
 
 ## 状态机（M2 已实现，见 server/langgraph_orchestrator.py）
 

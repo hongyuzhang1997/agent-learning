@@ -210,6 +210,7 @@ def main() -> int:
             "unittest",
             "workbench.server.test_workbench",
             "workbench.server.test_langgraph_orchestrator",
+            "workbench.server.test_project_store",
             "-q",
         ],
         timeout=120,

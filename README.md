@@ -4,7 +4,7 @@
 
 > **可视化学习计划**：用浏览器直接打开 [learning-plan.html](learning-plan.html) —— 浅色界面、连续进度轴、D2 可勾选清单与 Python 语法先修。单文件离线，无外部依赖。
 
-> **当前主项目方向（2026-12-23 起）**：Trae 风格 **多 Agent 工作台（C/S）** —— Qt/C++ 客户端 + Python FastAPI/LangGraph 服务端，自动拆任务、派发子 Agent、自动审核、汇总结果。当前已完成 M1 后端、M2 真实 LangGraph 编排和 M3 Qt 客户端壳，详见 [workbench/README.md](workbench/README.md)。D3 的 Tool Calling 与演示页保留为工具调用基础。
+> **当前主项目方向（2026-12-23 起）**：Trae 风格 **多 Agent 工作台（C/S）** —— Qt/C++ 客户端 + Python FastAPI/LangGraph 服务端，自动拆任务、派发子 Agent、自动审核、汇总结果。当前已完成 M1 后端、M2 真实 LangGraph 编排、M3 Qt 客户端壳，以及 M4 第一阶段（`ProjectState` 持久化与受控工具接入），详见 [workbench/README.md](workbench/README.md)。D3 的 Tool Calling 与演示页保留为工具调用基础。
 
 ## Week 1 / Day 1：最小多轮对话
 

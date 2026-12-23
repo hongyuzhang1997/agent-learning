@@ -2,11 +2,11 @@
 
 ## 当前状态（每次会话先更新这里）
 
-- **当前周/天**：第 1 周 / 多 Agent 工作台：M1 后端 + M2 LangGraph + M3 Qt 客户端壳已完成
+- **当前周/天**：第 1 周 / 多 Agent 工作台：M1 后端 + M2 LangGraph + M3 Qt 客户端壳 + M4 第一阶段（ProjectState 持久化与工具接入）已完成
 - **日期**：2026-12-23
-- **已完成产物**：D1/D2 已验收；D3 Tool Calling 与交接摘要演示保留；C/S 多 Agent 工作台 **M1 后端**（协议 / SQLite 事件日志 / FastAPI+SSE / mock）、**M2 真实 LangGraph 编排**（Supervisor → 并行 Workers → Reviewer 审核退回/通过 → Aggregator，默认编排器）和 **M3 Qt/C++ 客户端壳**（三栏工作台 + SSE 实时刷新 + 自动审核面板）均已完成并联调通过；`check_env.py --smoke --client-build` 全部 PASS。
+- **已完成产物**：D1/D2 已验收；D3 Tool Calling 与交接摘要演示保留；C/S 多 Agent 工作台 **M1 后端**（协议 / SQLite 事件日志 / FastAPI+SSE / mock）、**M2 真实 LangGraph 编排**（Supervisor → 并行 Workers → Reviewer 审核退回/通过 → Aggregator，默认编排器）、**M3 Qt/C++ 客户端壳**（三栏工作台 + SSE 实时刷新 + 自动审核面板）和 **M4 第一阶段**（`ProjectStateStore` SQLite 持久化、`get_project_status_tool` / `write_handoff_tool`、图节点接入、`/api/projects` 接口）均已完成并验证；`check_env.py --smoke --client-build` 全部 PASS（9 个工作台后端测试 + 8 个 D3 测试）。
 - **当前阻塞**：本机无；另一台电脑需运行 `workbench/scripts/setup_windows.ps1` 并让 `check_env.py --smoke --client-build` 全部 PASS；Qt 客户端的桌面手动运行（非 offscreen）待你本机打开确认。
-- **当前目标**：验收 M2 + Qt 客户端真实联调；下一步 M4：接入真实项目工具与 D2 `ProjectState` 持久化、按需加 RAG、打包与面试材料。
+- **当前目标**：M4 后续：按需加 RAG（公开文档/合成数据）、项目状态更新写回、真实工具扩展、打包与面试材料。
 - **下一步命令**：后端：`.venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787`；客户端：`PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" ./runtime/workbench_client_build/Release/workbench_client.exe`；检查：`.venv/Scripts/python.exe workbench/scripts/check_env.py --smoke --client-build`
 
 > 只有实际运行并观察到结果后，才能把对应事项改成“已验证”。
@@ -14,6 +14,35 @@
 ## 最新接续块
 
 <!-- 会话结束时用最新内容替换本节；保留历史块到下方。 -->
+
+- **日期与学习时长**：2026-12-23；M4 第一阶段搭建 ____ 分钟（按实际填写）；D2 已记 120 分钟；D3 学习时长待完成后填写。
+- **今日完成**：
+  - **M4 第一阶段：接入 D2 `ProjectState` 持久化与受控工具**：
+    - 新增 `workbench/server/project_store.py`：SQLite `project_states` 表，首次从 `week1/fixtures/demo_projects.json` 校验并种子化，提供 `save/get/list`，未知项目抛 `ProjectNotFoundError`；
+    - 新增 `workbench/server/tools.py`：`get_project_status_tool` 与 `write_handoff_tool`（限制在 `runtime/outbox`，拒绝空摘要与路径穿越）；
+    - 改造 `workbench/server/langgraph_orchestrator.py`：Supervisor/Worker/Reviewer/Aggregator 都通过工具读取项目状态，Aggregator 通过 `write_handoff_tool` 写 `handoff-sodiumtrike.md`；`run_langgraph` 启动前校验项目存在；
+    - 改造 `workbench/server/app.py`：新增 `GET /api/projects`、`GET /api/projects/{project_name}`，创建运行时传入 `ProjectStateStore`；
+    - 新增 `test_project_store.py`，更新 `test_langgraph_orchestrator.py` 与 `check_env.py`；
+  - （前序同日）M1 协议与模拟后端、M2 真实 LangGraph 编排、M3 Qt/C++ 客户端壳；安装 `langgraph 1.3.6` / `langchain-openai 1.8.11`、`fastapi 0.168.4` / `uvicorn 0.58.0`；安装 Qt 6.8.3 MSVC 2022 64-bit 到 `D:\Qt\6.8.3\msvc2022_64`；新增 `smoke_client.py`、`workbench/README.md`、`qt_smoke/`、`check_env.py`、`setup_windows.ps1`。
+- **关键代码/文件路径**：
+  - `workbench/server/project_store.py`、`tools.py`、`test_project_store.py`。
+  - `workbench/server/langgraph_orchestrator.py`、`test_langgraph_orchestrator.py`、`app.py`。
+  - `workbench/server/protocol.py`、`store.py`、`mock_orchestrator.py`、`test_workbench.py`、`smoke_client.py`。
+  - `workbench/client-qt/CMakeLists.txt`、`main.cpp`、`mainwindow.h`、`mainwindow.cpp`。
+  - `workbench/qt_smoke/`、`workbench/scripts/check_env.py`、`setup_windows.ps1`、`workbench/README.md`、`requirements.txt`、`.env.example`。
+- **已验证/未验证**：
+  - 已验证：`python -m unittest workbench.server.test_workbench workbench.server.test_langgraph_orchestrator workbench.server.test_project_store -q` → 9 tests OK；`check_env.py --smoke --client-build` 本机全部 PASS（9 个工作台测试 + 8 个 D3 测试 + Qt smoke + Qt client 构建）；真实后端（`WORKBENCH_DB_PATH=runtime/workbench/m4-real.db`，端口 8790）`GET /api/projects/SodiumTrike-Demo` 返回 `phase=联调`、2 个阻塞项，`smoke_client` 真实运行完成（3 个任务并行、全部一次 pass、聚合完成并写入 `runtime/outbox/handoff-sodiumtrike.md`）；离线测试覆盖并行 Worker、revise 退回与二次通过、reject 失败、项目种子/跨实例持久化、未知项目 404、工具路径与空摘要拒绝。
+  - 未验证：真实模型下的 revise 分支（当前真实运行 3 个任务一次全 pass；revise/reject 由 fake runtime 离线测试覆盖）；Qt 客户端在正常桌面窗口下的手动操作；另一台电脑环境（运行 `setup_windows.ps1` 并贴 `check_env.py --smoke --client-build` 输出）；项目状态写回/更新接口与按需 RAG 尚未实现。
+- **当前阻塞**：本机无；另一台电脑环境待按 README 安装并验证。
+- **下次第一步**：先 `git pull --ff-only`；启动后端 `python -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787` 和 Qt 客户端手动开界面确认；然后继续 M4：按需加 RAG、项目状态更新写回、真实工具扩展、打包与面试材料。
+- **面试可讲的 3 个概念**：
+  1. 状态契约与持久化：D2 的 `ProjectState` 用 Pydantic 校验后落 SQLite，所有 Agent 节点通过受控工具读取，避免“模型自由发挥”的状态漂移。
+  2. 受控工具边界：工具是白名单函数，参数经校验；写文件工具限制在 `runtime/outbox`，拒绝空内容和路径穿越（对应 D3 Tool Calling 原则）。
+  3. C/S + 事件驱动：Qt 客户端只消费 SSE 事件协议（`seq` / `Last-Event-ID` 断点续传），服务端替换编排器（mock ↔ LangGraph）而协议不变；Reviewer 结构化审核 + `revise` 退回形成自动质量回路。
+
+## 历史接续块
+
+### 2026-12-23 M1–M3 工作台骨架
 
 - **日期与学习时长**：2026-12-23；本次搭建工作台骨架 ____ 分钟（按实际填写）；D2 已记 120 分钟；D3 学习时长待完成后填写。
 - **今日完成**：
@@ -39,8 +68,6 @@
   1. C/S 解耦：客户端只消费事件协议（SSE / 快照），不嵌入 Agent 逻辑；服务端可把 mock orchestrator 替换为 LangGraph 而协议不变。
   2. 事件驱动 + `seq` / `Last-Event-ID`：每个事件有 `run_id`、`seq`、`type`、`payload`，支持重连回放与断点续传。
   3. 自动审核回路：Reviewer 输出结构化 `decision / issues / required_changes`；`revise` 退回 Worker（`attempt+1`，有重试上限），`pass` 才进入 Aggregator。
-
-## 历史接续块
 
 ### 2026-12-23 D3 交接助手与网页界面
 

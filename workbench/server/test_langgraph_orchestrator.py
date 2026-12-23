@@ -33,9 +33,11 @@ class FakeRuntime:
         self.max_active = 0
         self.work_calls: list[tuple[str, int]] = []
         self.review_calls: list[tuple[str, int, str]] = []
+        self.seen_project_states: list[dict] = []
         self.aggregate_calls = 0
 
     def plan(self, project_name: str, project_state: dict, user_task: str) -> PlanResult:
+        self.seen_project_states.append(project_state)
         return PlanResult(
             objective="查询项目状态并生成子对话交接摘要",
             tasks=[
@@ -113,6 +115,9 @@ class LangGraphOrchestratorTests(unittest.TestCase):
             self.assertFalse(result.get("error"))
             self.assertGreaterEqual(runtime.max_active, 2, "worker-a and worker-b should run in parallel")
             self.assertEqual(runtime.aggregate_calls, 1)
+            self.assertTrue(runtime.seen_project_states)
+            self.assertEqual(runtime.seen_project_states[0]["phase"], "联调")
+            self.assertIn("上位机偶发读取超时（模拟场景）", runtime.seen_project_states[0]["blockers"])
 
             events = store.list_events("run-1")
             types = [event.type for event in events]
@@ -145,7 +150,10 @@ class LangGraphOrchestratorTests(unittest.TestCase):
             self.assertEqual(sorted(aggregation.payload["accepted_task_ids"]), ["task-1", "task-2"])
 
             handoff = outbox / "handoff-sodiumtrike.md"
-            self.assertEqual(handoff.read_text(encoding="utf-8"), completed.payload["summary"])
+            self.assertEqual(
+                handoff.read_text(encoding="utf-8").strip(),
+                completed.payload["summary"].strip(),
+            )
             self.assertTrue(completed.payload["summary"].startswith("汇总："))
             self.assertEqual(store.get_run("run-1").status, RunStatus.COMPLETED)
 
@@ -187,6 +195,11 @@ class LangGraphOrchestratorTests(unittest.TestCase):
             with TestClient(app) as client:
                 health = client.get("/api/health").json()
                 self.assertEqual(health["mode"], "langgraph")
+
+                project_response = client.get("/api/projects/SodiumTrike-Demo")
+                self.assertEqual(project_response.status_code, 200)
+                self.assertEqual(project_response.json()["project"]["phase"], "联调")
+                self.assertEqual(client.get("/api/projects/No-Such-Project").status_code, 404)
 
                 created = client.post(
                     "/api/runs",

@@ -21,6 +21,7 @@ from fastapi.responses import StreamingResponse
 
 from workbench.server.langgraph_orchestrator import run_langgraph
 from workbench.server.mock_orchestrator import play_mock_run
+from workbench.server.project_store import ProjectNotFoundError, ProjectStateStore
 from workbench.server.protocol import (
     TERMINAL_STATUSES,
     CreateRunRequest,
@@ -48,7 +49,9 @@ def create_app(
     if selected not in {"langgraph", "mock"}:
         raise ValueError("WORKBENCH_ORCHESTRATOR must be 'langgraph' or 'mock'")
     store = EventStore(db_path or os.getenv("WORKBENCH_DB_PATH") or DEFAULT_DB_PATH)
+    project_store = ProjectStateStore(store.db_path)
     app.state.store = store
+    app.state.project_store = project_store
     app.state.orchestrator = selected
     app.state.runtime = runtime
     app.state.outbox_dir = outbox_dir
@@ -75,6 +78,21 @@ def create_app(
     def list_runs(limit: int = Query(20, ge=1, le=100)) -> dict:
         return {"ok": True, "runs": [run_json(run) for run in store.list_runs(limit)]}
 
+    @app.get("/api/projects")
+    def list_projects() -> dict:
+        return {
+            "ok": True,
+            "projects": [state.model_dump(mode="json") for state in project_store.list()],
+        }
+
+    @app.get("/api/projects/{project_name}")
+    def get_project(project_name: str) -> dict:
+        try:
+            state = project_store.get(project_name)
+        except ProjectNotFoundError as exc:
+            raise HTTPException(status_code=404, detail="project not found") from exc
+        return {"ok": True, "project": state.model_dump(mode="json")}
+
     @app.post("/api/runs", status_code=201)
     async def create_run(request: CreateRunRequest) -> dict:
         run_id = uuid.uuid4().hex[:12]
@@ -95,6 +113,7 @@ def create_app(
                 request.task,
                 runtime=app.state.runtime,  # type: ignore[arg-type]
                 outbox_dir=app.state.outbox_dir,
+                project_store=app.state.project_store,
             )
         task = asyncio.create_task(coro)
         app.state.tasks.add(task)
