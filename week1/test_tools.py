@@ -22,12 +22,12 @@ class DemoToolsTests(unittest.TestCase):
 
     def test_get_project_status_returns_valid_state(self) -> None:
         payload = json.loads(
-            execute_tool("get_project_status", args_json(project_name="Demo-Gateway"))
+            execute_tool("get_project_status", args_json(project_name="SodiumTrike-Demo"))
         )
         self.assertTrue(payload["ok"])
         state = ProjectState.model_validate(payload["project"])
         self.assertEqual(state.phase, "联调")
-        self.assertIn("现场偶发读取超时", state.blockers)
+        self.assertIn("上位机偶发读取超时（模拟场景）", state.blockers)
 
     def test_unknown_project_returns_error(self) -> None:
         payload = json.loads(
@@ -44,7 +44,7 @@ class DemoToolsTests(unittest.TestCase):
     def test_invalid_arguments_are_rejected(self) -> None:
         cases = [
             ("get_project_status", "{}"),
-            ("get_project_status", '{"project_name": "Demo-Gateway", "extra": 1}'),
+            ("get_project_status", '{"project_name": "SodiumTrike-Demo", "extra": 1}'),
             ("get_project_status", "not-json"),
         ]
         for name, raw_args in cases:
@@ -55,13 +55,19 @@ class DemoToolsTests(unittest.TestCase):
 
     def test_write_note_inside_outbox(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            raw_args = args_json(filename="next.md", content="# 明日行动\n- 补充日志")
+            raw_args = args_json(
+                filename="handoff-sodiumtrike.md",
+                content="# SodiumTrike-Demo 子对话交接摘要\n- 当前阶段：联调",
+            )
             payload = json.loads(
                 execute_tool("write_project_note", raw_args, outbox_dir=Path(tmp))
             )
             self.assertTrue(payload["ok"])
-            target = Path(tmp) / "next.md"
-            self.assertEqual(target.read_text(encoding="utf-8"), "# 明日行动\n- 补充日志")
+            target = Path(tmp) / "handoff-sodiumtrike.md"
+            self.assertEqual(
+                target.read_text(encoding="utf-8"),
+                "# SodiumTrike-Demo 子对话交接摘要\n- 当前阶段：联调",
+            )
 
     def test_write_note_rejects_path_traversal_and_bad_name(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

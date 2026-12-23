@@ -1,10 +1,22 @@
 {
-  "Demo-Gateway": {
-    "project_name": "Demo-Gateway",
+  "SodiumTrike-Demo": {
+    "project_name": "SodiumTrike-Demo",
     "phase": "联调",
-    "completed": ["Modbus TCP 周期读取", "断线重连"],
-    "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
-    "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
-    "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+    "completed": [
+      "嵌入式：CAN 报文周期采集 Demo",
+      "上位机：Modbus TCP 模拟器连通",
+      "App：任务列表接口 Mock"
+    ],
+    "blockers": [
+      "上位机偶发读取超时（模拟场景）",
+      "子对话交接缺少统一摘要，上下文压缩后细节易丢失"
+    ],
+    "next_steps": [
+      "先生成子对话交接摘要 handoff-sodiumtrike.md",
+      "补充请求耗时与异常类型日志"
+    ],
+    "open_questions": [
+      "偶发超时与网络抖动的关联尚不清楚"
+    ]
   }
 }

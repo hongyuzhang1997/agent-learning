@@ -128,23 +128,23 @@ python week1/day02_structured.py
 - `open_questions` 包含尚未确认的发生频率，没有编造设备事实；
 - 注入非法 JSON、缺失字段、非法阶段或未知字段时，测试能明确拒绝。
 
-## Week 1 / Day 3：Tool Calling
+## Week 1 / Day 3：Tool Calling —— 给子对话写交接摘要
 
-主线：模型不直接执行代码，只提交 `tool_calls` 工单；程序校验参数和路径后执行白名单工具，再把结果以 `role="tool"` 回传，模型继续决策直到最终答复。
+主线：模型不直接执行代码，只提交 `tool_calls` 工单；程序校验参数和路径后执行白名单工具，再把结果以 `role="tool"` 回传。今天围绕虚构项目 `SodiumTrike-Demo`（嵌入式 / 上位机 / App）完成“查询项目状态 → 生成给下一个子对话的交接摘要 → 写入受控文件”。
 
 ```bash
 source .venv/Scripts/activate
 python week1/test_tools.py -v
 python week1/day03_tool_calling.py
-cat runtime/outbox/demo-gateway-next-step.md
+cat runtime/outbox/handoff-sodiumtrike.md
 ```
 
 - [demo_tools.py](week1/demo_tools.py)：两个受控工具与安全边界。
 - [day03_tool_calling.py](week1/day03_tool_calling.py)：`tool_calls` 调用回路。
 - [test_tools.py](week1/test_tools.py)：8 个离线测试。
-- [week1-day03.md](notes/week1-day03.md)：主线、流程、概念、代码拆解与自检。
+- [week1-day03.md](notes/week1-day03.md)：主线、流程、概念与自检。
 
-验收：8 个离线测试通过；真实运行完成“查询状态 → 写文件 → 最终答复”；`runtime/outbox/` 生成的文件被 Git 忽略；路径穿越与非法参数被拒绝。
+验收：8 个离线测试通过；真实运行完成“查询状态 → 写交接摘要 → 最终答复”；`runtime/outbox/handoff-sodiumtrike.md` 包含当前阶段、已完成、当前阻塞、下一步、待确认问题；`runtime/outbox/` 生成的文件被 Git 忽略；路径穿越与非法参数被拒绝。
 
 ## 目录
 

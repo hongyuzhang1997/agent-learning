@@ -74,7 +74,7 @@ def build_tool_definitions() -> list[dict]:
             "type": "function",
             "function": {
                 "name": "get_project_status",
-                "description": "只读查询虚构项目的当前状态，返回 ProjectState 字段。",
+                "description": "只读查询虚构研发项目（如 SodiumTrike-Demo）的当前状态，返回 ProjectState 字段。",
                 "parameters": GetProjectStatusArgs.model_json_schema(),
             },
         },
@@ -82,7 +82,7 @@ def build_tool_definitions() -> list[dict]:
             "type": "function",
             "function": {
                 "name": "write_project_note",
-                "description": "把一个 Markdown 备注写入受控目录 runtime/outbox。",
+                "description": "把 Markdown 交接摘要写入受控目录 runtime/outbox。",
                 "parameters": WriteProjectNoteArgs.model_json_schema(),
             },
         },

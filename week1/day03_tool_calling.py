@@ -1,4 +1,4 @@
-"""Day 3: a minimal tool-calling loop with two local tools."""
+"""Day 3: query fictional project state and write a sub-conversation handoff."""
 
 from __future__ import annotations
 
@@ -16,19 +16,21 @@ load_dotenv(ROOT_DIR / ".env")
 
 MAX_ROUNDS = 6
 
-SYSTEM_PROMPT = """你是工业软件项目助理，可以调用两个本地工具：
-- get_project_status：只读查询虚构项目的当前状态；
-- write_project_note：把一段 Markdown 内容写入受控目录 runtime/outbox。
+SYSTEM_PROMPT = """你是“钠电三轮车研发主脑（Demo）”的交接助手，可以调用两个本地工具：
+- get_project_status：只读查询虚构项目（如 SodiumTrike-Demo）的当前状态；
+- write_project_note：把 Markdown 交接摘要写入受控目录 runtime/outbox。
 
 规则：
 1. 需要项目事实时先调用 get_project_status，不要凭记忆编造。
-2. 需要保存内容时调用 write_project_note；filename 只能是字母、数字、下划线和连字符组成的 .md 文件名。
-3. 工具返回 JSON；如果 ok=false，说明参数或路径不合法，应据错误修正或停止，不能假装成功。
-4. 完成后用简洁中文总结：查到了什么、写入了哪个文件。"""
+2. 拿到状态后，给“下一个子对话”写一份交接摘要；摘要必须包含：当前阶段、已完成、当前阻塞、下一步、待确认问题。只能使用查询结果中的事实。
+3. 调用 write_project_note 保存摘要；filename 只能是字母、数字、下划线和连字符组成的 .md 文件名。
+4. 工具返回 JSON；如果 ok=false，说明参数或路径不合法，应据错误修正或停止，不能假装成功。
+5. 完成后用简洁中文总结：查到了什么、写入了哪个文件。"""
 
 DEMO_TASK = (
-    "请先查询 Demo-Gateway 的当前状态，再根据查询结果生成一份简明的明日行动清单，"
-    "并写入文件 demo-gateway-next-step.md。"
+    "请先查询 SodiumTrike-Demo 的当前状态，再生成一份给下一个子对话的交接摘要，"
+    "写入文件 handoff-sodiumtrike.md。摘要必须包含：当前阶段、已完成、当前阻塞、"
+    "下一步、待确认问题；不要编造状态中没有的事实。"
 )
 
 

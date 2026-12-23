@@ -649,7 +649,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
           <span class="meta-pill"><strong>20</strong> 个学习日</span>
           <span class="meta-pill">全部使用虚构数据</span>
         </div>
-        <p class="now-pill"><span class="pulse-dot" aria-hidden="true"></span><span>已完成：<strong>第 1 周 · D2 结构化输出</strong> — 7 个测试通过，下一步 D3 Tool Calling</span></p>
+        <p class="now-pill"><span class="pulse-dot" aria-hidden="true"></span><span>已完成：<strong>第 1 周 · D2 结构化输出</strong> — 7 个测试通过，下一步 D3 Tool Calling · 交接摘要</span></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#d3">开始今日 D3 <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href="#today">查看 D2 验收记录</a>
@@ -667,7 +667,7 @@ details[open] > summary .chevron { transform: rotate(180deg); }
           </div>
           <div class="pc-caption">
             <strong>D1、D2 已经跑通</strong>
-            <p>多轮对话与结构化输出都已完成。下一步 D3：Tool Calling，让模型学会调用工具。</p>
+            <p>多轮对话与结构化输出都已完成。下一步 D3：Tool Calling，查询 SodiumTrike-Demo 状态并生成子对话交接摘要。</p>
           </div>
         </div>
         <div class="pc-status">
@@ -1281,18 +1281,18 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
           <div class="today-head-copy d3-head-copy">
             <span class="eyebrow">Today · Day 3 · 第 1 周</span>
             <h2 class="section-title" id="d3-title">Tool Calling：让模型从“会说”变成“会办事”</h2>
-            <p class="section-lead">D2 让模型“说得可信”；D3 让它通过我们提供的本地工具“办事”。先花 3 分钟看懂主线，再看流程与代码，不要先钻语法。</p>
+            <p class="section-lead">D2 让模型“说得可信”；D3 让它通过本地工具为下一个子对话生成交接摘要。先花 3 分钟看懂主线，再看流程与代码，不要先钻语法。</p>
             <div class="today-meta">
               <span class="meta-pill"><strong>90 分钟</strong> · 6 步</span>
               <span class="meta-pill">前置：<strong>D2 已完成</strong></span>
-              <span class="meta-pill">产出：<strong>2 个工具 + 调用回路 + 8 个测试</strong></span>
+              <span class="meta-pill">产出：<strong>2 个工具 + 交接摘要 + 8 个测试</strong></span>
               <span class="status-badge"><span aria-hidden="true">◷</span> 计划已就绪 · 待执行</span>
             </div>
           </div>
         </div>
 
         <div class="d3-mainline">
-          <strong>今天的主线（先看这段）：</strong>模型不能直接执行代码，它只能提交一张“工单”——<code>tool_calls</code>（工具名 + JSON 参数）。我们的 Python 程序先校验参数和路径，再执行白名单里的本地工具，把结果用 <code>role="tool"</code> 发回模型；模型看到结果后决定下一步，直到给出最终答复。
+          <strong>今天的主线（先看这段）：</strong>模型不能直接执行代码，它只能提交一张“工单”——<code>tool_calls</code>（工具名 + JSON 参数）。我们的 Python 程序先校验参数和路径，再执行白名单里的本地工具，把结果用 <code>role="tool"</code> 发回模型；模型看到结果后决定下一步，直到给出最终答复。<br><strong>今天的具体任务：</strong>查询虚构项目 <code>SodiumTrike-Demo</code> 的状态，生成“给下一个子对话的交接摘要”，写入 <code>runtime/outbox/handoff-sodiumtrike.md</code>；摘要只能使用工具返回的事实。
         </div>
 
         <div class="story-grid">
@@ -1309,7 +1309,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
           <div class="story-card current">
             <span class="story-tag">D3 · 今天</span>
             <strong>行动回路</strong>
-            <p>模型提 <code>tool_calls</code>，程序校验并执行工具，结果回传后模型继续决策。</p>
+            <p>模型提 <code>tool_calls</code>，程序查询项目状态，并把交接摘要写入受控文件。</p>
           </div>
         </div>
 
@@ -1319,7 +1319,7 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
             <h4>D1 · <code>messages</code> 是什么</h4>
             <pre><code>messages = [
     {"role": "system", "content": "你是工业软件项目助理"},
-    {"role": "user", "content": "查询 Demo-Gateway 的状态"},
+    {"role": "user", "content": "查询 SodiumTrike-Demo 的状态"},
     {"role": "assistant", "content": "……"},
 ]</code></pre>
             <p>每次调用模型都把完整 <code>messages</code> 发过去；模型本身不记得上一轮。D3 会在后面追加 <code>tool_calls</code> 和 <code>tool</code> 两种消息。</p>
@@ -1346,12 +1346,12 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
           <div class="trace-step">
             <strong>Round 1 · 查询状态</strong>
             <span class="trace-badge">finish_reason=tool_calls</span>
-            <p>模型申请 <code>get_project_status({"project_name": "Demo-Gateway"})</code>；程序校验参数 → 读取虚构 fixture → 用 D2 的 <code>ProjectState</code> 校验 → 返回 <code>{"ok": true, "project": ...}</code>。</p>
+            <p>模型申请 <code>get_project_status({"project_name": "SodiumTrike-Demo"})</code>；程序校验参数 → 读取虚构 fixture → 用 D2 的 <code>ProjectState</code> 校验 → 返回嵌入式 / 上位机 / App 的状态。</p>
           </div>
           <div class="trace-step">
             <strong>Round 2 · 写文件</strong>
             <span class="trace-badge">finish_reason=tool_calls</span>
-            <p>模型申请 <code>write_project_note({...})</code>；程序校验文件名与路径 → 写入 <code>runtime/outbox/demo-gateway-next-step.md</code> → 返回保存路径。</p>
+            <p>模型申请 <code>write_project_note({"filename": "handoff-sodiumtrike.md", ...})</code>；程序校验文件名与路径 → 写入 <code>runtime/outbox/handoff-sodiumtrike.md</code> → 返回保存路径。</p>
           </div>
           <div class="trace-step">
             <strong>Round 3 · 最终答复</strong>
@@ -1374,16 +1374,26 @@ state = ProjectState.model_validate_json(raw_text)</code></pre>
         <div class="d3-code">
           <h4>① 虚构数据：<code>get_project_status</code> 读到的内容</h4>
           <pre><code>{
-  "Demo-Gateway": {
-    "project_name": "Demo-Gateway",
+  "SodiumTrike-Demo": {
+    "project_name": "SodiumTrike-Demo",
     "phase": "联调",
-    "completed": ["Modbus TCP 周期读取", "断线重连"],
-    "blockers": ["现场偶发读取超时", "尚缺少请求耗时和异常类型日志"],
-    "next_steps": ["记录每次请求的 slave_id、寄存器地址、耗时和异常类型"],
-    "open_questions": ["偶发读取超时的发生频率尚不清楚"]
+    "completed": [
+      "嵌入式：CAN 报文周期采集 Demo",
+      "上位机：Modbus TCP 模拟器连通",
+      "App：任务列表接口 Mock"
+    ],
+    "blockers": [
+      "上位机偶发读取超时（模拟场景）",
+      "子对话交接缺少统一摘要，上下文压缩后细节易丢失"
+    ],
+    "next_steps": [
+      "先生成子对话交接摘要 handoff-sodiumtrike.md",
+      "补充请求耗时与异常类型日志"
+    ],
+    "open_questions": ["偶发超时与网络抖动的关联尚不清楚"]
   }
 }</code></pre>
-          <p>读取后执行 <code>ProjectState.model_validate(payload)</code>：字段缺失、类型不对或 <code>phase</code> 不在枚举内，都会被拒绝，不会把坏数据交给模型。</p>
+          <p>读取后执行 <code>ProjectState.model_validate(payload)</code>：字段缺失、类型不对或 <code>phase</code> 不在枚举内，都会被拒绝，不会把坏数据交给模型。这个虚构项目覆盖嵌入式 / 上位机 / App 三条线，正好对应你的研发场景。</p>
         </div>
 
         <div class="d3-code">
@@ -1496,27 +1506,36 @@ else:
         <div class="d3-code">
           <h4>⑦ 运行后应该看到什么</h4>
           <pre><code>[round 1] finish_reason=tool_calls, tool_calls=1
-  [tool_call] get_project_status({"project_name": "Demo-Gateway"})
-  [tool_result] {"ok": true, "project": {"project_name": "Demo-Gateway", ...}}
+  [tool_call] get_project_status({"project_name": "SodiumTrike-Demo"})
+  [tool_result] {"ok": true, "project": {"project_name": "SodiumTrike-Demo", ...}}
 [round 2] finish_reason=tool_calls, tool_calls=1
-  [tool_call] write_project_note({"filename": "demo-gateway-next-step.md", "content": "..."})
-  [tool_result] {"ok": true, "saved_path": "runtime/outbox/demo-gateway-next-step.md"}
+  [tool_call] write_project_note({"filename": "handoff-sodiumtrike.md", "content": "..."})
+  [tool_result] {"ok": true, "saved_path": "runtime/outbox/handoff-sodiumtrike.md"}
 [round 3] finish_reason=stop, tool_calls=0
 
 最终答复：已完成 ...</code></pre>
-          <p>生成的 <code>runtime/outbox/demo-gateway-next-step.md</code> 大致包含：</p>
-          <pre><code># Demo-Gateway 明日行动清单
+          <p>生成的 <code>runtime/outbox/handoff-sodiumtrike.md</code> 大致包含：</p>
+          <pre><code># SodiumTrike-Demo 交接摘要（给下一个子对话）
 
-- 当前阶段：联调
-- 已完成：Modbus TCP 周期读取、断线重连
+## 当前阶段
+联调
 
-## 明日行动项
-1. 补齐日志埋点：记录 slave_id、寄存器地址、耗时、异常类型
-2. 定位偶发读取超时
-3. 量化超时发生频率
+## 已完成
+- 嵌入式：CAN 报文周期采集 Demo
+- 上位机：Modbus TCP 模拟器连通
+- App：任务列表接口 Mock
+
+## 当前阻塞
+- 上位机偶发读取超时（模拟场景）
+- 子对话交接缺少统一摘要，上下文压缩后细节易丢失
+
+## 下一步
+1. 先生成子对话交接摘要 handoff-sodiumtrike.md
+2. 补充请求耗时与异常类型日志
 
 ## 待确认问题
-- 偶发读取超时的发生频率尚不清楚</code></pre>
+- 偶发超时与网络抖动的关联尚不清楚</code></pre>
+          <p>摘要里的每个事实都来自 <code>get_project_status</code> 的返回；模型只负责组织和措辞，不能自己补“阻塞”或“下一步”。</p>
         </div>
 
         <ol class="step-list">
@@ -1566,7 +1585,7 @@ python week1/test_project_state.py -v</code></pre>
               <p class="step-desc">然后检查工具真正写出的文件（该目录被 Git 忽略）：</p>
               <div class="code-card">
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-d3-cat">复制</button></div>
-                <pre><code id="code-d3-cat">cat runtime/outbox/demo-gateway-next-step.md</code></pre>
+                <pre><code id="code-d3-cat">cat runtime/outbox/handoff-sodiumtrike.md</code></pre>
               </div>
             </div>
           </li>
@@ -1574,7 +1593,7 @@ python week1/test_project_state.py -v</code></pre>
           <li class="step">
             <div class="step-main">
               <div class="step-top"><span class="time-badge">65–80 分钟</span><h3 class="step-title">自测：讲清整条流程</h3></div>
-              <p class="step-desc">对照上面的运行日志与生成文件示例，回答文末 4 个自检问题。如果能不看资料说清“模型提了哪些工具调用、程序在哪里校验、结果如何回传”，就掌握了今天的核心。</p>
+              <p class="step-desc">对照上面的运行日志与生成文件示例，回答文末 5 个自检问题。如果能不看资料说清“模型提了哪些工具调用、程序在哪里校验、结果如何回传”，就掌握了今天的核心。</p>
             </div>
           </li>
 
@@ -1586,7 +1605,7 @@ python week1/test_project_state.py -v</code></pre>
                 <div class="code-head"><span class="code-label">Git Bash</span><button type="button" class="copy-btn" data-copy="code-d3-git">复制</button></div>
                 <pre><code id="code-d3-git">git status --short
 git add .
-git commit -m "week1 day3: add tool calling loop and tests"
+git commit -m "week1 day3: add tool calling handoff"
 git push</code></pre>
               </div>
               <p class="step-note">提交前确认 <code>git status --short</code> 中没有 <code>.env</code>，也没有 <code>runtime/</code> 下的生成文件。</p>
@@ -1594,7 +1613,7 @@ git push</code></pre>
           </li>
         </ol>
 
-        <h3 class="d3-h3">自测：4 个问题（能答对就掌握）</h3>
+        <h3 class="d3-h3">自测：5 个问题（能答对就掌握）</h3>
         <div class="quiz-grid">
           <details class="quiz-card">
             <summary>模型调用 <code>write_project_note(filename="../evil.md")</code>，在哪一步被拒绝？模型会收到什么？</summary>
@@ -1611,6 +1630,10 @@ git push</code></pre>
           <details class="quiz-card">
             <summary><code>MAX_ROUNDS</code> 防的是什么？如果没有它会怎样？</summary>
             <p>防止模型反复调用工具，导致死循环、延迟和费用失控。超过上限就报错停止；正常任务一般 2–3 轮就结束。</p>
+          </details>
+          <details class="quiz-card">
+            <summary>如果 <code>get_project_status</code> 的结果里没有“当前阻塞”，模型可以自己补一个吗？为什么？</summary>
+            <p>不可以。模型只能组织工具返回的事实；缺失的信息应标为“未知 / 待确认”，而不是编造。交接摘要里每个事实都要能追溯到工具结果。</p>
           </details>
         </div>
 
@@ -1943,8 +1966,8 @@ git push</code></pre>
           <article class="day-card current" id="day-d3">
             <div class="dc-top"><span class="dc-day">DAY 03</span><span class="dc-status">◉ 下一步</span></div>
             <h4 class="dc-title">Tool Calling</h4>
-            <p class="dc-summary">至少两个工具：查询虚构项目状态、写入受控本地文件；理解 tool_calls 调用回路。</p>
-            <p class="dc-outcome">前置：D2 ProjectState<br>产出：2 个工具 + 调用链路</p>
+            <p class="dc-summary">用 <code>get_project_status</code> 查询虚构项目 SodiumTrike-Demo 状态，再用 <code>write_project_note</code> 生成给子对话的交接摘要；理解 tool_calls 回路。</p>
+            <p class="dc-outcome">前置：D2 ProjectState<br>产出：2 个工具 + 交接摘要</p>
             <a class="dc-link" href="#d3">回到 D3 主线 ↑</a>
           </article>
           <article class="day-card upcoming" id="day-d4">
@@ -2120,7 +2143,7 @@ git push</code></pre>
         </article>
         <article class="habit-card">
           <h3>只放虚构数据与公开资料</h3>
-          <p>不放公司源码、内部文档、客户数据或真实密钥。模型调用和学习计划中的示例都使用 Demo-Gateway 等虚构信息。</p>
+          <p>不放公司源码、内部文档、客户数据或真实密钥。模型调用和学习计划中的示例都使用 SodiumTrike-Demo 等虚构信息。</p>
         </article>
       </div>
       <div class="file-links" aria-label="仓库文件入口">
