@@ -2,12 +2,12 @@
 
 ## 当前状态（每次会话先更新这里）
 
-- **当前周/天**：第 1 周 / 方向调整：多 Agent 工作台 M1（协议 + 模拟后端）已就绪，待验收
+- **当前周/天**：第 1 周 / 多 Agent 工作台：M1 后端 + M3 Qt 客户端壳已完成，下一步 M2 LangGraph
 - **日期**：2026-12-23
-- **已完成产物**：D1/D2 已验收；D3 Tool Calling + 交接摘要演示页已就绪；C/S 多 Agent 工作台 M1（事件协议、SQLite 事件日志、FastAPI + SSE、模拟多 Agent 编排、3 个离线测试）已就绪；本机 Qt 6.8.3 MSVC 环境已安装并验证（Qt smoke 编译运行通过），新增 `workbench/scripts/check_env.py`、`setup_windows.ps1` 和 `workbench/qt_smoke/`。
-- **当前阻塞**：本机环境已验证；另一台电脑需运行 `workbench/scripts/setup_windows.ps1`（或手动安装）并让 `check_env.py --smoke` 全部 PASS，才算两台电脑环境一致。
-- **当前目标**：验收 M1 后端与 Qt 环境；下一步用 mock 协议搭 Qt/C++ 工作台客户端壳（左侧运行列表、中间任务/计划、右侧子 Agent 时间线/审核/汇总）。
-- **下一步命令**：`.venv/Scripts/python.exe workbench/scripts/check_env.py --smoke`；后端：`.venv/Scripts/python.exe -m unittest workbench.server.test_workbench -v`；启动：`.venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787`
+- **已完成产物**：D1/D2 已验收；D3 Tool Calling 与交接摘要演示保留；C/S 多 Agent 工作台 M1 后端（事件协议、SQLite 事件日志、FastAPI + SSE、mock 多 Agent、3 个测试）与 M3 Qt/C++ 客户端壳（左侧运行记录、中间任务/计划/汇总、右侧子 Agent 时间线/自动审核）已完成并联调通过；本机 Qt 6.8.3 / MSVC 14.51 / CMake / Ninja 环境已安装并验证，`check_env.py --smoke --client-build` 全部 PASS。
+- **当前阻塞**：本机无；另一台电脑需运行 `workbench/scripts/setup_windows.ps1` 并让 `check_env.py --smoke --client-build` 全部 PASS；Qt 客户端的桌面手动运行（非 offscreen）待你本机打开确认。
+- **当前目标**：验收 Qt 工作台壳；下一步 M2：用 LangGraph 真正实现 Supervisor → Workers → Reviewer → Aggregator，替换 mock orchestrator，事件协议保持不变。
+- **下一步命令**：`.venv/Scripts/python.exe workbench/scripts/check_env.py --smoke --client-build`；后端：`.venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787`；客户端：`PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" ./runtime/workbench_client_build/Release/workbench_client.exe`
 
 > 只有实际运行并观察到结果后，才能把对应事项改成“已验证”。
 
@@ -21,16 +21,18 @@
   - 新增 M1 协议与模拟后端：`workbench/server/protocol.py`、`store.py`、`mock_orchestrator.py`、`app.py`、`test_workbench.py`、`smoke_client.py`、`workbench/README.md`；
   - 安装 `fastapi 0.168.4` / `uvicorn 0.58.0`；修复 Git Bash 下 curl 中文编码问题，新增 `smoke_client` 并验证 16 个 SSE 事件；
   - 安装 Qt 6.8.3 MSVC 2022 64-bit 到 `D:\Qt\6.8.3\msvc2022_64`（`qtbase` + `qttools`）；新增 `workbench/qt_smoke/`、`workbench/scripts/check_env.py`、`setup_windows.ps1`；
+  - 新增 M3 Qt/C++ 客户端壳：`workbench/client-qt/`（CMake + Qt Widgets + Qt Network），左中右三栏工作台，SSE 实时刷新，支持 `--api-base`/`--auto-run`/`--screenshot`；
   - 更新 README / CLAUDE / PROGRESS；保留 D3 Tool Calling 与本地网页作为工具调用基础和演示。
 - **关键代码/文件路径**：
+  - `workbench/client-qt/CMakeLists.txt`、`main.cpp`、`mainwindow.h`、`mainwindow.cpp`。
   - `workbench/server/protocol.py`、`store.py`、`mock_orchestrator.py`、`app.py`、`test_workbench.py`、`smoke_client.py`、`workbench/README.md`。
   - `workbench/qt_smoke/`、`workbench/scripts/check_env.py`、`setup_windows.ps1`。
   - `week1/demo_tools.py`、`week1/day03_tool_calling.py`、`week1/day03_web.py`、`week1/ui/day03.html`。
 - **已验证/未验证**：
-  - 已验证：`python -m unittest workbench.server.test_workbench -v` 3 个测试通过；uvicorn 实测 `POST /api/runs` → SSE 收到 16 个事件（run.started → plan.created → 并行 agent.started → review pass/revise → revise 后 pass → aggregation.completed → run.completed），最终状态 `completed`；`smoke_client` 中文任务实测通过；`check_env.py --smoke` 在本机全部 PASS（Qt 6.8.3 + MSVC 14.51 + VS CMake 4.3.1 + Ninja 1.13.2；Qt smoke 编译运行 exit=0）；D3 的 8 个测试与界面仍通过。
-  - 未验证：另一台电脑的环境（需运行 `setup_windows.ps1` 并贴 `check_env.py --smoke` 输出）；真实 LangGraph 编排（当前是 mock）；Qt/C++ 工作台客户端（尚未开始）；`setup_windows.ps1` 未在本机直接执行（自动模式禁止 `-ExecutionPolicy Bypass`，但等价检查已手动跑通）。
+  - 已验证：`check_env.py --smoke --client-build` 本机全部 PASS（Qt 6.8.3、MSVC 14.51、CMake 4.3.1、Ninja 1.13.2、Qt smoke exit=0、Qt client 编译成功）；Qt 客户端 `--auto-run --screenshot` 在 offscreen 下连接临时后端 8788 跑完 16 个 SSE 事件，退出码 0，截图显示计划/时间线/审核 PASS+REVISE/汇总均正确；后端 3 个测试与 D3 8 个测试通过；`smoke_client` 中文任务通过。
+  - 未验证：Qt 客户端在正常桌面窗口下的手动操作（目前只跑了 offscreen 自动模式）；另一台电脑环境（运行 `setup_windows.ps1` 并贴 `check_env.py --smoke --client-build` 输出）；真实 LangGraph 编排（仍是 mock）；`setup_windows.ps1` 未在本机直接执行（自动模式禁止 `-ExecutionPolicy Bypass`，等价手动检查已全部通过）。
 - **当前阻塞**：本机无；另一台电脑环境待按 README 安装并验证。
-- **下次第一步**：先 `git pull --ff-only`；跑 `.venv/Scripts/python.exe workbench/scripts/check_env.py --smoke`，确认全部 PASS；然后在另一台电脑运行 `workbench/scripts/setup_windows.ps1` 并同样让检查全部 PASS。两端环境一致后，开始用 mock 协议搭 Qt/C++ 工作台客户端壳。
+- **下次第一步**：先 `git pull --ff-only`；本机运行 `.venv/Scripts/python.exe workbench/scripts/check_env.py --smoke --client-build`，并在另一台电脑运行 `workbench/scripts/setup_windows.ps1` 让检查全部 PASS；再按 README 启动后端 + Qt 客户端手动打开界面确认；之后进入 M2 LangGraph 替换 mock。
 - **面试可讲的 3 个概念**：
   1. C/S 解耦：客户端只消费事件协议（SSE / 快照），不嵌入 Agent 逻辑；服务端可把 mock orchestrator 替换为 LangGraph 而协议不变。
   2. 事件驱动 + `seq` / `Last-Event-ID`：每个事件有 `run_id`、`seq`、`type`、`payload`，支持重连回放与断点续传。

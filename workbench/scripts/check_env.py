@@ -21,6 +21,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SMOKE_SOURCE = REPO_ROOT / "workbench" / "qt_smoke"
 SMOKE_BUILD = REPO_ROOT / "runtime" / "qt_smoke_build"
+CLIENT_SOURCE = REPO_ROOT / "workbench" / "client-qt"
+CLIENT_BUILD = REPO_ROOT / "runtime" / "workbench_client_build"
 
 
 def _tail(text: str, lines: int = 12) -> str:
@@ -155,6 +157,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Check workbench dev environment.")
     parser.add_argument("--qt-root", default=None, help="Qt MSVC kit directory, e.g. D:/Qt/6.8.3/msvc2022_64")
     parser.add_argument("--smoke", action="store_true", help="also configure, build, and run the Qt smoke app")
+    parser.add_argument("--client-build", action="store_true", help="also configure and build workbench/client-qt")
     parser.add_argument("--generator", default=None, help="CMake generator override (e.g. 'Visual Studio 18 2026')")
     args = parser.parse_args()
 
@@ -262,6 +265,46 @@ def main() -> int:
                             report(False, "Qt smoke run (offscreen)", "timed out")
                     else:
                         report(False, "Qt smoke executable", str(exe))
+
+    if args.client_build:
+        if qt is None or cmake is None:
+            report(False, "Qt client build", "Qt or CMake missing")
+        else:
+            generator = args.generator or detect_vs_generator(cmake)
+            if not generator:
+                report(False, "Qt client build", "no Visual Studio generator detected")
+            else:
+                configure = run(
+                    [
+                        cmake,
+                        "-S",
+                        CLIENT_SOURCE,
+                        "-B",
+                        CLIENT_BUILD,
+                        "-G",
+                        generator,
+                        "-A",
+                        "x64",
+                        f"-DCMAKE_PREFIX_PATH={qt}",
+                    ],
+                    timeout=180,
+                )
+                report(
+                    configure.returncode == 0,
+                    f"Qt client configure ({generator})",
+                    _tail(configure.stdout + configure.stderr, 5) if configure.returncode else "",
+                )
+                if configure.returncode == 0:
+                    build = run(
+                        [cmake, "--build", CLIENT_BUILD, "--config", "Release"],
+                        timeout=300,
+                    )
+                    client_exe = CLIENT_BUILD / "Release" / "workbench_client.exe"
+                    report(
+                        build.returncode == 0 and client_exe.exists(),
+                        "Qt client build",
+                        str(client_exe) if client_exe.exists() else _tail(build.stdout + build.stderr, 5),
+                    )
 
     print()
     if failures:

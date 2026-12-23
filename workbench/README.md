@@ -30,10 +30,10 @@
 从仓库根目录运行（PowerShell 或 Git Bash 都可以）：
 
 ```powershell
-.\.venv\Scripts\python.exe .\workbench\scripts\check_env.py --smoke
+.\.venv\Scripts\python.exe .\workbench\scripts\check_env.py --smoke --client-build
 ```
 
-它会依次检查 Python/依赖、Visual Studio MSVC、CMake/Ninja、Qt 6、后端测试和 D3 测试，并编译、运行 `workbench/qt_smoke`。全部 PASS 才算这台电脑具备测试环境；退出码 0。
+它会依次检查 Python/依赖、Visual Studio MSVC、CMake/Ninja、Qt 6、后端测试和 D3 测试，编译运行 `workbench/qt_smoke`，并编译 `workbench/client-qt`。全部 PASS 才算这台电脑具备测试环境；退出码 0。
 
 ### 另一台电脑首次安装
 
@@ -55,12 +55,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\workbench\scripts\setup_wi
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt aqtinstall
 .\.venv\Scripts\python.exe -m aqt install-qt windows desktop 6.8.3 win64_msvc2022_64 -O D:\Qt --archives qtbase qttools
-.\.venv\Scripts\python.exe .\workbench\scripts\check_env.py --qt-root D:\Qt\6.8.3\msvc2022_64 --smoke
+.\.venv\Scripts\python.exe .\workbench\scripts\check_env.py --qt-root D:\Qt\6.8.3\msvc2022_64 --smoke --client-build
 ```
 
 > Qt 约 375 MB，安装在仓库外（`D:\Qt` 或 `C:\Qt`），不进 Git。
 > 可选环境变量：`QT_ROOT`（Qt 目录）、`WORKBENCH_DB_PATH`、`WORKBENCH_MOCK_DELAY_SECONDS`。
-> 换电脑后先 `git pull --ff-only`，重建 `.venv` 和 `.env`，再跑 `check_env.py --smoke`；只有全部 PASS 才继续写客户端。
+> 换电脑后先 `git pull --ff-only`，重建 `.venv` 和 `.env`，再跑 `check_env.py --smoke --client-build`；只有全部 PASS 才继续写客户端。
 
 ### Qt 冒烟工程
 
@@ -75,9 +75,9 @@ PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" QT_QPA_PLATFORM=offscreen \
   ./runtime/qt_smoke_build/Release/workbench_qt_smoke.exe
 ```
 
-其他电脑如果是 VS 2022，把生成器改为 `"Visual Studio 17 2022"`；直接跑 `check_env.py --smoke` 会自动选择本机最新的 VS 生成器。
+其他电脑如果是 VS 2022，把生成器改为 `"Visual Studio 17 2022"`；直接跑 `check_env.py --smoke --client-build` 会自动选择本机最新的 VS 生成器。
 
-## 当前进度（M1：协议 + 模拟后端）
+## 当前进度（M1 后端 + M3 Qt 客户端壳）
 
 已完成，尚未接真实大模型：
 
@@ -92,10 +92,63 @@ PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" QT_QPA_PLATFORM=offscreen \
 .venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787
 ```
 
+## 当前进度（M3：Qt/C++ 客户端壳）
+
+已实现，直接对接 M1 mock 后端（Qt Widgets + Qt Network，C++17）：
+
+- [client-qt/main.cpp](client-qt/main.cpp)、[client-qt/mainwindow.h](client-qt/mainwindow.h)、[client-qt/mainwindow.cpp](client-qt/mainwindow.cpp)、[client-qt/CMakeLists.txt](client-qt/CMakeLists.txt)
+- 三栏工作台布局：
+  - 左侧：运行记录列表 + 刷新
+  - 中间：主任务输入、`开始运行`、计划与子任务表（任务/标题/Agent/依赖/状态）、汇总结果
+  - 右侧：子 Agent 时间线（SSE 实时刷新，带颜色区分）+ 自动审核面板（PASS / REVISE / REJECT、score、问题与修改要求）
+- `--auto-run --screenshot <path>`：无头冒烟模式，自动创建一次运行、接收 SSE、完成后截图并退出。
+
+### 构建 Qt 客户端
+
+```bash
+cmake -S workbench/client-qt -B runtime/workbench_client_build \
+  -G "Visual Studio 18 2026" -A x64 \
+  -DCMAKE_PREFIX_PATH="D:/Qt/6.8.3/msvc2022_64"
+cmake --build runtime/workbench_client_build --config Release
+```
+
+### 运行客户端
+
+终端 A 启动后端：
+
+```bash
+.venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787
+```
+
+终端 B（Git Bash，需要把 Qt 的 bin 加入 PATH）：
+
+```bash
+PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" \
+  ./runtime/workbench_client_build/Release/workbench_client.exe
+```
+
+PowerShell：
+
+```powershell
+$env:PATH = "D:\Qt\6.8.3\msvc2022_64\bin;" + $env:PATH
+.\runtime\workbench_client_build\Release\workbench_client.exe
+```
+
+无头自动冒烟（不需要桌面窗口）：
+
+```bash
+PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" QT_QPA_PLATFORM=offscreen \
+  ./runtime/workbench_client_build/Release/workbench_client.exe \
+  --api-base http://127.0.0.1:8787 --auto-run \
+  --screenshot runtime/workbench/client-smoke.png
+```
+
+> 独立分发前可执行 `windeployqt` 把 Qt DLL 拷到 exe 旁边；开发阶段直接把 Qt `bin` 加进 PATH 即可。
+
 ## 架构
 
 ```text
-Qt/C++ 客户端（后续里程碑）
+Qt/C++ 客户端（workbench/client-qt，M3 壳已实现）
    │  REST + SSE（/api/runs, /api/runs/{id}/events）
    ▼
 FastAPI 服务端（workbench.server.app）
@@ -175,9 +228,9 @@ curl -N "http://127.0.0.1:8787/api/runs/<真实run_id>/events"
 
 ## 里程碑
 
-- **M1（当前）**：事件协议 + SQLite 事件日志 + FastAPI + 模拟多 Agent 后端。
-- **M2**：用 LangGraph 实现真实 Supervisor → Workers → Reviewer → Aggregator，替换 mock，事件协议保持不变。
-- **M3**：Qt/C++ 桌面客户端（左侧任务列表、中间主对话/计划、右侧子 Agent 时间线、审核与汇总）；需要安装 Qt 6 + CMake + 编译器（当前电脑 PATH 中没有 `cmake/qmake`）。
+- **M1（完成）**：事件协议 + SQLite 事件日志 + FastAPI + 模拟多 Agent 后端。
+- **M2（下一步）**：用 LangGraph 实现真实 Supervisor → Workers → Reviewer → Aggregator，替换 mock，事件协议保持不变。
+- **M3（壳完成）**：Qt/C++ 桌面客户端（运行记录、任务输入、计划表、子 Agent 时间线、自动审核、汇总）；连接 mock 后端已实测通过。
 - **M4**：接入真实工具与状态（复用 D2 `ProjectState` / D3 tool calling）、按需加 RAG、打包与面试材料。
 
 ## 状态机（M2 目标）

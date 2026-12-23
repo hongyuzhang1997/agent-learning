@@ -199,9 +199,12 @@ async def play_mock_run(
 ) -> None:
     """Emit the scripted events with a small delay, then mark the run complete."""
     try:
-        for event_type, payload in build_mock_events(project_name, task):
+        events = build_mock_events(project_name, task)
+        for index, (event_type, payload) in enumerate(events):
             store.append_event(run_id, event_type, payload)
-            if delay > 0:
+            # Do not delay after the final event: set COMPLETED immediately so
+            # clients that refresh on run.completed see the terminal status.
+            if delay > 0 and index < len(events) - 1:
                 await asyncio.sleep(delay)
         store.set_status(run_id, RunStatus.COMPLETED)
     except Exception as exc:  # keep the run observable even if mock emission fails

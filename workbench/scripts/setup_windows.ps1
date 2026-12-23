@@ -76,5 +76,5 @@ if ($SkipCheck) {
     Write-Host "Skipped (-SkipCheck)."
     exit 0
 }
-& $VenvPython (Join-Path $RepoRoot "workbench\scripts\check_env.py") --qt-root $QtPath --smoke
+& $VenvPython (Join-Path $RepoRoot "workbench\scripts\check_env.py") --qt-root $QtPath --smoke --client-build
 exit $LASTEXITCODE
