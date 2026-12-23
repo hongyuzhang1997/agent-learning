@@ -4,6 +4,8 @@
 
 > **可视化学习计划**：用浏览器直接打开 [learning-plan.html](learning-plan.html) —— 浅色界面、连续进度轴、D2 可勾选清单与 Python 语法先修。单文件离线，无外部依赖。
 
+> **当前主项目方向（2026-12-23 起）**：Trae 风格 **多 Agent 工作台（C/S）** —— Qt/C++ 客户端 + Python FastAPI/LangGraph 服务端，自动拆任务、派发子 Agent、自动审核、汇总结果。当前完成 M1 协议与模拟后端，详见 [workbench/README.md](workbench/README.md)。D3 的 Tool Calling 与演示页保留为工具调用基础。
+
 ## Week 1 / Day 1：最小多轮对话
 
 目标不是学习 LangGraph，而是先跑通最小 Python 闭环：
