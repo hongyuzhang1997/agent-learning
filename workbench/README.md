@@ -13,6 +13,70 @@
 > 所有示例均为虚构数据（`SodiumTrike-Demo`），不使用公司源码、内部文档、客户数据或密钥。
 > D3 的 `week1/day03_web.py` 只是工具调用演示页；本目录开始才是主项目。
 
+## 环境与两台电脑同步（Qt / C++ 客户端前置）
+
+当前这台电脑已验证可用：
+
+| 组件 | 当前版本 / 路径 |
+| --- | --- |
+| Python | 3.13.9（仓库 `.venv`） |
+| Visual Studio | Visual Studio 18 Community（含 C++ 工具链，MSVC 14.51.36231） |
+| CMake / Ninja | VS 自带 CMake 4.3.1 / Ninja 1.13.2（由 `vswhere` 自动发现） |
+| Qt | Qt 6.8.3 MSVC 2022 64-bit，`D:\Qt\6.8.3\msvc2022_64`（`qtbase` + `qttools`） |
+| Python 依赖 | `pip install -r requirements.txt`；`fastapi 0.168.4`、`uvicorn 0.58.0` 等 |
+
+### 在任意一台 Windows 电脑上一键检查
+
+从仓库根目录运行（PowerShell 或 Git Bash 都可以）：
+
+```powershell
+.\.venv\Scripts\python.exe .\workbench\scripts\check_env.py --smoke
+```
+
+它会依次检查 Python/依赖、Visual Studio MSVC、CMake/Ninja、Qt 6、后端测试和 D3 测试，并编译、运行 `workbench/qt_smoke`。全部 PASS 才算这台电脑具备测试环境；退出码 0。
+
+### 另一台电脑首次安装
+
+前置条件：已安装 Python 3.11+；已安装 Visual Studio 2022/2026 的“使用 C++ 的桌面开发”工作负载（或 Build Tools）。CMake/Ninja 使用 VS 自带的，不需要单独装。
+
+在仓库根目录、普通 PowerShell 中运行（会自动创建 `.venv`、安装依赖，缺少 Qt 时用 `aqtinstall` 下载 Qt 6.8.3 到 `D:\Qt`，然后跑完整检查）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\workbench\scripts\setup_windows.ps1 -QtRoot D:\Qt
+```
+
+- 没有 D 盘时改成 `-QtRoot C:\Qt`。
+- 如果 PowerShell 执行策略不允许，也可以先运行 `Set-ExecutionPolicy -Scope Process Bypass`，再执行脚本；或者按下面手动命令安装。
+- 如果电脑没有 Visual Studio C++ 工具链，脚本会停下并提示；可先执行 `winget install Microsoft.VisualStudio.2022.BuildTools` 并勾选 C++ 工作负载。
+
+手动等价命令：
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt aqtinstall
+.\.venv\Scripts\python.exe -m aqt install-qt windows desktop 6.8.3 win64_msvc2022_64 -O D:\Qt --archives qtbase qttools
+.\.venv\Scripts\python.exe .\workbench\scripts\check_env.py --qt-root D:\Qt\6.8.3\msvc2022_64 --smoke
+```
+
+> Qt 约 375 MB，安装在仓库外（`D:\Qt` 或 `C:\Qt`），不进 Git。
+> 可选环境变量：`QT_ROOT`（Qt 目录）、`WORKBENCH_DB_PATH`、`WORKBENCH_MOCK_DELAY_SECONDS`。
+> 换电脑后先 `git pull --ff-only`，重建 `.venv` 和 `.env`，再跑 `check_env.py --smoke`；只有全部 PASS 才继续写客户端。
+
+### Qt 冒烟工程
+
+`workbench/qt_smoke/` 是最小 Qt Widgets + Qt Network 工程，用来证明工具链真的能编译、链接、运行：
+
+```bash
+cmake -S workbench/qt_smoke -B runtime/qt_smoke_build \
+  -G "Visual Studio 18 2026" -A x64 \
+  -DCMAKE_PREFIX_PATH="D:/Qt/6.8.3/msvc2022_64"
+cmake --build runtime/qt_smoke_build --config Release
+PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" QT_QPA_PLATFORM=offscreen \
+  ./runtime/qt_smoke_build/Release/workbench_qt_smoke.exe
+```
+
+其他电脑如果是 VS 2022，把生成器改为 `"Visual Studio 17 2022"`；直接跑 `check_env.py --smoke` 会自动选择本机最新的 VS 生成器。
+
 ## 当前进度（M1：协议 + 模拟后端）
 
 已完成，尚未接真实大模型：
