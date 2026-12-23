@@ -67,15 +67,46 @@ FastAPI 服务端（workbench.server.app）
 | GET | `/api/runs/{run_id}` | 运行快照：`run` + 全部 `events` |
 | GET | `/api/runs/{run_id}/events` | SSE 实时事件流，支持 `?after=seq` / `Last-Event-ID` |
 
-### 快速验证
+### 快速验证（推荐）
+
+Windows Git Bash / MSYS2 下不要直接把中文放进 `curl -d` 参数（命令行编码可能不是 UTF-8，FastAPI 会报 `There was an error parsing the body`）。用自带的小客户端最稳，它会用 Python 以 UTF-8 发送 JSON 并实时打印 SSE：
 
 ```bash
-curl -s -X POST http://127.0.0.1:8787/api/runs \
-  -H "Content-Type: application/json" \
-  -d "{\"project_name\":\"SodiumTrike-Demo\",\"task\":\"生成交接摘要\"}"
+# 终端 A：启动服务
+.venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787
 
-# 将返回的 run_id 填入下面命令，-N 关闭缓冲实时看事件
-curl -N http://127.0.0.1:8787/api/runs/<run_id>/events
+# 终端 B：创建运行 + 实时打印 16 个事件
+.venv/Scripts/python.exe -m workbench.server.smoke_client
+```
+
+指定已有运行或重新看事件：
+
+```bash
+.venv/Scripts/python.exe -m workbench.server.smoke_client --run-id <真实run_id>
+.venv/Scripts/python.exe -m workbench.server.smoke_client --run-id <真实run_id> --after 10
+```
+
+### curl 写法（备选）
+
+如果需要用 curl，先把 UTF-8 JSON 写进文件，或使用 `\uXXXX` 转义（不要在 Git Bash 命令行里直接写中文）：
+
+```bash
+# 方式 1：Unicode 转义（ASCII-only 参数）
+curl -sS -X POST http://127.0.0.1:8787/api/runs \
+  -H "Content-Type: application/json" \
+  -d '{"project_name":"SodiumTrike-Demo","task":"\u751f\u6210\u4ea4\u63a5\u6458\u8981"}'
+
+# 方式 2：Python 写 UTF-8 文件，再 --data-binary
+.venv/Scripts/python.exe -c "import json,pathlib; pathlib.Path('runtime/workbench/payload.json').write_text(json.dumps({'project_name':'SodiumTrike-Demo','task':'\u751f\u6210\u4ea4\u63a5\u6458\u8981'}, ensure_ascii=False), encoding='utf-8')"
+curl -sS -X POST http://127.0.0.1:8787/api/runs \
+  -H "Content-Type: application/json" \
+  --data-binary @runtime/workbench/payload.json
+```
+
+拿到真实 `run_id` 后（不要保留 `<run_id>` 尖括号，bash 会把它当成输入重定向）：
+
+```bash
+curl -N "http://127.0.0.1:8787/api/runs/<真实run_id>/events"
 ```
 
 ## 里程碑
