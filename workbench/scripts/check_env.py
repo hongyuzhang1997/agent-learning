@@ -180,9 +180,11 @@ def main() -> int:
         [
             python,
             "-c",
-            "import fastapi, uvicorn, pydantic, openai, dotenv, httpx; "
+            "import fastapi, uvicorn, pydantic, openai, dotenv, httpx, langgraph, langchain_openai; "
+            "from importlib.metadata import version; "
             "print(f'fastapi={fastapi.__version__} uvicorn={uvicorn.__version__} "
-            "pydantic={pydantic.__version__}')",
+            "pydantic={pydantic.__version__} langgraph={version(\"langgraph\")} "
+            "langchain-openai={version(\"langchain-openai\")}')",
         ],
         timeout=30,
     )
@@ -202,7 +204,15 @@ def main() -> int:
     report(qt is not None, "Qt 6 MSVC kit", str(qt) if qt else "not found (use --qt-root)")
 
     backend = run(
-        [python, "-m", "unittest", "workbench.server.test_workbench", "-q"], timeout=120
+        [
+            python,
+            "-m",
+            "unittest",
+            "workbench.server.test_workbench",
+            "workbench.server.test_langgraph_orchestrator",
+            "-q",
+        ],
+        timeout=120,
     )
     report(backend.returncode == 0, "workbench backend tests", _tail(backend.stderr or backend.stdout, 4))
 

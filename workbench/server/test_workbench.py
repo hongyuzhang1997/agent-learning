@@ -76,7 +76,7 @@ class EventStoreTests(unittest.TestCase):
 class ApiTests(unittest.TestCase):
     def test_create_run_and_stream_events(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            app = create_app(db_path=Path(tmp) / "api.db", mock_delay=0.0)
+            app = create_app(db_path=Path(tmp) / "api.db", mock_delay=0.0, orchestrator="mock")
             with TestClient(app) as client:
                 health = client.get("/api/health")
                 self.assertEqual(health.status_code, 200)

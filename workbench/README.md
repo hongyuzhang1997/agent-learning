@@ -77,24 +77,29 @@ PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" QT_QPA_PLATFORM=offscreen \
 
 其他电脑如果是 VS 2022，把生成器改为 `"Visual Studio 17 2022"`；直接跑 `check_env.py --smoke --client-build` 会自动选择本机最新的 VS 生成器。
 
-## 当前进度（M1 后端 + M3 Qt 客户端壳）
+## 当前进度（M1 后端 + M2 LangGraph + M3 Qt 客户端壳）
 
-已完成，尚未接真实大模型：
+已完成：
 
 - [server/protocol.py](server/protocol.py)：事件类型、Payload Pydantic 模型、Run 请求/记录模型。
 - [server/store.py](server/store.py)：SQLite 运行表 + 事件日志（按 `seq` 严格递增、支持断点续传）。
-- [server/mock_orchestrator.py](server/mock_orchestrator.py)：脚本化多 Agent 事件流（自动派发 / 并行 Worker / 审核退回 / 汇总）。
-- [server/app.py](server/app.py)：FastAPI 路由 + SSE 流。
-- [server/test_workbench.py](server/test_workbench.py)：3 个离线测试。
+- [server/mock_orchestrator.py](server/mock_orchestrator.py)：M1 脚本化事件流（快速确定性演示；`WORKBENCH_ORCHESTRATOR=mock`）。
+- [server/langgraph_orchestrator.py](server/langgraph_orchestrator.py)：**M2 真实 LangGraph 编排（默认）**——Supervisor 规划 → `Send` 并行 Workers → Reviewer 结构化审核（`revise` 退回、`reject` 失败）→ Aggregator 汇总并写 `handoff-sodiumtrike.md`。
+- [server/test_langgraph_orchestrator.py](server/test_langgraph_orchestrator.py)：3 个离线测试（fake runtime，不调用网络）。
+- [server/app.py](server/app.py)：FastAPI 路由 + SSE 流；`WORKBENCH_ORCHESTRATOR=langgraph|mock` 选择编排器。
+- [server/test_workbench.py](server/test_workbench.py)：3 个离线测试（协议/存储/mock API）。
+
+M2 真实模型实测：3 个子任务并行 → 3 次自动审核 → 汇总完成（约 40.9 秒），`runtime/outbox/handoff-sodiumtrike.md` 已生成。
+默认模型超时 `WORKBENCH_LLM_TIMEOUT_SECONDS=120`（与 D3 的 30 秒分开）。
 
 ```bash
-.venv/Scripts/python.exe -m unittest workbench.server.test_workbench -v
+.venv/Scripts/python.exe -m unittest workbench.server.test_workbench workbench.server.test_langgraph_orchestrator -v
 .venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787
 ```
 
 ## 当前进度（M3：Qt/C++ 客户端壳）
 
-已实现，直接对接 M1 mock 后端（Qt Widgets + Qt Network，C++17）：
+已实现，直接对接同一套事件协议（默认 M2 LangGraph；可切 mock），Qt Widgets + Qt Network，C++17：
 
 - [client-qt/main.cpp](client-qt/main.cpp)、[client-qt/mainwindow.h](client-qt/mainwindow.h)、[client-qt/mainwindow.cpp](client-qt/mainwindow.cpp)、[client-qt/CMakeLists.txt](client-qt/CMakeLists.txt)
 - 三栏工作台布局：
@@ -155,8 +160,8 @@ FastAPI 服务端（workbench.server.app）
    │
    ├─ EventStore（SQLite：runtime/workbench/workbench.db）
    └─ Orchestrator
-        M1：mock_orchestrator（当前，固定事件流）
-        M2：LangGraph Supervisor → Workers → Reviewer → Aggregator
+        M1：mock_orchestrator（WORKBENCH_ORCHESTRATOR=mock，快速确定性演示）
+        M2：langgraph_orchestrator（默认）：Supervisor → Workers → Reviewer → Aggregator
 ```
 
 ## 事件协议（SSE 的 `event:` 与 `data.type` 一致）
@@ -189,11 +194,17 @@ FastAPI 服务端（workbench.server.app）
 Windows Git Bash / MSYS2 下不要直接把中文放进 `curl -d` 参数（命令行编码可能不是 UTF-8，FastAPI 会报 `There was an error parsing the body`）。用自带的小客户端最稳，它会用 Python 以 UTF-8 发送 JSON 并实时打印 SSE：
 
 ```bash
-# 终端 A：启动服务
+# 终端 A：启动服务（默认使用 M2 LangGraph + .env 中的大模型）
 .venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787
 
-# 终端 B：创建运行 + 实时打印 16 个事件
+# 终端 B：创建运行 + 实时打印事件（真实模型约 40 秒）
 .venv/Scripts/python.exe -m workbench.server.smoke_client
+```
+
+想快速看 16 个固定事件（不调用大模型），用 mock：
+
+```bash
+WORKBENCH_ORCHESTRATOR=mock .venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787
 ```
 
 指定已有运行或重新看事件：
@@ -229,11 +240,11 @@ curl -N "http://127.0.0.1:8787/api/runs/<真实run_id>/events"
 ## 里程碑
 
 - **M1（完成）**：事件协议 + SQLite 事件日志 + FastAPI + 模拟多 Agent 后端。
-- **M2（下一步）**：用 LangGraph 实现真实 Supervisor → Workers → Reviewer → Aggregator，替换 mock，事件协议保持不变。
-- **M3（壳完成）**：Qt/C++ 桌面客户端（运行记录、任务输入、计划表、子 Agent 时间线、自动审核、汇总）；连接 mock 后端已实测通过。
-- **M4**：接入真实工具与状态（复用 D2 `ProjectState` / D3 tool calling）、按需加 RAG、打包与面试材料。
+- **M2（完成）**：真实 LangGraph StateGraph：Supervisor 规划、`Send` 并行 Workers、Reviewer 结构化审核（revise 退回 / reject 失败，最多 2 次）、Aggregator 汇总；`LangChainRuntime` 调用 `.env` 中的 OpenAI 兼容模型；事件协议不变。
+- **M3（壳完成）**：Qt/C++ 桌面客户端（运行记录、任务输入、计划表、子 Agent 时间线、自动审核、汇总）；已用 mock 和 offscreen 自动冒烟联调。
+- **M4（下一步）**：接入真实项目工具与 D2 `ProjectState` 状态持久化、按需加 RAG、打包与面试材料。
 
-## 状态机（M2 目标）
+## 状态机（M2 已实现，见 server/langgraph_orchestrator.py）
 
 ```text
 START → supervisor_plan
