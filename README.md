@@ -6,6 +6,8 @@
 
 > **当前主项目方向（2026-12-23 起）**：Trae 风格 **多 Agent 工作台（C/S）** —— Qt/C++ 客户端 + Python FastAPI/LangGraph 服务端，自动拆任务、派发子 Agent、自动审核、汇总结果。当前已完成 M1 后端、M2 真实 LangGraph 编排、M3 Qt 客户端壳，以及 M4 第一阶段（`ProjectState` 持久化与受控工具接入），详见 [workbench/README.md](workbench/README.md)。D3 的 Tool Calling 与演示页保留为工具调用基础。
 
+> **外部教材资料包（2026-12-24 整理）**：按 4 周路线从 `hello-agents`、`langchain-academy`、`all-in-rag`、`ai-agents-for-beginners`、`12-factor-agents`、`ai-agent-book` 节选下载并分类，配图已本地化，离线可读。入口：[study/README.md](study/README.md)（浏览器可先看 [study/index.html](study/index.html)）。
+
 ## Week 1 / Day 1：最小多轮对话
 
 目标不是学习 LangGraph，而是先跑通最小 Python 闭环：
@@ -167,6 +169,7 @@ PROGRESS.md        当前进度、阻塞和跨设备接续块
 LEARNING_PLAN.md   四周路线与每日拆分
 learning-plan.html 浅色可交互学习计划页（浏览器直接打开）
 week1/             第 1 周自制练习
+study/             外部教材节选与 4 周学习路线（从 study/README.md 开始）
 notes/             公开资料笔记与个人总结
 conversations/     仅在明确要求时保存脱敏后的对话备份
 ```

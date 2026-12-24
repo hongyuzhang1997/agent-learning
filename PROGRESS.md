@@ -2,18 +2,47 @@
 
 ## 当前状态（每次会话先更新这里）
 
-- **当前周/天**：第 1 周 / 多 Agent 工作台：M1 后端 + M2 LangGraph + M3 Qt 客户端壳 + M4 第一阶段（ProjectState 持久化与工具接入）已完成
-- **日期**：2026-12-23
-- **已完成产物**：D1/D2 已验收；D3 Tool Calling 与交接摘要演示保留；C/S 多 Agent 工作台 **M1 后端**（协议 / SQLite 事件日志 / FastAPI+SSE / mock）、**M2 真实 LangGraph 编排**（Supervisor → 并行 Workers → Reviewer 审核退回/通过 → Aggregator，默认编排器）、**M3 Qt/C++ 客户端壳**（三栏工作台 + SSE 实时刷新 + 自动审核面板）和 **M4 第一阶段**（`ProjectStateStore` SQLite 持久化、`get_project_status_tool` / `write_handoff_tool`、图节点接入、`/api/projects` 接口）均已完成并验证；`check_env.py --smoke --client-build` 全部 PASS（9 个工作台后端测试 + 8 个 D3 测试）。
+- **当前周/天**：第 1 周 / 多 Agent 工作台 + 外部教材学习路线（`study/`）已就绪
+- **日期**：2026-12-24
+- **已完成产物**：D1/D2 已验收；D3 Tool Calling 与交接摘要演示保留；C/S 多 Agent 工作台 **M1 后端**（协议 / SQLite 事件日志 / FastAPI+SSE / mock）、**M2 真实 LangGraph 编排**（Supervisor → 并行 Workers → Reviewer 审核退回/通过 → Aggregator，默认编排器）、**M3 Qt/C++ 客户端壳**（三栏工作台 + SSE 实时刷新 + 自动审核面板）和 **M4 第一阶段**（`ProjectStateStore` SQLite 持久化、`get_project_status_tool` / `write_handoff_tool`、图节点接入、`/api/projects` 接口）均已完成并验证；`check_env.py --smoke --client-build` 全部 PASS（9 个工作台后端测试 + 8 个 D3 测试）；**外部教材资料包 `study/`** 已按 4 周路线节选下载、分类并本地化配图（hello-agents、langchain-academy、all-in-rag、ai-agents-for-beginners、12-factor-agents、ai-agent-book），索引入口 `study/README.md`、`study/index.html`。
 - **当前阻塞**：本机无；另一台电脑需运行 `workbench/scripts/setup_windows.ps1` 并让 `check_env.py --smoke --client-build` 全部 PASS；Qt 客户端的桌面手动运行（非 offscreen）待你本机打开确认。
-- **当前目标**：M4 后续：按需加 RAG（公开文档/合成数据）、项目状态更新写回、真实工具扩展、打包与面试材料。
-- **下一步命令**：后端：`.venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787`；客户端：`PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" ./runtime/workbench_client_build/Release/workbench_client.exe`；检查：`.venv/Scripts/python.exe workbench/scripts/check_env.py --smoke --client-build`
+- **当前目标**：按 `study/README.md` 的 4 周路线学习：主教材 `hello-agents` + 官方 `langchain-academy`，第 3 周 RAG 查 `all-in-rag`，第 4 周用微软课 / 12-factor / ai-agent-book 补概念与面试；旧的 D1–D3 与 `workbench/` 作为辅助实验场。
+- **下一步命令**：学习入口：打开 `study/index.html` 或 `study/README.md`（第 1 周从 hello-agents 前言 + 第 4 章开始）；后端：`.venv/Scripts/python.exe -m uvicorn workbench.server.app:app --host 127.0.0.1 --port 8787`；客户端：`PATH="/d/Qt/6.8.3/msvc2022_64/bin:$PATH" ./runtime/workbench_client_build/Release/workbench_client.exe`；检查：`.venv/Scripts/python.exe workbench/scripts/check_env.py --smoke --client-build`
 
 > 只有实际运行并观察到结果后，才能把对应事项改成“已验证”。
 
 ## 最新接续块
 
 <!-- 会话结束时用最新内容替换本节；保留历史块到下方。 -->
+
+### 2026-12-24 外部教材资料包（study/）
+
+- **日期与学习时长**：2026-12-24；资料整理（非学习计时）____ 分钟（按实际填写）。
+- **今日完成**：
+  - 按确定的“主教材 + 技术主线 + 概念词典”路线，从 6 个开源仓库节选下载到 `study/` 并分类：
+    - `study/hello-agents/`：中文前言、第 1–4 / 6–10 / 12 / 16 章、配图、对应 `code/`、Extra01/02；
+    - `study/langchain-academy/`：官方 LangGraph 课程全部 module-0 ~ module-6；
+    - `study/all-in-rag/`：第 2–4 章 + 代码 C2–C4；
+    - `study/ai-agents-for-beginners/`：中文翻译全量 + 英文原课 02/04/05/07/08/10/11/12/13/18；
+    - `study/12-factor-agents/`：README、content、正文配图；
+    - `study/ai-agent-book/`：第 1、10 章 + 配图 + 学习建议；
+  - 新增 `study/README.md`（总索引 + 4 周路线 + 勾选进度）、`study/index.html`（浅色离线路线页）、`study/SOURCES.md`（来源/commit/许可），以及各来源目录的 `README.md`；
+  - `hello-agents` 与 `12-factor-agents` 的正文图片地址改写为本地相对路径，离线可读；根 `README.md` 增加资料包入口；`.gitignore` 忽略 `*.part`、`.tmp_*/`。
+- **关键代码/文件路径**：
+  - `study/README.md`、`study/index.html`、`study/SOURCES.md`；
+  - `study/hello-agents/`、`study/langchain-academy/`、`study/all-in-rag/`、`study/ai-agents-for-beginners/`、`study/12-factor-agents/`、`study/ai-agent-book/`；
+  - 根 `README.md`、`.gitignore`。
+- **已验证/未验证**：
+  - 已验证：资料包共 828 个文件、约 115 MB；自动检查本地链接（自建索引/README/HTML 链接全部存在）；扫描无真实密钥模式（只有上游 `.env.example` 占位文件）；配图引用已在 `hello-agents` 与 `12-factor-agents` 中本地化且目标存在；已提交并推送 GitHub。
+  - 未验证：没有逐门运行课程代码；上游未收录章节的链接（如微软其他英文课、hello-agents 第 5/11/13–15 章）会指向缺失文件，需要时回上游看；课程代码默认模型配置（OpenAI/Anthropic/Azure）尚未适配到本地火山/DeepSeek 接口。
+- **当前阻塞**：无。
+- **下次第一步**：在另一台电脑 `git pull --ff-only`，打开 `study/index.html` 或 `study/README.md`；第 1 周从 `study/hello-agents/docs/前言.md` 和 `study/hello-agents/docs/chapter4/第四章 智能体经典范式构建.md` 开始，跑 `study/hello-agents/code/chapter4/ReAct.py`，把 3 个没懂的点发来验收。
+- **面试可讲的 3 个概念**：
+  1. `Agent = Model + Harness`：模型是驾驶者，Harness（上下文、工具、控制流、状态）是载具；工作台的 Supervisor/Worker/Reviewer/Aggregator 就是自建 Harness。
+  2. ReAct 循环：Thought → Action（`tool_calls`）→ Observation（`role="tool"` 回传）；对应 D3 的工具回调和 `week1/day03_tool_calling.py`。
+  3. LangGraph State / Reducer / `Send`：状态契约 + 归并函数 + 并行分发；对应 `WorkbenchState`、`operator.add`、并行 Worker 与 Reviewer 退回回路。
+
+### 2026-12-24 资料包生成前（2026-12-23 M4 第一阶段）
 
 - **日期与学习时长**：2026-12-23；M4 第一阶段搭建 ____ 分钟（按实际填写）；D2 已记 120 分钟；D3 学习时长待完成后填写。
 - **今日完成**：

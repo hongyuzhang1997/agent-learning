@@ -50,3 +50,7 @@ vectorstore/
 .idea/
 .DS_Store
 Thumbs.db
+
+# 学习资料下载/评估临时文件
+*.part
+.tmp_*/
