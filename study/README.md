@@ -18,23 +18,23 @@
 
 | 顺序 | 读什么 | 代码 / 动作 | 验收 |
 | --- | --- | --- | --- |
-| 1 | [前言](hello-agents/docs/%E5%89%8D%E8%A8%80.md) + [第一章 初识智能体](hello-agents/docs/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.md)（快读）；[第二章 智能体发展史](hello-agents/docs/chapter2/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%91%E5%B1%95%E5%8F%B2.md)、[第三章 大语言模型基础](hello-agents/docs/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80.md) 快速扫读查缺 | 只读；第 3 章只看自己没掌握的 | 能说清 Agent、Workflow 与 ReAct 的区别 |
-| 2 | [第四章 智能体经典范式构建](hello-agents/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md)（精读 ReAct、Plan-and-Solve、Reflection） | 读 [llm_client.py](hello-agents/code/chapter4/llm_client.py)、[tools.py](hello-agents/code/chapter4/tools.py) 改模型配置；跑 [ReAct.py](hello-agents/code/chapter4/ReAct.py)、[Plan_and_solve.py](hello-agents/code/chapter4/Plan_and_solve.py)、[Reflection.py](hello-agents/code/chapter4/Reflection.py) | 能画出 Thought → Action → Observation 循环，并对照 `week1/day03_tool_calling.py` 指出 Observation 对应 `role="tool"` |
+| 1 | [前言](hello-agents/docs/前言.md) + [第一章 初识智能体](<hello-agents/docs/chapter1/第一章 初识智能体.md>)（快读）；[第二章 智能体发展史](<hello-agents/docs/chapter2/第二章 智能体发展史.md>)、[第三章 大语言模型基础](<hello-agents/docs/chapter3/第三章 大语言模型基础.md>) 快速扫读查缺 | 只读；第 3 章只看自己没掌握的 | 能说清 Agent、Workflow 与 ReAct 的区别 |
+| 2 | [第四章 智能体经典范式构建](<hello-agents/docs/chapter4/第四章 智能体经典范式构建.md>)（精读 ReAct、Plan-and-Solve、Reflection） | 读 [llm_client.py](hello-agents/code/chapter4/llm_client.py)、[tools.py](hello-agents/code/chapter4/tools.py) 改模型配置；跑 [ReAct.py](hello-agents/code/chapter4/ReAct.py)、[Plan_and_solve.py](hello-agents/code/chapter4/Plan_and_solve.py)、[Reflection.py](hello-agents/code/chapter4/Reflection.py) | 能画出 Thought → Action → Observation 循环，并对照 `week1/day03_tool_calling.py` 指出 Observation 对应 `role="tool"` |
 
 ## 第 2 周：框架与 LangGraph 状态 / 并行
 
 | 顺序 | 读什么 | 代码 / 动作 | 验收 |
 | --- | --- | --- | --- |
-| 1 | [第六章 框架开发实践](hello-agents/docs/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5.md)（重点看 LangGraph 一节，其余框架理解模式即可） | 看 [Dialogue_System.py](hello-agents/code/chapter6/Langgraph/Dialogue_System.py) | 能说出 State / 节点 / 条件边在 `langgraph_orchestrator.py` 中的对应 |
-| 2 | [第七章 构建你的Agent框架](hello-agents/docs/chapter7/%E7%AC%AC%E4%B8%83%E7%AB%A0%20%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84Agent%E6%A1%86%E6%9E%B6.md) | 读并跑 [my_react_agent.py](hello-agents/code/chapter7/my_react_agent.py)、[test_react_agent.py](hello-agents/code/chapter7/test_react_agent.py) | 能手写最小 ReAct Agent 循环 |
+| 1 | [第六章 框架开发实践](<hello-agents/docs/chapter6/第六章 框架开发实践.md>)（重点看 LangGraph 一节，其余框架理解模式即可） | 看 [Dialogue_System.py](hello-agents/code/chapter6/Langgraph/Dialogue_System.py) | 能说出 State / 节点 / 条件边在 `langgraph_orchestrator.py` 中的对应 |
+| 2 | [第七章 构建你的Agent框架](<hello-agents/docs/chapter7/第七章 构建你的Agent框架.md>) | 读并跑 [my_react_agent.py](hello-agents/code/chapter7/my_react_agent.py)、[test_react_agent.py](hello-agents/code/chapter7/test_react_agent.py) | 能手写最小 ReAct Agent 循环 |
 | 3 | [module-2：state-schema](langchain-academy/module-2/state-schema.ipynb)、[state-reducers](langchain-academy/module-2/state-reducers.ipynb)、[multiple-schemas](langchain-academy/module-2/multiple-schemas.ipynb)；[module-4：parallelization](langchain-academy/module-4/parallelization.ipynb)、[sub-graph](langchain-academy/module-4/sub-graph.ipynb)、[map-reduce](langchain-academy/module-4/map-reduce.ipynb) | 先看标题和代码再看解释；对照 `WorkbenchState`、`Send`、Reviewer | 给工作台补 1 个测试或小改动（改状态字段或加一个 reducer） |
 
 ## 第 3 周：记忆 / RAG / 协议 / 流式
 
 | 顺序 | 读什么 | 代码 / 动作 | 验收 |
 | --- | --- | --- | --- |
-| 1 | [第八章 记忆与检索](hello-agents/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md) + [第九章 上下文工程](hello-agents/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md) + [Extra02 上下文工程补充](hello-agents/Extra-Chapter/Extra02-%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%E8%A1%A5%E5%85%85%E7%9F%A5%E8%AF%86.md) | 选看 `code/chapter8/`、`code/chapter9/`（如 [04_RAGTool_MarkItDown_Pipeline.py](hello-agents/code/chapter8/04_RAGTool_MarkItDown_Pipeline.py)） | 能说清索引 → 检索 → 生成的流程与上下文预算 |
-| 2 | [第十章 智能体通信协议](hello-agents/docs/chapter10/%E7%AC%AC%E5%8D%81%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE.md) | 选看 [02_Connect2MCP.py](hello-agents/code/chapter10/02_Connect2MCP.py)、[14_weather_mcp_server.py](hello-agents/code/chapter10/14_weather_mcp_server.py) | 能区分 MCP 与 function calling，知道 `tools.py` 怎么接 MCP |
+| 1 | [第八章 记忆与检索](<hello-agents/docs/chapter8/第八章 记忆与检索.md>) + [第九章 上下文工程](<hello-agents/docs/chapter9/第九章 上下文工程.md>) + [Extra02 上下文工程补充](hello-agents/Extra-Chapter/Extra02-上下文工程补充知识.md) | 选看 `code/chapter8/`、`code/chapter9/`（如 [04_RAGTool_MarkItDown_Pipeline.py](hello-agents/code/chapter8/04_RAGTool_MarkItDown_Pipeline.py)） | 能说清索引 → 检索 → 生成的流程与上下文预算 |
+| 2 | [第十章 智能体通信协议](<hello-agents/docs/chapter10/第十章 智能体通信协议.md>) | 选看 [02_Connect2MCP.py](hello-agents/code/chapter10/02_Connect2MCP.py)、[14_weather_mcp_server.py](hello-agents/code/chapter10/14_weather_mcp_server.py) | 能区分 MCP 与 function calling，知道 `tools.py` 怎么接 MCP |
 | 3 | [module-3：streaming-interruption](langchain-academy/module-3/streaming-interruption.ipynb)、[breakpoints](langchain-academy/module-3/breakpoints.ipynb)、[edit-state-human-feedback](langchain-academy/module-3/edit-state-human-feedback.ipynb) | 对照 `workbench/server/app.py` 的 SSE 与人工介入 | 写一段总结或给工作台补小功能 |
 | 4 | [all-in-rag 第 2 章](all-in-rag/docs/chapter2/04_data_load.md)、[第 3 章](all-in-rag/docs/chapter3/06_vector_embedding.md)、[第 4 章](all-in-rag/docs/chapter4/11_hybrid_search.md)（目录见 [all-in-rag/README.md](all-in-rag/README.md)） | 挑 8–15 篇合成文档（只用虚构数据），参考 `code/C2–C4/` | 在 M4 加只读检索工具并给出引用来源 |
 
@@ -42,9 +42,9 @@
 
 | 顺序 | 读什么 | 代码 / 动作 | 验收 |
 | --- | --- | --- | --- |
-| 1 | [第十二章 智能体性能评估](hello-agents/docs/chapter12/%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%80%A7%E8%83%BD%E8%AF%84%E4%BC%B0.md) | 选看 [README.md](hello-agents/code/chapter12/README.md)、[01_basic_agent_example.py](hello-agents/code/chapter12/01_basic_agent_example.py) | 说清评估指标与基准测试 |
-| 2 | [第十六章 毕业设计](hello-agents/docs/chapter16/%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0%20%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.md) | 毕业设计直接用工作台，不另起项目 | 写出工作台架构图 + 3 个难点 |
-| 3 | [Extra01 面试问题总结](hello-agents/Extra-Chapter/Extra01-%E9%9D%A2%E8%AF%95%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93.md)、[Extra01 参考答案](hello-agents/Extra-Chapter/Extra01-%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md) | 自问自答 | 整理 10 个面试问答 |
+| 1 | [第十二章 智能体性能评估](<hello-agents/docs/chapter12/第十二章 智能体性能评估.md>) | 选看 [README.md](hello-agents/code/chapter12/README.md)、[01_basic_agent_example.py](hello-agents/code/chapter12/01_basic_agent_example.py) | 说清评估指标与基准测试 |
+| 2 | [第十六章 毕业设计](<hello-agents/docs/chapter16/第十六章 毕业设计.md>) | 毕业设计直接用工作台，不另起项目 | 写出工作台架构图 + 3 个难点 |
+| 3 | [Extra01 面试问题总结](hello-agents/Extra-Chapter/Extra01-面试问题总结.md)、[Extra01 参考答案](hello-agents/Extra-Chapter/Extra01-参考答案.md) | 自问自答 | 整理 10 个面试问答 |
 | 4 | 微软中文翻译：[10 生产可观测与评估](ai-agents-for-beginners/translations/zh-CN/10-ai-agents-production/README.md)、[11 MCP/A2A](ai-agents-for-beginners/translations/zh-CN/11-agentic-protocols/README.md)、[12 上下文工程](ai-agents-for-beginners/translations/zh-CN/12-context-engineering/README.md)、[13 记忆](ai-agents-for-beginners/translations/zh-CN/13-agent-memory/README.md)、[18 安全](ai-agents-for-beginners/translations/zh-CN/18-securing-ai-agents/README.md) | 只读概念，不跑 Azure | 英文术语与中文解释能对上 |
 | 5 | [12-factor-agents README](12-factor-agents/README.md) + `content/` 中 Factor 1–12（重点 [Factor 1](12-factor-agents/content/factor-01-natural-language-to-tool-calls.md)、[Factor 4](12-factor-agents/content/factor-04-tools-are-structured-outputs.md)、[Factor 8](12-factor-agents/content/factor-08-own-your-control-flow.md)、[Factor 9](12-factor-agents/content/factor-09-compact-errors.md)、[Factor 12](12-factor-agents/content/factor-12-stateless-reducer.md)） | 对照 `langgraph_orchestrator.py` 做架构体检 | 写出“为什么不把可靠性全交给框架” |
 | 6 | [ai-agent-book 第 1 章](ai-agent-book/book/chapter1.md)、[第 10 章](ai-agent-book/book/chapter10.md) + [学习建议](ai-agent-book/docs/zh-CN/LEARNING.md) | 按需选读，不跑 111 个实验 | 准备原理级表述 |
