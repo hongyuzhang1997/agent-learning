@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>AI Agent框架研究报告</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="ai-agent">AI Agent框架研究报告</h1>
+<h2 id="_1">简介</h2>
+<p>本报告旨在对GitHub上关于AI Agent的相关项目进行调研。通过分析这些项目的特点和功能，为开发者提供参考，以便更好地选择适合自己的AI Agent框架。</p>
+<h2 id="_2">主要发现</h2>
+<ol>
+<li>
+<p><strong>Flowise</strong>
+   - <strong>描述</strong>: Build AI Agents, Visually
+   - <strong>特点</strong>: 提供可视化界面，使用户能够轻松构建AI代理，无需编写大量代码。</p>
+</li>
+<li>
+<p><strong>activepieces</strong>
+   - <strong>描述</strong>: AI Agents &amp; MCPs &amp; AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows &amp; AI Agents • MCPs for AI Agents
+   - <strong>特点</strong>: 支持AI代理和MCP（多云平台）服务器的集成，提供丰富的自动化工作流和代理功能。</p>
+</li>
+<li>
+<p><strong>AgentGPT</strong>
+   - <strong>描述</strong>: 🤖 Assemble, configure, and deploy autonomous AI Agents in your browser.
+   - <strong>特点</strong>: 允许用户在浏览器中组装、配置和部署自主AI代理，提供高度的灵活性和易用性。</p>
+</li>
+<li>
+<p><strong>ai-agents-for-beginners</strong>
+   - <strong>描述</strong>: 12 Lessons to Get Started Building AI Agents
+   - <strong>特点</strong>: 针对初学者设计，提供12个课程，帮助新手快速入门AI代理开发。</p>
+</li>
+<li>
+<p><strong>ai</strong>
+   - <strong>描述</strong>: The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents
+   - <strong>特点</strong>: 由Next.js的创建者开发，提供TypeScript支持，是一个免费开源的库，用于构建AI驱动的应用程序和代理。</p>
+</li>
+</ol>
+<h2 id="_3">总结</h2>
+<p>这些项目共同的特点是提供了丰富的工具和资源，帮助开发者构建和管理AI代理。无论是通过可视化界面、浏览器中的配置工具，还是通过详细的教程和强大的SDK，这些项目都极大地简化了AI代理的开发过程。对于不同水平的开发者来说，这些项目都能提供相应的支持，从初学者到高级用户都能找到适合自己的工具。</p>
+</article>
+</body>
+</html>

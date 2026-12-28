@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>课程设置</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">课程设置</h1>
+<h2 id="_2">简介</h2>
+<p>本课程将介绍如何运行课程中的代码示例。</p>
+<h2 id="_3">加入其他学习者并获取帮助</h2>
+<p>开始克隆仓库之前，请加入 <a href="https://aka.ms/ai-agents/discord">AI Agents For Beginners Discord 频道</a> 以获取设置帮助、提出课程相关问题，或与其他学习者交流。</p>
+<h2 id="_4">克隆或派生此仓库</h2>
+<p>首先，请克隆或派生 GitHub 仓库。这样就会创建一份属于你自己的课程材料副本，你可以运行、测试和修改其中的代码!</p>
+<p>你可以点击此链接 <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">派生此仓库</a></p>
+<p>现在，你应该可以通过以下链接访问自己派生的课程副本：</p>
+<p><img alt="派生的仓库" src="../../../translated_images/zh-CN/forked-repo.33f27ca1901baa6a.webp"></p>
+<h3 id="codespaces">浅克隆 (推荐用于研讨会 / Codespaces)</h3>
+<blockquote>
+<p>完整仓库可能很大 (~3 GB) 如果下载完整历史记录和所有文件，仓库可能会占用这么多空间。如果你只参加研讨会，或者只需要几个课程文件夹，可以使用浅克隆 (或稀疏克隆) 来大幅减少下载量。</p>
+</blockquote>
+<h4 id="_5">快速浅克隆 — 最少历史记录，包含所有文件</h4>
+<p>将以下命令中的 <code>&lt;your-username&gt;</code> 替换为你的派生仓库 URL (或者，如果你愿意，也可以使用上游仓库 URL).</p>
+<p>仅克隆最新提交历史记录 (小体积下载):</p>
+<pre><code class="language-bash">git clone --depth 1 https://github.com/&lt;your-username&gt;/ai-agents-for-beginners.git
+</code></pre>
+<p>克隆指定分支：</p>
+<pre><code class="language-bash">git clone --depth 1 --branch &lt;branch-name&gt; https://github.com/&lt;your-username&gt;/ai-agents-for-beginners.git
+</code></pre>
+<h4 id="_6">部分 (稀疏) 克隆 — 最少对象，仅包含选定文件夹</h4>
+<p>这会使用部分克隆和稀疏检出 (需要 Git 2.25+；建议使用支持部分克隆的现代 Git 版本):</p>
+<pre><code class="language-bash">git clone --depth 1 --filter=blob:none --sparse https://github.com/&lt;your-username&gt;/ai-agents-for-beginners.git
+</code></pre>
+<p>进入仓库文件夹：</p>
+<pre><code class="language-bash">cd ai-agents-for-beginners
+</code></pre>
+<p>然后指定你需要的文件夹 (以下示例展示了两个文件夹):</p>
+<pre><code class="language-bash">git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
+</code></pre>
+<p>克隆并验证文件后，如果你只需要文件并想释放空间 (不保留 Git 历史记录)，请删除仓库元数据 (💀不可撤销 — 你将失去所有 Git 功能):</p>
+<pre><code class="language-bash"># zsh/bash
+rm -rf .git
+</code></pre>
+<pre><code class="language-powershell"># PowerShell
+Remove-Item -Recurse -Force .git
+</code></pre>
+<h4 id="github-codespaces">使用 GitHub Codespaces (建议这样做，以避免在本地下载大型文件)</h4>
+<ul>
+<li>
+<p>通过以下方式为此仓库创建新的 Codespace： <a href="https://github.com/codespaces">GitHub 界面</a>.  </p>
+</li>
+<li>
+<p>在新建的 Codespace 终端中，运行上面的浅克隆或稀疏克隆命令之一/将你需要的课程文件夹下载到 Codespace 工作区。</p>
+</li>
+<li>可选：在 Codespaces 中克隆后，删除 .git 以释放额外空间 (参见上面的删除命令).</li>
+<li>注意：如果你更愿意直接在 Codespaces 中打开仓库 (而不进行额外克隆)，请注意，Codespaces 会构建 devcontainer 环境，可能仍会配置超出你所需的资源。</li>
+</ul>
+<h4 id="_7">提示</h4>
+<ul>
+<li>如果你想要编辑并提交更改，请务必将克隆 URL 替换为你派生的仓库 URL/。</li>
+<li>如果之后需要更多历史记录或文件，可以获取这些内容，或调整稀疏检出设置以包含其他文件夹。</li>
+</ul>
+<h2 id="_8">运行代码</h2>
+<p>本课程提供一系列 Jupyter 笔记本，你可以运行它们，亲自动手构建 AI 代理。</p>
+<p>Foundry 笔记本使用 <strong>Microsoft Agent Framework (MAF)</strong>. <code>FoundryChatClient</code> 向你的 Foundry 项目中的 <strong>Responses API 发送请求</strong>. 代理及其 Python 工具在内核中运行；调用 <code>as_agent()</code> 不会发布托管代理。</p>
+<p>以下说明适用于 <code>*-python-agent-framework.ipynb</code> 笔记本。其他 Python 示例，包括单独的 Azure OpenAI 和本地模型笔记本，均有各自的先决条件。</p>
+<h2 id="_9">要求</h2>
+<ul>
+<li>Python 3.12+</li>
+<li>
+<p><strong>注意</strong>: 如果尚未安装 Python3.12，请先安装。然后使用 python3.12 创建虚拟环境，以确保从 requirements.txt 文件安装正确的版本。</p>
+<blockquote>
+<p>示例</p>
+</blockquote>
+<p>创建 Python 虚拟环境目录：</p>
+<p><code>bash
+python -m venv venv</code></p>
+<p>然后激活以下环境：</p>
+<p>```bash</p>
+<h1 id="zshbash">zsh/bash</h1>
+<p>source venv/bin/activate
+```</p>
+<p>```dos</p>
+<h1 id="command-prompt-for-windows">Command Prompt for Windows</h1>
+<p>venv\Scripts\activate
+```</p>
+</li>
+<li>
+<p>.NET 10+：对于使用 .NET 的示例代码，请确保安装 <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> 或更高版本。然后检查已安装的 .NET SDK 版本：</p>
+<p><code>bash
+dotnet --list-sdks</code></p>
+</li>
+<li>
+<p><strong>Azure CLI</strong> — 身份验证所需。从以下位置安装： <a href="https://aka.ms/installazurecli">aka.ms/installazurecli</a>.</p>
+</li>
+<li><strong>Azure 订阅</strong> — 用于访问 Microsoft Foundry 和 Microsoft Foundry Agent Service。</li>
+<li><strong>Microsoft Foundry 项目</strong> — 一个已部署模型的项目 (例如， <code>gpt-5-mini</code>)。参见下文的 <a href="#step-1-create-a-microsoft-foundry-project">第 1 步</a> 。</li>
+</ul>
+<p>我们在此仓库的根目录中提供了一个 <code>requirements.txt</code> 文件，其中包含运行代码示例所需的所有 Python 包。</p>
+<p>你可以在仓库根目录的终端中运行以下命令来安装这些包：</p>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<p>我们建议创建 Python 虚拟环境，以避免冲突和问题。</p>
+<h2 id="vscode">设置 VSCode</h2>
+<p>请确保在 VSCode 中使用正确的 Python 版本。</p>
+<p><img alt="图片" src="https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e"></p>
+<h2 id="microsoft-foundry-microsoft-foundry-agent-service">设置 Microsoft Foundry 和 Microsoft Foundry Agent Service</h2>
+<h3 id="1-microsoft-foundry">第 1 步：创建 Microsoft Foundry 项目</h3>
+<p>你需要一个 Microsoft Foundry <strong>项目</strong> 并在其中部署模型，才能运行笔记本。如果你已经有权访问这样的项目，请跳至第 2 步。否则，请在当前的 Microsoft Foundry 体验中创建项目；无需创建中心。</p>
+<ol>
+<li>前往 <a href="https://ai.azure.com">ai.azure.com</a> 并使用 Azure 帐户登录。</li>
+<li>选择 <strong>创建项目</strong> 并按照提示创建项目。</li>
+<li>在项目中，前往 <strong>生成</strong> → <strong>模型</strong>, 选择一个受支持的模型并部署。</li>
+</ol>
+<h3 id="2">第 2 步：获取项目终结点和模型部署名称</h3>
+<p>在 Microsoft Foundry 门户中打开你的项目：</p>
+<ul>
+<li><strong>项目终结点</strong> — 前往 <strong>概述</strong> 页面并复制终结点 URL。</li>
+</ul>
+<p><img alt="项目连接字符串" src="../../../translated_images/zh-CN/project-endpoint.8cf04c9975bbfbf1.webp"></p>
+<ul>
+<li><strong>模型部署名称</strong> — 前往 <strong>生成</strong> → <strong>模型</strong>, 选择已部署的模型并记下其部署名称。</li>
+</ul>
+<h3 id="3-azure-az-login">第 3 步：使用以下方式登录 Azure： <code>az login</code></h3>
+<p>在终端中运行 <code>az login</code> 在终端中 <strong>在运行 Jupyter 内核的计算机或 Codespace 上</strong>. 选择包含第 1 步中项目的订阅。</p>
+<h4 id="microsoft">个人 Microsoft 帐户</h4>
+<p>个人 Microsoft 帐户 (例如 <code>@hotmail.com</code> 或 <code>@outlook.com</code>) 使用 Azure 免费订阅或即用即付订阅的帐户可以使用这些笔记本。你 <strong>不</strong> 需要工作或学校帐户，也不需要新租户。你的订阅已关联到 Microsoft Entra 租户，通常称为 <strong>默认目录</strong>. 你仍然需要可用的模型部署和配额；调用模型可能会产生费用。</p>
+<p>在 Azure 门户中，切换到包含你订阅的目录，并复制 <strong>Microsoft Entra ID → 概述 → 租户 ID</strong>. 如果 CLI 已选择正确的订阅， <code>az account show --query tenantId -o tsv</code> 会返回相同的 ID。替换下面的占位符 (包括尖括号):</p>
+<pre><code class="language-azurecli">az login --tenant &quot;&lt;tenant-id&gt;&quot;
+az account set --subscription &quot;&lt;subscription-id&gt;&quot;
+</code></pre>
+<blockquote>
+<p><strong>为什么 <code>az login</code>?</strong> 这些笔记本使用 <code>AzureCliCredential</code> 因此会使用你选择的 CLI 身份，而不是编辑器缓存的其他帐户身份。无需模型 API 密钥。通常你不需要 <strong>不</strong> 传递 <code>--scope</code>：SDK 会为服务请求令牌。如果 CLI 明确要求你重新登录以访问 Foundry 受众，请使用 <code>az login --tenant "&lt;tenant-id&gt;" --scope https://ai.azure.com/.default</code>。保留 <code>https://</code> 前缀。</p>
+</blockquote>
+<h4 id="_10">授予学习者访问项目的权限</h4>
+<p>若要使用现有部署运行这些笔记本，请使用 <strong>Foundry 用户</strong> (以前称为 <strong>Azure AI 用户</strong>) 角色，并将其分配到 <strong>Foundry 项目</strong>, 或通过其父资源继承的等效数据平面权限。此角色支持项目推理和代理构建。仅有查看或管理 Azure 资源的权限，并不自动授予数据平面访问权限。第 1 步中的创建项目和部署模型是单独的管理任务。</p>
+<p>在项目的 <strong>访问控制 (IAM)</strong>, 中，先检查学习者是否已有访问权限，再添加角色。如有需要，请让有权在该范围分配角色的人 (例如 <strong>所有者</strong> 角色的持有人) 运行以下命令。请使用学习者的 <strong>该项目租户中的用户对象 ID</strong>, 而非其电子邮件、租户 ID 或订阅 ID。学习者登录后可以使用 <code>az ad signed-in-user show --query id -o tsv</code>获取该 ID。复制项目的完整 Azure <strong>资源 ID</strong> (其结尾为 <code>/accounts/&lt;account&gt;/projects/&lt;project&gt;</code>) ，可在门户属性中找到；它 <strong>不是</strong> HTTPS 终结点。</p>
+<pre><code class="language-azurecli">az role assignment create --assignee-object-id &quot;&lt;learner-object-id&gt;&quot; --assignee-principal-type User --role &quot;53ca6127-db72-4b80-b1b0-d745d6d5456d&quot; --scope &quot;&lt;project-resource-id&gt;&quot; --output none
+</code></pre>
+<p>这是 <a href="https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry">Microsoft Learn：Foundry 基于角色的访问控制</a>中推荐的稳定角色 ID。新分配的权限可能需要几分钟才会生效。</p>
+<h3 id="4-env">第 4 步：创建你的 <code>.env</code> 文件</h3>
+<p>复制示例文件：</p>
+<pre><code class="language-bash"># zsh/bash
+cp .env.example .env
+</code></pre>
+<pre><code class="language-powershell"># PowerShell
+Copy-Item .env.example .env
+</code></pre>
+<p>打开 <code>.env</code> 并填写以下两个值：</p>
+<pre><code class="language-env">AZURE_AI_PROJECT_ENDPOINT=https://&lt;your-foundry-account&gt;.services.ai.azure.com/api/projects/&lt;your-project-name&gt;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>查找位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AZURE_AI_PROJECT_ENDPOINT</code></td>
+<td>Foundry 门户 → 你的项目 → <strong>概述</strong> 页面</td>
+</tr>
+<tr>
+<td><code>AZURE_AI_MODEL_DEPLOYMENT_NAME</code></td>
+<td>Foundry 门户 → <strong>生成</strong> → <strong>模型</strong> → 已部署模型的部署名称</td>
+</tr>
+<tr>
+<td><code>AZURE_TENANT_ID</code> (可选)</td>
+<td>设置为第 3 步中的租户 ID，以便将令牌请求固定到项目所在的目录。留空则使用当前 CLI 目录。</td>
+</tr>
+</tbody>
+</table>
+<p>大多数课程到这里就设置完成了! 笔记本会通过你的 <code>az login</code> 会话自动进行身份验证。</p>
+<h3 id="5-python">第 5 步：安装 Python 依赖项</h3>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<p>在之前创建的虚拟环境中运行此命令，然后将该环境选为笔记本的 Jupyter 内核。</p>
+<h3 id="_11">验证设置</h3>
+<ul>
+<li>[ ] 运行 <code>az account show</code> 在内核环境中。检查 <code>tenantId</code> 以及订阅 <code>id</code> 是否与 Azure 门户中 Foundry 项目显示的目录和订阅一致。</li>
+<li>[ ] 运行 <code>az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv</code>。如果显示时间戳，说明 Entra 已颁发 Foundry 令牌；此查询不会打印令牌本身。但这 <strong>不</strong> 会测试项目权限。</li>
+<li>[ ] 打开该订阅中的 Foundry 资源和项目。将其 <strong>概述 → 项目终结点</strong> 与 <code>AZURE_AI_PROJECT_ENDPOINT</code> 在你的 <code>.env</code>中进行对比，包括帐户主机名和 <code>/api/projects/&lt;project-name&gt;</code>。检查同一项目中的部署名称。仅凭 URL 无法识别订阅或租户。</li>
+<li>[ ] 完成 <code>az login</code>, <code>az account set</code> 或 <code>.env</code> 编辑后，重启 Jupyter 内核，然后从第一个单元格开始运行笔记本。预检会检查配置和令牌获取；首次运行代理时会检查服务访问权限。寻求帮助时，请勿分享令牌或未经删节的帐户输出。</li>
+</ul>
+<h2 id="foundry-iq-azure-ai-search-5-16">可选设置：Foundry IQ (Azure AI Search；第 5 和第 16 课)</h2>
+<p>第 5 和第 16 课默认使用 <strong>内存知识库</strong> 。第 5 课不会连接 Search 服务。只有在 <strong>两者</strong> <code>AZURE_SEARCH_SERVICE_ENDPOINT</code> 和 <code>AZURE_SEARCH_API_KEY</code> 均已设置时，第 16 课才会切换到现有索引。它只会查询索引，因此请使用 <strong>查询密钥</strong>, 而不是管理员密钥。参见 <a href="../16-deploying-scalable-agents/README.html#prerequisites">第 16 课先决条件</a> 了解索引字段。</p>
+<p>以下 RBAC 步骤适用于单独的索引创建指南和你自己的代码。课程笔记本无需执行这些步骤；这些步骤不会为第 16 课启用无密钥 Search。</p>
+<ol>
+<li>
+<p><strong>启用基于角色的访问控制</strong> 并将其应用于你的搜索服务：</p>
+<p><code>bash
+az search service update --name &lt;service-name&gt; --resource-group &lt;resource-group&gt; --auth-options aadOrApiKey</code></p>
+</li>
+<li>
+<p><strong>为自己分配所需角色</strong> (创建/和加载索引并进行查询):</p>
+<p><code>bash
+az role assignment create --assignee &lt;your-user-or-principal-id&gt; --role "Search Service Contributor" --scope $(az search service show -g &lt;resource-group&gt; -n &lt;service-name&gt; --query id -o tsv)
+az role assignment create --assignee &lt;your-user-or-principal-id&gt; --role "Search Index Data Contributor" --scope $(az search service show -g &lt;resource-group&gt; -n &lt;service-name&gt; --query id -o tsv)</code></p>
+</li>
+<li>
+<p><strong>添加终结点</strong> 到你的 <code>.env</code> 文件中：</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>查找位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AZURE_SEARCH_SERVICE_ENDPOINT</code></td>
+<td>Azure 门户 → 你的 <strong>Azure AI Search</strong> 资源 → <strong>概述</strong> → URL</td>
+</tr>
+<tr>
+<td><code>AZURE_SEARCH_API_KEY</code></td>
+<td>对于可选的第 16 课集成：Azure 门户 → 你的搜索服务 → <strong>设置</strong> → <strong>密钥</strong> → <strong>管理查询密钥</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>为什么要使用无密钥身份验证?</strong> 管理员密钥授予对搜索服务的完整写入权限，并且可能通过 <code>.env</code> 文件泄露。使用 RBAC 时，会改用你的 <code>az login</code> 身份——这与课程笔记本使用的 Entra ID 无密钥模式相同 (通过 <code>AzureCliCredential</code> / <code>DefaultAzureCredential</code>)。参见 <a href="https://learn.microsoft.com/azure/search/search-security-rbac">使用角色连接到 Azure AI Search</a>.</p>
+</blockquote>
+<p>请参阅 <a href="AzureSearch.html">Azure AI Search 设置指南</a> 了解 Python 和 .NET 中完整的索引创建示例。</p>
+<h2 id="azure-openai">直接调用 Azure OpenAI 的笔记本的其他设置</h2>
+<p>第二课中的 Azure OpenAI 变体和第六课中的系统消息笔记本直接调用 <strong>Azure OpenAI</strong> ，而不是通过 Foundry 项目调用。仅为使用这些变量的示例设置以下变量；它们并非必需。 <code>*-python-agent-framework.ipynb</code>.</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>查找位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AZURE_OPENAI_ENDPOINT</code></td>
+<td>Azure 门户 → 你的 <strong>Azure OpenAI</strong> 资源 → <strong>密钥和终结点</strong> → 终结点 (例如 <code>https://&lt;your-resource&gt;.openai.azure.com</code>)</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_DEPLOYMENT</code></td>
+<td>已部署模型的名称 (例如 <code>gpt-5-mini</code>) 且支持 Responses API</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_API_KEY</code></td>
+<td>可选 — 仅在使用基于密钥的身份验证而非 <code>az login</code> / Entra ID</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Responses API 使用稳定的 <code>/openai/v1/</code> 终结点，因此不需要 <code>api-version</code> 。使用 <code>az login</code> 进行无密钥的 Entra ID 身份验证。</p>
+</blockquote>
+<h2 id="minimax-openai">替代提供商：MiniMax (OpenAI 兼容)</h2>
+<p><a href="https://platform.minimaxi.com/">MiniMax</a> 提供大上下文窗口模型 (最多 204K 个令牌) ，并通过 OpenAI 兼容 API 提供服务。由于 Microsoft Agent Framework 的 <code>OpenAIChatClient</code> 适用于任何 OpenAI 兼容终结点，因此你可以将 MiniMax 作为使用 <code>OpenAIChatClient</code>.</p>
+<p>将这些变量添加到你的 <code>.env</code> 文件中：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>查找位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MINIMAX_API_KEY</code></td>
+<td><a href="https://platform.minimaxi.com/">MiniMax Platform</a> → API Keys</td>
+</tr>
+<tr>
+<td><code>MINIMAX_BASE_URL</code></td>
+<td>使用 <code>https://api.minimax.io/v1</code> (默认值)</td>
+</tr>
+<tr>
+<td><code>MINIMAX_MODEL_ID</code></td>
+<td>要使用的模型名称 (例如， <code>MiniMax-M3</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例模型</strong>: <code>MiniMax-M3</code> (推荐), <code>MiniMax-M2.7</code>, <code>MiniMax-M2.7-highspeed</code> (响应更快)。模型名称和可用性可能会随时间变化，能否访问特定模型也可能取决于你的账户。</p>
+<p>使用 <code>OpenAIChatClient</code> (（例如，第 14 课的酒店预订工作流）) 会在设置 <code>MINIMAX_API_KEY</code> 后自动检测并使用你的 MiniMax 配置。</p>
+<h2 id="novita-ai-openai">替代提供商：Novita AI (OpenAI 兼容)</h2>
+<p><a href="https://novita.ai/llm-api">Novita AI</a> 为开源和前沿 LLM 提供 OpenAI 兼容 API (DeepSeek、Llama、Qwen 等)。由于 Microsoft Agent Framework 的 <code>OpenAIChatClient</code> 适用于任何 OpenAI 兼容终结点，因此你可以将 Novita AI 作为 Azure OpenAI 或 OpenAI 的直接替代方案。</p>
+<p>将这些变量添加到你的 <code>.env</code> 文件中：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>查找位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOVITA_API_KEY</code></td>
+<td><a href="https://novita.ai/settings/key-management">Novita AI Dashboard</a> → API Keys</td>
+</tr>
+<tr>
+<td><code>NOVITA_BASE_URL</code></td>
+<td>使用 <code>https://api.novita.ai/openai/v1</code> (默认值)</td>
+</tr>
+<tr>
+<td><code>NOVITA_MODEL_ID</code></td>
+<td>要使用的模型名称 (例如， <code>moonshotai/kimi-k3</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例模型</strong>: <code>moonshotai/kimi-k3</code>, <code>zai-org/glm-5.2</code>, <code>deepseek/deepseek-v4-flash-0731</code>。Novita AI 还托管许多其他开源模型系列 (Llama、Qwen、GLM 等) — 请查看 <a href="https://novita.ai/llm-api">Novita AI 模型库</a> 以获取当前可用模型及其模型 ID 列表。</p>
+<p>当前示例不会自动读取 <code>NOVITA_*</code> 变量。若要使用 Novita AI，请在构造 <code>OpenAIChatClient</code> 时，将这些值显式传入你正在运行的示例。</p>
+<h2 id="foundry-local">替代提供商：Foundry Local (在设备上运行模型)</h2>
+<p><a href="https://foundrylocal.ai">Foundry Local</a> 是一个轻量级运行时，可下载、管理并提供语言模型服务 <strong>完全在你自己的计算机上</strong> ，通过 OpenAI 兼容 API 提供服务——无需云端。</p>
+<p>由于 Microsoft Agent Framework 的 <code>OpenAIChatClient</code> 适用于任何 OpenAI 兼容终结点，因此 Foundry Local 是 Azure OpenAI 的本地直接替代方案。</p>
+<p><strong>1. 安装 Foundry Local</strong></p>
+<pre><code class="language-bash"># Windows
+winget install Microsoft.FoundryLocal
+
+# macOS
+brew install foundrylocal
+</code></pre>
+<p><strong>2. 下载并运行模型</strong> (（这也会启动本地服务）):</p>
+<pre><code class="language-bash">foundry model list          # see available models
+foundry model run phi-4-mini
+</code></pre>
+<p><strong>3. 安装 Python SDK</strong> ，用于加载模型并启动本地终结点：</p>
+<pre><code class="language-bash">pip install &quot;foundry-local-sdk&gt;=2.0.1,&lt;3&quot;
+</code></pre>
+<p><strong>4. 将 Microsoft Agent Framework 指向本地模型:</strong></p>
+<pre><code class="language-python">from foundry_local_sdk import Configuration, FoundryLocalManager
+from agent_framework.openai import OpenAIChatCompletionClient
+
+# Downloads (if needed) and loads the model, then starts the local OpenAI-compatible web service.
+FoundryLocalManager.initialize(Configuration(app_name=&quot;ai_agents_for_beginners&quot;))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model(&quot;phi-4-mini&quot;)
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+
+# Foundry Local serves the Chat Completions API, so use the Chat Completions client.
+chat_client = OpenAIChatCompletionClient(
+    base_url=manager.urls[0].rstrip(&quot;/&quot;) + &quot;/v1&quot;,   # e.g. http://127.0.0.1:&lt;port&gt;/v1
+    api_key=&quot;not-required&quot;,                          # Foundry Local does not check the key
+    model=model.id,
+)
+
+agent = chat_client.as_agent(
+    name=&quot;LocalAgent&quot;,
+    instructions=&quot;You are a helpful assistant running fully on-device.&quot;,
+)
+</code></pre>
+<blockquote>
+<p><strong>注意:</strong> Foundry Local 提供兼容 OpenAI 的 <strong>聊天补全</strong> 终结点。请将其用于本地开发和离线场景。若要使用完整的 <strong>Responses API</strong> 功能集 (（有状态对话等）)，请使用 Azure OpenAI 或 Microsoft Foundry 项目。</p>
+</blockquote>
+<h2 id="8-bing-grounding">第 8 课的其他设置 (Bing Grounding 工作流)</h2>
+<p>第 8 课中的条件工作流示例使用 <strong>Bing 搜索 Grounding</strong>. 它需要一个单独付费的 Bing 资源，并将其连接到 Foundry 项目，还需要部署支持该工具的模型。请项目管理员预配并连接该资源；日常使用笔记本的用户只需拥有使用现有项目连接的权限。请参阅 <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools">使用 Bing 搜索工具构建 Grounding 代理</a> 以查看当前设置步骤。</p>
+<p>如果计划运行此示例，请在 <code>.env</code> 中设置此变量：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>查找位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BING_CONNECTION_ID</code></td>
+<td>在 Foundry 项目中，打开 <strong>连接</strong>, 选择 Bing 搜索连接，并复制其完整的项目连接 ID。请参阅 <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools">Bing 搜索设置指南</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_12">故障排除</h2>
+<h3 id="aadsts">“针对租户的身份验证失败”或 AADSTS 错误</h3>
+<p>检查项目的目录，然后运行 <code>az login --tenant "&lt;tenant-id&gt;"</code> 并重新选择其订阅。如果设置了 <code>AZURE_TENANT_ID</code>，它必须匹配。完成任何交互式 MFA 或许可提示。如果错误仍然存在，请使用具体的 AADSTS 代码进行诊断；创建新目录不会授予对现有项目的访问权限。</p>
+<h3 id="401-403-permissiondenied">401 或 403 PermissionDenied</h3>
+<p>401 <strong>401</strong> 通常表示服务未接受令牌：请检查登录状态、租户、项目终结点和令牌受众 <a href="#verify-your-setup">验证设置</a>。 <strong>403</strong> 在成功获取令牌后通常表示已登录主体缺少该项目上的 <strong>Foundry 用户</strong> 角色。重试前，请检查有效分配、范围和传播时间。直接调用 Azure OpenAI 模型成功，并不能证明有权访问 Foundry Agent Service。</p>
+<h3 id="_13">终端可用，但笔记本不可用</h3>
+<p>在 VS Code 中，使用 <strong>选择内核</strong> 以选择安装了 <code>requirements.txt</code>的 Python 环境。如果不确定，请在笔记本中检查 <code>import sys; print(sys.executable)</code> 。本地终端、远程内核和 Codespace 可能各自使用不同的 CLI 会话。请在内核运行的位置登录，并检查是否有过期的 shell 变量覆盖 <code>.env</code>，然后重启内核并从第一个单元格重新运行。VS Code Azure 账户可能与 <code>az account show</code>不同；这些笔记本有意使用后者。</p>
+<p>如果另一个示例使用 <code>DefaultAzureCredential</code>, <a href="https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains">其凭据链</a> 可能会在 CLI 之前选择通过环境配置的服务主体、托管标识或缓存的 VS Code 标识。请检查哪个标识拥有项目角色。对于基于本地 CLI 的练习，请使用 <code>AzureCliCredential</code> 而不是向非预期标识分配权限。</p>
+<h3 id="windows">Windows 上登录窗口失败或无法远程打开</h3>
+<p>对于 Windows Web Account Manager (WAM) 错误，请尝试浏览器登录：运行 <code>az config set core.enable_broker_on_windows=false</code>，然后运行 <code>az login --tenant "&lt;tenant-id&gt;"</code>。将选项设回 <code>true</code> 以恢复 WAM。对于 Codespaces、SSH 或其他没有浏览器的环境，请运行 <code>az login --tenant "&lt;tenant-id&gt;" --use-device-code</code> <strong>在远程终端中</strong> 并按其说明操作。请参阅 <a href="https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest">交互式 Azure CLI 登录</a>.</p>
+<h3 id="macos-ssl">macOS 上的 SSL 证书验证错误</h3>
+<p>如果你使用 macOS 并遇到类似错误：</p>
+<pre><code class="language-plaintext">ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
+</code></pre>
+<p>这是 macOS 上 Python 的一个已知问题：系统 SSL 证书不会自动受到信任。请按以下顺序尝试解决方案：</p>
+<p><strong>选项 1：运行 Python 的 Install Certificates 脚本 (推荐)</strong></p>
+<pre><code class="language-bash"># Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
+/Applications/Python\ 3.XX/Install\ Certificates.command
+</code></pre>
+<p><strong>选项 2：安装并使用 <code>truststore</code></strong></p>
+<pre><code class="language-bash">pip install truststore
+</code></pre>
+<p>然后，在进行任何网络调用之前，将以下内容添加到笔记本或脚本的顶部：</p>
+<pre><code class="language-python">import truststore
+truststore.inject_into_ssl()
+</code></pre>
+<h2 id="_14">遇到问题了？</h2>
+<p>如果运行此设置时遇到问题，欢迎加入我们的 <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discord</a> 或 <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">创建问题</a>.</p>
+<h2 id="_15">下一课</h2>
+<p>现在，你已准备好运行本课程的代码。祝你继续探索 AI Agent 世界，学习愉快! </p>
+<p><a href="../01-intro-to-ai-agents/README.html">AI Agent 简介及 Agent 用例</a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

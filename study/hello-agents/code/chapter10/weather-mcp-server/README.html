@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Weather MCP Server</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="weather-mcp-server">Weather MCP Server</h1>
+<p>真实天气查询 MCP 服务器，基于 HelloAgents 框架开发。</p>
+<h2 id="_1">功能特性</h2>
+<ul>
+<li>🌤️ 实时天气查询</li>
+<li>🌍 支持12个中国主要城市</li>
+<li>🔄 使用 wttr.in API（无需密钥）</li>
+<li>🚀 基于 HelloAgents 框架</li>
+</ul>
+<h2 id="_2">安装</h2>
+<pre><code class="language-bash">pip install hello-agents requests
+</code></pre>
+<h2 id="_3">使用方法</h2>
+<h3 id="_4">直接运行</h3>
+<pre><code class="language-bash">python server.py
+</code></pre>
+<h3 id="claude-desktop">在 Claude Desktop 中使用</h3>
+<p>编辑 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS) 或 <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows):</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;weather&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;/path/to/server.py&quot;]
+    }
+  }
+}
+</code></pre>
+<h3 id="helloagents">在 HelloAgents 中使用</h3>
+<pre><code class="language-python">from hello_agents import SimpleAgent, HelloAgentsLLM
+from hello_agents.tools import MCPTool
+
+agent = SimpleAgent(name=&quot;天气助手&quot;, llm=HelloAgentsLLM())
+weather_tool = MCPTool(server_command=[&quot;python&quot;, &quot;server.py&quot;])
+agent.add_tool(weather_tool)
+
+response = agent.run(&quot;北京今天天气怎么样？&quot;)
+</code></pre>
+<h2 id="api">API 工具</h2>
+<h3 id="get_weather">get_weather</h3>
+<p>获取指定城市的当前天气。</p>
+<p><strong>参数：</strong>
+- <code>city</code> (string): 城市名称（支持中文和英文）</p>
+<p><strong>示例：</strong></p>
+<pre><code class="language-json">{
+  &quot;city&quot;: &quot;北京&quot;
+}
+</code></pre>
+<p><strong>返回：</strong></p>
+<pre><code class="language-json">{
+  &quot;city&quot;: &quot;北京&quot;,
+  &quot;temperature&quot;: 10.0,
+  &quot;feels_like&quot;: 9.0,
+  &quot;humidity&quot;: 94,
+  &quot;condition&quot;: &quot;Light rain&quot;,
+  &quot;wind_speed&quot;: 1.7,
+  &quot;visibility&quot;: 10.0,
+  &quot;timestamp&quot;: &quot;2025-10-09 13:25:03&quot;
+}
+</code></pre>
+<h3 id="list_supported_cities">list_supported_cities</h3>
+<p>列出所有支持的中文城市。</p>
+<p><strong>返回：</strong></p>
+<pre><code class="language-json">{
+  &quot;cities&quot;: [&quot;北京&quot;, &quot;上海&quot;, &quot;广州&quot;, &quot;深圳&quot;, &quot;杭州&quot;, &quot;成都&quot;, &quot;重庆&quot;, &quot;武汉&quot;, &quot;西安&quot;, &quot;南京&quot;, &quot;天津&quot;, &quot;苏州&quot;],
+  &quot;count&quot;: 12
+}
+</code></pre>
+<h3 id="get_server_info">get_server_info</h3>
+<p>获取服务器信息。</p>
+<p><strong>返回：</strong></p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;Weather MCP Server&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;tools&quot;: [&quot;get_weather&quot;, &quot;list_supported_cities&quot;, &quot;get_server_info&quot;]
+}
+</code></pre>
+<h2 id="_5">支持的城市</h2>
+<p>北京、上海、广州、深圳、杭州、成都、重庆、武汉、西安、南京、天津、苏州</p>
+<p>也支持使用英文城市名查询全球任意城市。</p>
+<h2 id="_6">许可证</h2>
+<p>MIT License</p>
+<h2 id="_7">作者</h2>
+<p>HelloAgents Team</p>
+</article>
+</body>
+</html>

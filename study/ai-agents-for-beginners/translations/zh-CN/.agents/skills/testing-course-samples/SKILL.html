@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>测试课程样例</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<hr>
+<h2 id="name-testing-course-samples">name: testing-course-samples</h2>
+<h1 id="_1">测试课程样例</h1>
+<p>验证课程笔记本和代码示例是否能在实际运行的
+Microsoft Foundry / Azure OpenAI 环境下执行。仓库提供了一个运行脚本位于
+<a href="../../../../../scripts/validate-notebooks.ps1"><code>scripts/validate-notebooks.ps1</code></a>，
+它可以无头执行每个 Python 笔记本，并打印通过/失败矩阵。</p>
+<h2 id="_2">何时使用</h2>
+<ul>
+<li>“验证所有笔记本 / 示例在我的 Azure 订阅下是否正常。”</li>
+<li>“在升级包或更改模型后对课程做冒烟测试。”</li>
+<li>“哪些课程依旧通过 / 失败？”</li>
+</ul>
+<p><strong>不</strong>要用此工具来替代 AI Smoke Test GitHub Action（用于验证<em>已部署</em>的
+托管代理 — 见 <a href="../../../tests/README.html"><code>tests/README.md</code></a>）。本工具
+是本地执行笔记本。</p>
+<h2 id="_3">先决条件（先检查）</h2>
+<ol>
+<li><strong>Python 3.12+</strong> 及课程依赖：<code>python -m pip install -r requirements.txt</code>
+   还需要执行器：<code>python -m pip install nbconvert ipykernel</code>。</li>
+<li>仓库根目录需要 <strong><code>.env</code> 文件</strong>（从 <a href="../../../../../.env.example"><code>.env.example</code></a> 复制），至少包含：
+   - <code>AZURE_AI_PROJECT_ENDPOINT</code> — Foundry 项目端点
+     (<code>https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;</code>)
+   - <code>AZURE_AI_MODEL_DEPLOYMENT_NAME</code> — 一个未弃用的部署名称（例如 <code>gpt-5-mini</code>）
+   - <code>AZURE_OPENAI_ENDPOINT</code> (<code>https://&lt;account&gt;.openai.azure.com</code>) 和 <code>AZURE_OPENAI_DEPLOYMENT</code>
+     用于直接调用 Azure OpenAI 的课程（课程 06、02-azure-openai、14 handoff/human-loop）。</li>
+<li>完成 <strong><code>az login</code></strong> — 示例使用 <code>AzureCliCredential</code> 认证（Entra ID，无密钥）。</li>
+<li>验证模型部署存在：
+   运行命令 <code>az cognitiveservices account deployment list -g &lt;rg&gt; -n &lt;account&gt; -o table</code>。</li>
+</ol>
+<h2 id="_4">运行验证</h2>
+<pre><code class="language-powershell"># 所有Python笔记本（跳过.NET、.venv、site-packages、翻译、技能资源）
+pwsh scripts/validate-notebooks.ps1
+
+# 单个课时，每个单元格有较长的超时时间
+pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+
+# 仅列出将要运行的内容（不执行）
+pwsh scripts/validate-notebooks.ps1 -List
+
+# 显式指定解释器（如果`python`不在PATH中，例如Windows商店别名）
+pwsh scripts/validate-notebooks.ps1 -Python &quot;C:/path/to/python.exe&quot;
+</code></pre>
+<p>该脚本会写出执行的副本、每个笔记本的日志、以及 <code>results.json</code> 到
+<code>$env:TEMP\aiab-nbval</code>，并以失败数作为退出码。</p>
+<p>临时失败（共享订阅的 HTTP 429 速率限制、偶发的
+<code>AzureCliCredential</code> 令牌故障或超时）会自动重试
+（<code>-Retries</code>，默认 2 次，带 <code>-RetryDelaySeconds</code> 退避，默认 20 秒）。如果某个
+模型部署经常出现 429 错误，检查订阅的 GlobalStandard
+TPM 配额（<code>az cognitiveservices usage list -l &lt;region&gt;</code>）——单个
+部署容量增加无效，因为是<em>订阅</em>配额用尽了。</p>
+<h2 id="_5">结果解读</h2>
+<ul>
+<li><code>PASS</code> — 笔记本全程运行无单元格错误。</li>
+<li><code>FAIL</code> — 显示首个 <code>*Error</code> / <code>*Exception</code> 行；查看输出目录中的对应
+  <code>log_*.txt</code> 获取完整回溯。</li>
+<li>单个笔记本的失败由 <code>-Timeout</code>（每单元格计时）限制，所以卡住的
+  人机交互单元格会抛出 <code>StdinNotImplementedError</code> 而非死锁。</li>
+</ul>
+<h2 id="_6">需要额外资源的课程（无资源时预计失败）</h2>
+<table>
+<thead>
+<tr>
+<th>课程</th>
+<th>额外需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05 Agentic RAG</td>
+<td>Azure AI Search (<code>AZURE_SEARCH_SERVICE_ENDPOINT</code>, key) — 含内存回退路径</td>
+</tr>
+<tr>
+<td>11 MCP / GitHub</td>
+<td>GitHub MCP 服务器 + PAT</td>
+</tr>
+<tr>
+<td>13 memory (cognee)</td>
+<td>配置好的 <code>cognee</code> 模型提供者</td>
+</tr>
+<tr>
+<td>15 browser-use</td>
+<td>Playwright 浏览器已安装 (<code>playwright install</code>) + <code>AZURE_OPENAI_CHAT_DEPLOYMENT_NAME</code></td>
+</tr>
+<tr>
+<td>17 local agent</td>
+<td>Foundry 本地运行时 + 已下载的 Qwen 模型（设备端，无云）</td>
+</tr>
+<tr>
+<td><code>*-dotnet-*</code> 笔记本</td>
+<td>.NET Interactive 内核（默认排除；用 <code>-IncludeDotnet</code> 包含）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">反馈报告</h2>
+<p>按课程汇总为通过/失败表。区分真实回归
+（需修复代码/配置缺陷）与环境缺失（缺少 Search/Foundry Local/PAT），
+并引用每个真实失败对应的 <code>log_*.txt</code>。</p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

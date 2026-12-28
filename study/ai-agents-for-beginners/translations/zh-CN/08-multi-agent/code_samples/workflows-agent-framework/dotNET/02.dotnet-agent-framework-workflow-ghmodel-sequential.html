@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>⏩ 使用 Microsoft Foundry（Responses API）的顺序智能体工作流（.NET）</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="microsoft-foundryresponses-apinet">⏩ 使用 Microsoft Foundry（Responses API）的顺序智能体工作流（.NET）</h1>
+<h2 id="_1">📋 高级顺序处理教程</h2>
+<p>本笔记本演示如何使用适用于 .NET 的 Microsoft Agent Framework 和 Microsoft Foundry（Responses API）构建<strong>顺序工作流模式</strong>。你将学习如何构建复杂的分步处理管道，让智能体按特定顺序执行，每个阶段都基于上一阶段的结果进行处理。</p>
+<h2 id="_2">🎯 学习目标</h2>
+<h3 id="_3">🔄 <strong>顺序处理架构</strong></h3>
+<ul>
+<li><strong>线性工作流设计</strong>：创建依赖关系清晰的分步处理管道</li>
+<li><strong>状态管理</strong>：在顺序工作流阶段之间保持上下文和数据流</li>
+<li><strong>Microsoft Foundry（Responses API）</strong>：在多阶段 .NET 工作流中利用 Microsoft Foundry 模型</li>
+<li><strong>企业级管道模式</strong>：构建可用于生产环境的顺序处理系统</li>
+</ul>
+<h3 id="_4">🏗️ <strong>高级顺序模式</strong></h3>
+<ul>
+<li><strong>阶段关卡处理</strong>：在工作流阶段之间实施验证检查点</li>
+<li><strong>上下文保留</strong>：在所有阶段中保持状态和累积的知识</li>
+<li><strong>错误传播</strong>：在顺序处理链中妥善处理故障</li>
+<li><strong>性能优化</strong>：以最小开销高效执行顺序处理</li>
+</ul>
+<h3 id="_5">🏢 <strong>企业级顺序应用</strong></h3>
+<ul>
+<li><strong>文档处理管道</strong>：多阶段文档分析、转换和验证</li>
+<li><strong>质量保证工作流</strong>：顺序审查、验证和审批流程</li>
+<li><strong>内容制作管道</strong>：研究 → 写作 → 编辑 → 审查 → 发布</li>
+<li><strong>业务流程自动化</strong>：阶段依赖关系清晰的多步骤业务工作流</li>
+</ul>
+<h2 id="_6">⚙️ 先决条件与设置</h2>
+<p>基于文件的应用请使用 .NET 10 SDK，或者使用兼容的 C#（.NET Interactive）内核打开笔记本。从 <code>dotNET</code> 示例目录运行，并使用 <code>az login</code> 登录。</p>
+<p>此示例中的智能体在进程内运行。它们调用项目的 Responses API 进行模型推理；它们不是在 Foundry 中注册的智能体版本。固定版本的 SDK 包将某些 Responses 和工具类型标记为实验性；示例会针对这些诊断显式选择启用。</p>
+<h3 id="nuget">📦 <strong>所需的 NuGet 包</strong></h3>
+<p>.NET 顺序工作流所需的基本包：</p>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;Azure.AI.Projects&quot; Version=&quot;3.0.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Azure.Identity&quot; Version=&quot;1.21.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Extensions.AI.OpenAI&quot; Version=&quot;10.11.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Agents.AI.Workflows&quot; Version=&quot;1.28.0&quot; /&gt;
+&lt;PackageReference Include=&quot;DotNetEnv&quot; Version=&quot;3.2.0&quot; /&gt;
+</code></pre>
+<h3 id="microsoft-foundry">🔑 <strong>Microsoft Foundry 配置</strong></h3>
+<p><strong>环境设置（.env 文件）：</strong></p>
+<pre><code class="language-env">AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+</code></pre>
+<p><strong>配置管理：</strong></p>
+<pre><code class="language-csharp">// Load environment variables securely
+Env.NoClobber().TraversePath().Load();
+var projectEndpoint = Environment.GetEnvironmentVariable(&quot;AZURE_AI_PROJECT_ENDPOINT&quot;);
+var deployment = Environment.GetEnvironmentVariable(&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;);
+</code></pre>
+<h3 id="_7">🏗️ <strong>顺序工作流架构</strong></h3>
+<pre><code class="language-mermaid">graph TD
+    A[Initial Input] --&gt; B[Stage 1: Analysis Agent]
+    B --&gt; C[Checkpoint 1]
+    C --&gt; D[Stage 2: Processing Agent]
+    D --&gt; E[Checkpoint 2]
+    E --&gt; F[Stage 3: Validation Agent]
+    F --&gt; G[Final Output]
+
+    H[State Context] --&gt; B
+    H --&gt; D
+    H --&gt; F
+
+    I[Microsoft Foundry (Responses API)] --&gt; B
+    I --&gt; D
+    I --&gt; F
+</code></pre>
+<p><strong>关键组件：</strong>
+- <strong>顺序智能体</strong>：为每个处理阶段提供专用智能体
+- <strong>状态上下文</strong>：在各阶段维护累积的数据和决策
+- <strong>检查点</strong>：阶段之间的验证点，用于确保质量和一致性
+- <strong>Microsoft Foundry 客户端</strong>：在所有工作流阶段中一致地访问 AI 模型</p>
+<h2 id="_8">🎨 <strong>顺序工作流设计模式</strong></h2>
+<h3 id="_9">📝 <strong>文档处理管道</strong></h3>
+<pre><code>Raw Document → Content Extraction → Analysis → Validation → Structured Output
+</code></pre>
+<h3 id="_10">🎯 <strong>内容创作工作流</strong></h3>
+<pre><code>Brief/Requirements → Research → Content Creation → Review → Final Polish
+</code></pre>
+<h3 id="_11">🔍 <strong>质量保证管道</strong></h3>
+<pre><code>Initial Review → Technical Validation → Compliance Check → Final Approval
+</code></pre>
+<h3 id="_12">💼 <strong>商业智能工作流</strong></h3>
+<pre><code>Data Collection → Processing → Analysis → Report Generation → Distribution
+</code></pre>
+<h2 id="_13">🏢 <strong>企业级顺序处理的优势</strong></h2>
+<h3 id="_14">🎯 <strong>可靠性与质量</strong></h3>
+<ul>
+<li><strong>确定性处理</strong>：通过结构化阶段获得一致、可重复的结果</li>
+<li><strong>质量关卡</strong>：验证检查点确保每个阶段的质量</li>
+<li><strong>错误隔离</strong>：某个阶段的问题不会传播到后续阶段</li>
+<li><strong>审计跟踪</strong>：完整跟踪每个阶段的决策和转换</li>
+</ul>
+<h3 id="_15">📈 <strong>可扩展性与性能</strong></h3>
+<ul>
+<li><strong>模块化设计</strong>：每个阶段都可以独立优化</li>
+<li><strong>资源管理</strong>：在各阶段高效分配 AI 模型资源</li>
+<li><strong>状态优化</strong>：尽可能减少阶段间的状态传输，以实现最佳性能</li>
+<li><strong>并行阶段组</strong>：多个顺序工作流可以并行运行</li>
+</ul>
+<h3 id="_16">🔒 <strong>安全性与合规性</strong></h3>
+<ul>
+<li><strong>阶段级安全性</strong>：为不同的处理阶段采用不同的安全策略</li>
+<li><strong>数据验证</strong>：在每个检查点确保数据完整性和合规性</li>
+<li><strong>访问控制</strong>：为不同的工作流阶段设置精细的权限</li>
+<li><strong>法规合规</strong>：通过结构化处理满足法规要求</li>
+</ul>
+<h3 id="_17">📊 <strong>监控与分析</strong></h3>
+<ul>
+<li><strong>阶段级指标</strong>：监控每个工作流阶段的性能</li>
+<li><strong>瓶颈识别</strong>：识别并优化耗时较长的阶段</li>
+<li><strong>质量指标</strong>：跟踪每个阶段的质量和成功率</li>
+<li><strong>流程优化</strong>：基于阶段级分析持续改进</li>
+</ul>
+<p>让我们构建稳健的顺序 AI 处理管道！🚀</p>
+<h2 id="_18">💻 运行代码</h2>
+<p><a href="./02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb">笔记本版本</a> · <a href="../../../../../../08-multi-agent/code_samples/workflows-agent-framework/dotNET/02.dotnet-agent-framework-workflow-ghmodel-sequential.cs">基于文件的应用</a></p>
+<p>完整实现可在 <code>02.dotnet-agent-framework-workflow-ghmodel-sequential.cs</code> 中找到。此文件演示了一个<strong>三阶段家具分析工作流</strong>：</p>
+<ol>
+<li><strong>阶段 1 - 销售智能体</strong>：分析家具图片并提供购买建议</li>
+<li><strong>阶段 2 - 价格智能体</strong>：提供详细的价格明细和预算选项</li>
+<li><strong>阶段 3 - 报价智能体</strong>：以 Markdown 格式生成专业报价单</li>
+</ol>
+<h3 id="_19">🏗️ <strong>工作流架构</strong></h3>
+<pre><code>Image Input → Sales Analysis → Price Estimation → Quote Generation → Final Output
+</code></pre>
+<p>每个智能体：
+- 接收上一阶段的输出作为上下文
+- 基于先前的分析，运用专门知识进行扩展
+- 通过状态管理保持工作流的连续性</p>
+<h3 id="_20">🚀 运行示例</h3>
+<p><strong>先决条件：</strong>
+- 使用支持图像输入的部署。
+- 将家具图片放在 <code>../imgs/home.png</code>（或更新 <code>imgPath</code> 变量）
+- 使用 Microsoft Foundry 终结点和部署配置 <code>.env</code> 文件，然后使用 <code>az login</code> 登录</p>
+<pre><code class="language-bash"># Make the script executable (Unix/Linux/macOS)
+chmod +x 02.dotnet-agent-framework-workflow-ghmodel-sequential.cs
+
+# Run the sequential workflow
+./02.dotnet-agent-framework-workflow-ghmodel-sequential.cs
+</code></pre>
+<p>或在 Windows 上：</p>
+<pre><code class="language-powershell">dotnet run 02.dotnet-agent-framework-workflow-ghmodel-sequential.cs
+</code></pre>
+<h3 id="_21">📝 预期输出</h3>
+<p>工作流将会：
+1. <strong>销售智能体</strong>：从图片中识别家具物品并提供建议
+2. <strong>价格智能体</strong>：添加包含不同预算档次和购物建议的详细价格分析
+3. <strong>报价智能体</strong>：生成整合所有信息的格式化报价单</p>
+<p>最终输出将是一份基于图像分析的全面、专业的家具报价单。</p>
+<h3 id="_22">🔧 自定义选项</h3>
+<p><strong>修改智能体行为：</strong></p>
+<pre><code class="language-csharp">// Adjust agent instructions to change their focus
+const string SalesAgentInstructions = &quot;Your custom instructions...&quot;;
+</code></pre>
+<p><strong>更改顺序流程：</strong></p>
+<pre><code class="language-csharp">// Add or reorder workflow stages
+var workflow = new WorkflowBuilder(salesAgent)
+    .AddEdge(salesAgent, priceAgent)
+    .AddEdge(priceAgent, quoteAgent)
+    .AddEdge(quoteAgent, newAgent)  // Add another stage
+    .Build();
+</code></pre>
+<p><strong>使用不同的输入：</strong></p>
+<pre><code class="language-csharp">// Process text instead of images
+ChatMessage userMessage = new ChatMessage(ChatRole.User, [
+    new TextContent(&quot;Analyze pricing for a modern living room set&quot;)
+]);
+</code></pre>
+<h3 id="_23">🎯 实际应用</h3>
+<p>此顺序模式适用于：
+- <strong>电子商务</strong>：产品分析 → 定价 → 生成报价
+- <strong>房地产</strong>：房产分析 → 估值 → 创建房源信息
+- <strong>保险</strong>：索赔分析 → 评估 → 生成报价
+- <strong>内容创作</strong>：研究 → 写作 → 编辑 → 发布</p>
+<h3 id="_24">🔍 了解状态流</h3>
+<p>序列中的每个智能体都会接收：
+- <strong>原始输入</strong>：用户的初始消息（图像 + 文本）
+- <strong>先前智能体的输出</strong>：对话历史中所有先前智能体的响应
+- <strong>累积上下文</strong>：在整个工作流中维护的完整状态</p>
+<p>这使得复杂的多阶段处理成为可能，每个智能体都能基于此前所有阶段的完整上下文进行处理。</p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

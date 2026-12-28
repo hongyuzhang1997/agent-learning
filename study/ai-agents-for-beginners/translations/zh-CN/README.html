@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>面向初学者的 AI 智能体课程</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="ai">面向初学者的 AI 智能体课程</h1>
+<p><img alt="面向初学者的 AI 智能体" src="../../translated_images/zh-CN/repo-thumbnailv3.917487e234b90100.webp"></p>
+<h2 id="ai_1">一门教你开始构建 AI 智能体所需知识的课程</h2>
+<p><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst"><img alt="GitHub 许可证" src="https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub 贡献者" src="https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub 问题" src="https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub 拉取请求" src="https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst"><img alt="欢迎提交 PR" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square"></a></p>
+<h3 id="_1">🌐 多语言支持</h3>
+<h4 id="co-op-translator">翻译由 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a></h4>
+<!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
+<p><a href="../ar/README.md">阿拉伯语</a> | <a href="../bn/README.md">孟加拉语</a> | <a href="../bg/README.md">保加利亚语</a> | <a href="../my/README.md">缅甸语 (缅甸)</a> | <a href="README.html">中文 (简体)</a> | <a href="../zh-HK/README.md">中文 (繁体，香港)</a> | <a href="../zh-MO/README.md">中文 (繁体，澳门)</a> | <a href="../zh-TW/README.md">中文 (繁体，台湾)</a> | <a href="../hr/README.md">克罗地亚语</a> | <a href="../cs/README.md">捷克语</a> | <a href="../da/README.md">丹麦语</a> | <a href="../nl/README.md">荷兰语</a> | <a href="../et/README.md">爱沙尼亚语</a> | <a href="../fi/README.md">芬兰语</a> | <a href="../fr/README.md">法语</a> | <a href="../de/README.md">德语</a> | <a href="../el/README.md">希腊语</a> | <a href="../he/README.md">希伯来语</a> | <a href="../hi/README.md">印地语</a> | <a href="../hu/README.md">匈牙利语</a> | <a href="../id/README.md">印度尼西亚语</a> | <a href="../it/README.md">意大利语</a> | <a href="../ja/README.md">日语</a> | <a href="../kn/README.md">卡纳达语</a> | <a href="../km/README.md">高棉语</a> | <a href="../ko/README.md">韩语</a> | <a href="../lt/README.md">立陶宛语</a> | <a href="../ms/README.md">马来语</a> | <a href="../ml/README.md">马拉雅拉姆语</a> | <a href="../mr/README.md">马拉地语</a> | <a href="../ne/README.md">尼泊尔语</a> | <a href="../pcm/README.md">尼日利亚皮钦语</a> | <a href="../no/README.md">挪威语</a> | <a href="../fa/README.md">波斯语 (波斯语)</a> | <a href="../pl/README.md">波兰语</a> | <a href="../pt-BR/README.md">葡萄牙语 (巴西)</a> | <a href="../pt-PT/README.md">葡萄牙语 (葡萄牙)</a> | <a href="../pa/README.md">旁遮普语 (古尔穆基文字)</a> | <a href="../ro/README.md">罗马尼亚语</a> | <a href="../ru/README.md">俄语</a> | <a href="../sr/README.md">塞尔维亚语 (西里尔字母)</a> | <a href="../sk/README.md">斯洛伐克语</a> | <a href="../sl/README.md">斯洛文尼亚语</a> | <a href="../es/README.md">西班牙语</a> | <a href="../sw/README.md">斯瓦希里语</a> | <a href="../sv/README.md">瑞典语</a> | <a href="../tl/README.md">他加禄语 (菲律宾语)</a> | <a href="../ta/README.md">泰米尔语</a> | <a href="../te/README.md">泰卢固语</a> | <a href="../th/README.md">泰语</a> | <a href="../tr/README.md">土耳其语</a> | <a href="../uk/README.md">乌克兰语</a> | <a href="../ur/README.md">乌尔都语</a> | <a href="../vi/README.md">越南语</a></p>
+<blockquote>
+<p><strong>更倾向于在本地克隆?</strong></p>
+<p>此仓库包含 50 多种语言的翻译，显著增加了下载大小。若要在克隆时排除翻译，请使用稀疏检出：</p>
+<p><strong>Bash / macOS / Linux:</strong>
+<code>bash
+git clone --filter=blob:none --sparse https://github.com/microsoft/ai-agents-for-beginners.git
+cd ai-agents-for-beginners
+git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'</code></p>
+<p><strong>CMD (Windows):</strong>
+<code>cmd
+git clone --filter=blob:none --sparse https://github.com/microsoft/ai-agents-for-beginners.git
+cd ai-agents-for-beginners
+git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"</code></p>
+<p>这样你就能以快得多的下载速度获取完成课程所需的一切内容。</p>
+</blockquote>
+<!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
+
+<p><strong>如需了解其他语言选项，请参阅 <a href="https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md">Co-op Translator 支持的语言</a>.</strong></p>
+<p><a href="https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub 关注者" src="https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&amp;label=Watch"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub 复刻数" src="https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&amp;label=Fork"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub 星标数" src="https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&amp;label=Star"></a></p>
+<p><a href="https://discord.com/invite/ATgtXmAS5D"><img alt="Microsoft Foundry Discord" src="https://dcbadge.limes.pink/api/server/ATgtXmAS5D"></a></p>
+<h2 id="_2">🌱 入门</h2>
+<p>本课程包含介绍构建 AI 智能体基础知识的课程。每节课都讲解一个独立主题，你可以从任意一节开始学习!</p>
+<p>本课程支持多种语言。请访问我们的 <a href="#-multi-language-support">可用语言列表</a>. </p>
+<p>如果你想要一条推荐的学习路径和逐课复习提示，请参阅 <a href="STUDY_GUIDE.html">学习指南</a>.</p>
+<p>如果你是第一次使用生成式 AI 模型进行开发，请查看我们的 <a href="https://aka.ms/genai-beginners">生成式 AI 入门</a> 课程，其中包含 21 节关于使用 GenAI 进行开发的课程。</p>
+<p>别忘了给 <a href="https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst">点星标 (🌟) 这个仓库</a> 并且 <a href="https://github.com/microsoft/ai-agents-for-beginners/fork">复刻这个仓库</a> 以运行代码。</p>
+<h3 id="_3">结识其他学习者，获取问题解答</h3>
+<p>如果你遇到困难，或对构建 AI 智能体有任何疑问，请加入我们专门的 Discord 频道： <a href="https://aka.ms/ai-agents/discord">Microsoft Foundry Discord</a>.</p>
+<h3 id="_4">所需内容</h3>
+<p>本课程的每节课都包含代码示例，可在 code_samples 文件夹中找到。你可以 <a href="https://github.com/microsoft/ai-agents-for-beginners/fork">复刻这个仓库</a> 来创建自己的副本。  </p>
+<p>主要的 Python 笔记本会在 Jupyter 内核中运行 Microsoft Agent Framework 智能体，并调用 Microsoft Foundry 项目上的 Responses API。运行笔记本不会部署智能体。后续课程将介绍托管式提示智能体，以及如何将自己的代码部署为托管智能体。</p>
+<ul>
+<li><a href="https://aka.ms/ai-agents-beginners/ai-foundry">Microsoft Foundry</a> — 云端示例需要 Azure 订阅。可以使用个人 Microsoft 帐户；无需工作或学校帐户，也无需新建租户。请参阅 <a href="00-course-setup/README.html">课程设置</a> 了解登录和项目访问方式。</li>
+</ul>
+<p>本课程使用以下 Microsoft AI 智能体框架和服务：</p>
+<ul>
+<li><a href="https://learn.microsoft.com/agent-framework/overview/">Microsoft Agent Framework (MAF)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview">Microsoft Foundry Agent Service</a></li>
+</ul>
+<p>部分代码示例还支持其他兼容 OpenAI 的服务提供商，例如 <a href="https://platform.minimaxi.com/">MiniMax</a>，它提供大上下文窗口模型 (最高 204K 个 token)。有关详细信息，请参阅 <a href="00-course-setup/README.html">课程设置</a> 中的配置说明。</p>
+<p>有关如何运行本课程代码的更多信息，请前往 <a href="00-course-setup/README.html">课程设置</a>.</p>
+<h2 id="_5">🙏 想要提供帮助？</h2>
+<p>你有任何建议，或发现了拼写或代码错误吗？ <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst">提交问题</a> 或 <a href="https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst">创建拉取请求</a></p>
+<h2 id="_6">📂 每节课包含</h2>
+<ul>
+<li>README 中的文字课程，以及在有视频时提供的视频</li>
+<li>Python 和/或 .NET 代码示例；大多数云端 Python 示例使用 Microsoft Agent Framework 和 Microsoft Foundry</li>
+<li>帮助你继续学习的其他资源链接</li>
+</ul>
+<h2 id="_7">🗃️ 课程</h2>
+<table>
+<thead>
+<tr>
+<th><strong>课程</strong></th>
+<th><strong>文本与代码</strong></th>
+<th><strong>视频</strong></th>
+<th><strong>拓展学习</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 智能体简介及其应用场景</td>
+<td><a href="01-intro-to-ai-agents/README.html">链接</a></td>
+<td><a href="https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>探索 AI 智能体框架</td>
+<td><a href="02-explore-agentic-frameworks/README.html">链接</a></td>
+<td><a href="https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>了解 AI 智能体设计模式</td>
+<td><a href="03-agentic-design-patterns/README.html">链接</a></td>
+<td><a href="https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>工具使用设计模式</td>
+<td><a href="04-tool-use/README.html">链接</a></td>
+<td><a href="https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>智能体 RAG</td>
+<td><a href="05-agentic-rag/README.html">链接</a></td>
+<td><a href="https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>构建可信赖的 AI 智能体</td>
+<td><a href="06-building-trustworthy-agents/README.html">链接</a></td>
+<td><a href="https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>规划设计模式</td>
+<td><a href="07-planning-design/README.html">链接</a></td>
+<td><a href="https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>多智能体设计模式</td>
+<td><a href="08-multi-agent/README.html">链接</a></td>
+<td><a href="https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>元认知设计模式</td>
+<td><a href="09-metacognition/README.html">链接</a></td>
+<td><a href="https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>生产环境中的 AI 智能体</td>
+<td><a href="10-ai-agents-production/README.html">链接</a></td>
+<td><a href="https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>使用智能体协议 (MCP、A2A 和 NLWeb)</td>
+<td><a href="11-agentic-protocols/README.html">链接</a></td>
+<td><a href="https://youtu.be/X-Dh9R3Opn8">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>AI 智能体的上下文工程</td>
+<td><a href="12-context-engineering/README.html">链接</a></td>
+<td><a href="https://youtu.be/F5zqRV7gEag">视频</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+<tr>
+<td>管理智能体记忆</td>
+<td><a href="13-agent-memory/README.html">链接</a></td>
+<td><a href="https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx">视频</a></td>
+<td></td>
+</tr>
+<tr>
+<td>探索 Microsoft Agent Framework</td>
+<td><a href="14-microsoft-agent-framework/README.html">链接</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>构建计算机使用智能体 (CUA)</td>
+<td><a href="15-browser-use/README.html">链接</a></td>
+<td></td>
+<td><a href="https://docs.browser-use.com/examples/templates/playwright-integration">链接</a></td>
+</tr>
+<tr>
+<td>部署可扩展的智能体</td>
+<td><a href="16-deploying-scalable-agents/README.html">链接</a></td>
+<td></td>
+<td><a href="https://learn.microsoft.com/azure/foundry/agents/overview">链接</a></td>
+</tr>
+<tr>
+<td>创建本地 AI 智能体</td>
+<td><a href="17-creating-local-ai-agents/README.html">链接</a></td>
+<td></td>
+<td><a href="https://learn.microsoft.com/azure/foundry-local/get-started">链接</a></td>
+</tr>
+<tr>
+<td>保护 AI 智能体</td>
+<td><a href="18-securing-ai-agents/README.html">链接</a></td>
+<td></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">链接</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">🎒 其他课程</h2>
+<p>我们的团队还制作了其他课程! 欢迎查看：</p>
+<!-- CO-OP TRANSLATOR OTHER COURSES START -->
+<h3 id="langchain">LangChain</h3>
+<p><a href="https://aka.ms/langchain4j-for-beginners"><img alt="面向初学者的 LangChain4j" src="https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&amp;&amp;labelColor=E5E7EB&amp;color=0553D6"></a>
+<a href="https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin"><img alt="面向初学者的 LangChain.js" src="https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=0553D6"></a>
+<a href="https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin"><img alt="面向初学者的 LangChain" src="https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=0553D6"></a></p>
+<hr>
+<h3 id="azure-edge-mcp">Azure / Edge / MCP / 智能体</h3>
+<p><a href="https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的 AZD" src="https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=0078D4"></a>
+<a href="https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的边缘 AI" src="https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=00B8E4"></a>
+<a href="https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的 MCP" src="https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=009688"></a>
+<a href="https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的 AI 智能体" src="https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=00C49A"></a></p>
+<hr>
+<h3 id="ai_2">生成式 AI 系列</h3>
+<p><a href="https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的生成式 AI" src="https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=8B5CF6"></a>
+<a href="https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst"><img alt="生成式 AI（.NET）" src="https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=9333EA"></a>
+<a href="https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst"><img alt="生成式 AI（Java）" src="https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=C084FC"></a>
+<a href="https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst"><img alt="生成式 AI（JavaScript）" src="https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=E879F9"></a></p>
+<hr>
+<h3 id="_9">核心学习</h3>
+<p><a href="https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的机器学习" src="https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=22C55E"></a>
+<a href="https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的数据科学" src="https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=84CC16"></a>
+<a href="https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的人工智能" src="https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=A3E635"></a>
+<a href="https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung"><img alt="面向初学者的网络安全" src="https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=F97316"></a>
+<a href="https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的 Web 开发" src="https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=EC4899"></a>
+<a href="https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的物联网" src="https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=14B8A6"></a>
+<a href="https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="面向初学者的 XR 开发" src="https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=38BDF8"></a></p>
+<hr>
+<h3 id="copilot">Copilot 系列</h3>
+<p><a href="https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst"><img alt="用于 AI 结对编程的 Copilot" src="https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=FACC15"></a>
+<a href="https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst"><img alt="适用于 C#/.NET 的 Copilot" src="https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=FBBF24"></a>
+<a href="https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst"><img alt="Copilot 冒险之旅" src="https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=FDE68A"></a></p>
+<!-- CO-OP TRANSLATOR OTHER COURSES END -->
+
+<h2 id="_10">🌟 社区致谢</h2>
+<p>感谢 <a href="https://www.linkedin.com/in/shivam2003/">Shivam Goyal</a> 贡献重要代码示例，展示智能体式 RAG。 </p>
+<h2 id="_11">参与贡献</h2>
+<p>本项目欢迎贡献和建议。  大多数贡献都要求您同意一份
+贡献者许可协议 (CLA)，声明您有权且确实授予我们
+使用您的贡献的权利。详情请访问 <a href="https://cla.opensource.microsoft.com">https://cla.opensource.microsoft.com</a>。</p>
+<p>提交拉取请求时，CLA 机器人将自动确定您是否需要提供
+CLA，并相应地标注 PR（例如，状态检查、评论）。只需按照机器人提供的
+说明操作即可。对于所有使用我们 CLA 的代码仓库，您只需完成一次。</p>
+<p>本项目采用了 <a href="https://opensource.microsoft.com/codeofconduct/">Microsoft 开源行为准则</a>。
+有关更多信息，请参阅<a href="https://opensource.microsoft.com/codeofconduct/faq/">行为准则常见问题</a>，或
+如有任何其他问题或意见，请联系 <a href="mailto:opencode@microsoft.com">opencode@microsoft.com</a>。</p>
+<h2 id="_12">商标</h2>
+<p>本项目可能包含项目、产品或服务的商标或徽标。获准使用 Microsoft
+商标或徽标时，必须遵守
+<a href="https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general">Microsoft 商标与品牌指南</a>。
+在本项目的修改版本中使用 Microsoft 商标或徽标，不得造成混淆或暗示 Microsoft 赞助。
+使用任何第三方商标或徽标均须遵守相应第三方的政策。</p>
+<h2 id="_13">获取帮助</h2>
+<p>如果您遇到困难，或对构建 AI 应用有任何疑问，请加入：</p>
+<p><a href="https://aka.ms/foundry/discord"><img alt="Microsoft Foundry Discord" src="https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&amp;logo=discord&amp;color=5865f2&amp;logoColor=fff"></a></p>
+<p>如果您在构建过程中有产品反馈或遇到错误，请访问：</p>
+<p><a href="https://aka.ms/foundry/forum"><img alt="Microsoft Foundry 开发者论坛" src="https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&amp;logo=github&amp;color=000000&amp;logoColor=fff"></a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

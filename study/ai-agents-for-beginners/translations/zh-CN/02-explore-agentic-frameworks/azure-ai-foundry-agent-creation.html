@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>在 Microsoft Foundry 中创建代理</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="microsoft-foundry">在 Microsoft Foundry 中创建代理</h1>
+<p>在本练习中，你将在 Microsoft Foundry 项目中创建一个提示代理，并使用虚构的航班信息对其进行测试。Foundry 会存储模型的一个版本、指令和工具，并在你调用它时运行提示代理循环。本练习不会连接真实航空公司或预订航班。</p>
+<h2 id="_1">先决条件</h2>
+<ul>
+<li>一个 Azure 订阅，以及一个已部署聊天模型的 Microsoft Foundry 项目。</li>
+<li>项目中的 <strong>Foundry User</strong> 角色。按照<a href="../00-course-setup/README.html">课程设置</a>登录并验证访问权限。</li>
+<li>在项目所在区域中可用的模型部署。模型调用可能会产生费用。</li>
+</ul>
+<h2 id="_2">创建提示代理</h2>
+<ol>
+<li>打开 <a href="https://ai.azure.com">Microsoft Foundry</a>，然后选择你的项目。</li>
+<li>在项目主页的 <strong>生成代理</strong> 下，选择 <strong>创建代理</strong>。</li>
+<li>输入唯一的代理名称，例如 <code>flight-assistant-demo</code>。</li>
+<li>选择一个已部署的模型。</li>
+<li>添加如下指令：</li>
+</ol>
+<p>```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.</p>
+<p>Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```</p>
+<ol start="6">
+<li>选择 <strong>创建</strong> 以打开代理游乐场。如果出现提示，请查看并保存代理定义。</li>
+</ol>
+<h2 id="_3">测试多轮对话</h2>
+<ol>
+<li>提问：<code>What time does Northstar 204 depart?</code></li>
+<li>提出后续问题：<code>Which cities does it connect?</code></li>
+<li>确认代理依据虚构指令作答，并能理解同一对话中的后续问题。</li>
+</ol>
+<p>代理没有实时航班数据。它的回答演示了基于指令的提示代理如何工作；这些回答不是旅行信息。</p>
+<h2 id="microsoft-copilot-harness">尝试 Microsoft Copilot harness 预览版</h2>
+<p>Microsoft Copilot harness 是 <strong>新提示代理</strong> 的可选运行时，并非单独的代理类型。若要在门户中尝试，请创建另一个提示代理，并在创建过程中选择 <strong>使用 Microsoft Copilot harness</strong>。在当前预览版中，你无法将现有代理切换到此运行时。</p>
+<p>项目必须位于受支持的区域，并且具有支持推理和工具调用的模型。此预览版默认启用隔离的工作区工具，但受服务策略和组织策略的约束。请使用虚构数据进行测试，查看 <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness">Copilot harness 指南</a>中的预览版限制，并且不要将此预览版用于生产工作负载。</p>
+<p>如需了解 SDK 方法，请参阅可运行的<a href="../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py">提示代理 harness 示例</a>。该示例会创建一个名称唯一的代理，通过代理范围内的 Responses 终结点调用它，并删除对话和代理。</p>
+<h2 id="_4">需要使用自己的代码时选择托管代理</h2>
+<p>托管代理采用不同的部署方式：你提供应用程序代码和框架，Foundry 则运行生成的服务。部署需要额外的项目权限和服务设置；提示代理定义或单独的本地 <code>ResponsesHostServer</code> 并不会部署代码。</p>
+<p>请按照当前的<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent">托管代理快速入门</a>及其 <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic">Microsoft Agent Framework Responses 示例</a>操作。该文档介绍了项目权限、模型和跟踪先决条件、部署、调用和清理。有关本地框架代理与已部署代理之间的区别，请参阅<a href="../16-deploying-scalable-agents/README.html">第 16 课</a>。</p>
+<h2 id="_5">清理</h2>
+<p>如果不再需要，请仅删除你创建的演示代理。如果其他课程或学习者仍在使用共享项目和模型部署，请保留它们。SDK harness 示例会自动删除其创建的版本和对话。</p>
+<h2 id="_6">延伸阅读</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent">创建提示代理</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents">Microsoft Foundry 中的提示代理</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness">将 Microsoft Copilot harness 与提示代理配合使用（预览版）</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent">部署托管代理</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry">Foundry 基于角色的访问控制</a></li>
+</ul>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

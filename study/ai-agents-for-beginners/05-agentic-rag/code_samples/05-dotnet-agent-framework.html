@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>🔍 Enterprise RAG with Microsoft Foundry (.NET)</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="enterprise-rag-with-microsoft-foundry-net">🔍 Enterprise RAG with Microsoft Foundry (.NET)</h1>
+<h2 id="learning-objectives">📋 Learning Objectives</h2>
+<p>Use Microsoft Agent Framework and a versioned Microsoft Foundry agent to answer a travel insurance question from the supplied <code>document.md</code>.</p>
+<ul>
+<li>Upload the document and wait for it to finish indexing in a vector store.</li>
+<li>Give the agent a File Search tool scoped to that store.</li>
+<li>Ask for a cited answer. Try an unrelated question to see whether the agent follows its instruction to decline.</li>
+<li>Remove the uploaded file, store and agent version after the exercise.</li>
+</ul>
+<h2 id="enterprise-rag-architecture">🎯 Enterprise RAG Architecture</h2>
+<h3 id="core-enterprise-components">Core Enterprise Components</h3>
+<ul>
+<li><strong>Microsoft Foundry</strong>: Managed enterprise AI platform with security and compliance</li>
+<li><strong>Versioned agents</strong>: A declarative Foundry agent definition binds File Search to this run’s vector store</li>
+<li><strong>Vector Store Management</strong>: Enterprise-grade document indexing and retrieval</li>
+<li><strong>Identity Integration</strong>: Microsoft Entra ID authentication and role-based access control</li>
+</ul>
+<h3 id="net-enterprise-benefits">.NET Enterprise Benefits</h3>
+<ul>
+<li><strong>Type Safety</strong>: Compile-time validation for RAG operations and data structures</li>
+<li><strong>Async Performance</strong>: Non-blocking document processing and search operations</li>
+<li><strong>Memory Management</strong>: Efficient resource utilization for large document collections</li>
+<li><strong>Integration Patterns</strong>: Native Azure service integration with dependency injection</li>
+</ul>
+<h2 id="technical-architecture">🏗️ Technical Architecture</h2>
+<h3 id="enterprise-rag-pipeline">Enterprise RAG Pipeline</h3>
+<pre><code>Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
+</code></pre>
+<h3 id="core-net-components">Core .NET Components</h3>
+<ul>
+<li><strong>Azure.AI.Projects</strong>: Create a versioned agent and obtain project-scoped file, vector store, and Responses clients.</li>
+<li><strong>Azure.Identity</strong>: Use <code>AzureCliCredential</code> after <code>az login</code>.</li>
+<li><strong>Microsoft Agent Framework</strong>: Adapt the version-bound Responses client to an <code>AIAgent</code> and ask the question in an <code>AgentSession</code>.</li>
+</ul>
+<h2 id="enterprise-features-benefits">🔧 Enterprise Features &amp; Benefits</h2>
+<p>The sections on security, scaling and deployment describe considerations for extending this sample, not controls implemented by the demo.</p>
+<h3 id="security-compliance">Security &amp; Compliance</h3>
+<ul>
+<li><strong>Microsoft Entra ID Integration</strong>: Enterprise identity management and authentication</li>
+<li><strong>Role-Based Access</strong>: Fine-grained permissions for document access and operations</li>
+<li><strong>Data Protection</strong>: Encryption at rest and in transit for sensitive documents</li>
+<li><strong>Audit Logging</strong>: Comprehensive activity tracking for compliance requirements</li>
+</ul>
+<h3 id="performance-scalability">Performance &amp; Scalability</h3>
+<ul>
+<li><strong>Connection Pooling</strong>: Efficient Azure service connection management</li>
+<li><strong>Async Processing</strong>: Non-blocking operations for high-throughput scenarios</li>
+<li><strong>Caching Strategies</strong>: Intelligent caching for frequently accessed documents</li>
+<li><strong>Load Balancing</strong>: Distributed processing for large-scale deployments</li>
+</ul>
+<h3 id="management-monitoring">Management &amp; Monitoring</h3>
+<ul>
+<li><strong>Health Checks</strong>: Built-in monitoring for RAG system components</li>
+<li><strong>Performance Metrics</strong>: Detailed analytics on search quality and response times</li>
+<li><strong>Error Handling</strong>: Comprehensive exception management with retry policies</li>
+<li><strong>Configuration Management</strong>: Environment-specific settings with validation</li>
+</ul>
+<h2 id="prerequisites-setup">⚙️ Prerequisites &amp; Setup</h2>
+<p>Run from <code>05-agentic-rag/code_samples</code> so that <code>document.md</code> resolves. Use a C# (.NET Interactive) kernel for the notebook. The pinned SDK packages mark some Responses and tool types experimental; the examples opt in to those diagnostics explicitly.</p>
+<p><strong>Development Environment:</strong>
+- .NET 10 SDK or higher
+- Visual Studio with .NET 10 support or VS Code with C# extension
+- Azure subscription with Microsoft Foundry access</p>
+<p><strong>Required NuGet Packages:</strong></p>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;Azure.AI.Projects&quot; Version=&quot;3.0.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Azure.Identity&quot; Version=&quot;1.21.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Extensions.AI.OpenAI&quot; Version=&quot;10.11.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Agents.AI&quot; Version=&quot;1.28.0&quot; /&gt;
+&lt;PackageReference Include=&quot;DotNetEnv&quot; Version=&quot;3.2.0&quot; /&gt;
+</code></pre>
+<p><strong>Environment and permissions:</strong> Sign in with <code>az login</code>. Your identity needs the <strong>Foundry User</strong> role on the project to create the agent version and use File Search. Follow <a href="../../00-course-setup/README.md">Course Setup</a> to verify project access. Set these shell variables or put them in an untracked <code>.env</code>:</p>
+<pre><code class="language-env">AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+</code></pre>
+<p>The deployment must support Responses and File Search. The app uploads only the supplied <code>document.md</code>, waits for indexing, then queries the version it created. It attempts to delete that version, vector store and uploaded file in <code>finally</code>. If a run is interrupted, check the project for leftovers.</p>
+<h2 id="enterprise-rag-patterns">📊 Enterprise RAG Patterns</h2>
+<h3 id="document-management-patterns">Document Management Patterns</h3>
+<ul>
+<li><strong>Bulk Upload</strong>: Efficient processing of large document collections</li>
+<li><strong>Incremental Updates</strong>: Real-time document addition and modification</li>
+<li><strong>Version Control</strong>: Document versioning and change tracking</li>
+<li><strong>Metadata Management</strong>: Rich document attributes and taxonomy</li>
+</ul>
+<h3 id="search-retrieval-patterns">Search &amp; Retrieval Patterns</h3>
+<ul>
+<li><strong>Hybrid Search</strong>: Combining semantic and keyword search for optimal results</li>
+<li><strong>Faceted Search</strong>: Multi-dimensional filtering and categorization</li>
+<li><strong>Relevance Tuning</strong>: Custom scoring algorithms for domain-specific needs</li>
+<li><strong>Result Ranking</strong>: Advanced ranking with business logic integration</li>
+</ul>
+<h3 id="security-patterns">Security Patterns</h3>
+<ul>
+<li><strong>Document-Level Security</strong>: Fine-grained access control per document</li>
+<li><strong>Data Classification</strong>: Automatic sensitivity labeling and protection</li>
+<li><strong>Audit Trails</strong>: Comprehensive logging of all RAG operations</li>
+<li><strong>Privacy Protection</strong>: PII detection and redaction capabilities</li>
+</ul>
+<h2 id="enterprise-security-features">🔒 Enterprise Security Features</h2>
+<h3 id="authentication-authorization">Authentication &amp; Authorization</h3>
+<p><code>AIProjectClient</code> uses your Azure CLI identity. Project role assignments, not instructions in the prompt, control who can create agents or read uploaded files.</p>
+<h3 id="data-protection">Data Protection</h3>
+<ul>
+<li><strong>Encryption</strong>: End-to-end encryption for documents and search indices</li>
+<li><strong>Access Controls</strong>: Integration with Microsoft Entra ID for user and group permissions</li>
+<li><strong>Data Residency</strong>: Geographic data location controls for compliance</li>
+<li><strong>Backup &amp; Recovery</strong>: Automated backup and disaster recovery capabilities</li>
+</ul>
+<h2 id="performance-optimization">📈 Performance Optimization</h2>
+<h3 id="async-processing-patterns">Async Processing Patterns</h3>
+<pre><code class="language-csharp">// Efficient async document processing
+await foreach (var document in documentStream.AsAsyncEnumerable())
+{
+    await ProcessDocumentAsync(document, cancellationToken);
+}
+</code></pre>
+<h3 id="memory-management">Memory Management</h3>
+<ul>
+<li><strong>Streaming Processing</strong>: Handle large documents without memory issues</li>
+<li><strong>Resource Pooling</strong>: Efficient reuse of expensive resources</li>
+<li><strong>Garbage Collection</strong>: Optimized memory allocation patterns</li>
+<li><strong>Connection Management</strong>: Proper Azure service connection lifecycle</li>
+</ul>
+<h3 id="caching-strategies">Caching Strategies</h3>
+<ul>
+<li><strong>Query Caching</strong>: Cache frequently executed searches</li>
+<li><strong>Document Caching</strong>: In-memory caching for hot documents</li>
+<li><strong>Index Caching</strong>: Optimized vector index caching</li>
+<li><strong>Result Caching</strong>: Intelligent caching of generated responses</li>
+</ul>
+<h2 id="enterprise-use-cases">📊 Enterprise Use Cases</h2>
+<h3 id="knowledge-management">Knowledge Management</h3>
+<ul>
+<li><strong>Corporate Wiki</strong>: Intelligent search across company knowledge bases</li>
+<li><strong>Policy &amp; Procedures</strong>: Automated compliance and procedure guidance</li>
+<li><strong>Training Materials</strong>: Intelligent learning and development assistance</li>
+<li><strong>Research Databases</strong>: Academic and research paper analysis systems</li>
+</ul>
+<h3 id="customer-support">Customer Support</h3>
+<ul>
+<li><strong>Support Knowledge Base</strong>: Automated customer service responses</li>
+<li><strong>Product Documentation</strong>: Intelligent product information retrieval</li>
+<li><strong>Troubleshooting Guides</strong>: Contextual problem-solving assistance</li>
+<li><strong>FAQ Systems</strong>: Dynamic FAQ generation from document collections</li>
+</ul>
+<h3 id="regulatory-compliance">Regulatory Compliance</h3>
+<ul>
+<li><strong>Legal Document Analysis</strong>: Contract and legal document intelligence</li>
+<li><strong>Compliance Monitoring</strong>: Automated regulatory compliance checking</li>
+<li><strong>Risk Assessment</strong>: Document-based risk analysis and reporting</li>
+<li><strong>Audit Support</strong>: Intelligent document discovery for audits</li>
+</ul>
+<h2 id="production-deployment">🚀 Production Deployment</h2>
+<h3 id="monitoring-observability">Monitoring &amp; Observability</h3>
+<ul>
+<li><strong>Application Insights</strong>: Detailed telemetry and performance monitoring</li>
+<li><strong>Custom Metrics</strong>: Business-specific KPI tracking and alerting</li>
+<li><strong>Distributed Tracing</strong>: End-to-end request tracking across services</li>
+<li><strong>Health Dashboards</strong>: Real-time system health and performance visualization</li>
+</ul>
+<h3 id="scalability-reliability">Scalability &amp; Reliability</h3>
+<ul>
+<li><strong>Auto-Scaling</strong>: Automatic scaling based on load and performance metrics</li>
+<li><strong>High Availability</strong>: Multi-region deployment with failover capabilities</li>
+<li><strong>Load Testing</strong>: Performance validation under enterprise load conditions</li>
+<li><strong>Disaster Recovery</strong>: Automated backup and recovery procedures</li>
+</ul>
+<p>Ready to build enterprise-grade RAG systems that can handle sensitive documents at scale? Let's architect intelligent knowledge systems for the enterprise! 🏢📖✨</p>
+<h2 id="code-implementation">Code Implementation</h2>
+<p><a href="./05-dotnet-agent-framework.ipynb">Notebook edition</a> · <a href="./05-dotnet-agent-framework.cs">File-based app</a></p>
+<p>To run the example:</p>
+<pre><code class="language-bash"># Make the script executable (Linux/macOS)
+chmod +x 05-dotnet-agent-framework.cs
+
+# Run the .NET Single File App
+./05-dotnet-agent-framework.cs
+</code></pre>
+<p>Or use <code>dotnet run</code> directly:</p>
+<pre><code class="language-bash">dotnet run 05-dotnet-agent-framework.cs
+</code></pre>
+<p>The code demonstrates:</p>
+<ol>
+<li><strong>Package Installation</strong>: Installing required NuGet packages for Azure AI Agents</li>
+<li><strong>Environment Configuration</strong>: Loading Microsoft Foundry endpoint and model settings</li>
+<li><strong>Document Upload</strong>: Uploading a document for RAG processing</li>
+<li><strong>Vector Store Creation</strong>: Creating a vector store for semantic search</li>
+<li><strong>Agent Configuration</strong>: Setting up an AI agent with file search capabilities</li>
+<li><strong>Query Execution</strong>: Running queries against the uploaded document</li>
+</ol>
+</article>
+</body>
+</html>

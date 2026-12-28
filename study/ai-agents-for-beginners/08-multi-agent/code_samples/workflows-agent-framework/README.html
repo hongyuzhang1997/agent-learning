@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Building Multi-Agent Applications with Microsoft Agent Framework Workflow</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="building-multi-agent-applications-with-microsoft-agent-framework-workflow">Building Multi-Agent Applications with Microsoft Agent Framework Workflow</h1>
+<p>This tutorial will guide you through understanding and building multi-agent applications using the Microsoft Agent Framework. We will explore the core concepts of multi-agent systems, dive into the architecture of the framework's Workflow component, and walk through practical examples in both Python and .NET for different workflow patterns.</p>
+<h3 id="microsoft-foundry-prerequisites-for-the-conditional-workflow">Microsoft Foundry prerequisites for the conditional workflow</h3>
+<p>The Lesson 8 conditional workflow requires a Foundry project with a deployment that supports the Responses API, structured output, and the sample's built-in tools. It also requires a paid <strong>Grounding with Bing Search</strong> resource connected to the project. The signed-in identity needs <strong>Foundry User</strong> on the project and permission to use the Bing connection. Ask a project administrator with <strong>Foundry Project Manager</strong> to create or change the connection. Follow <a href="../../../00-course-setup/README.md">Course Setup</a> for Azure sign-in and connection setup.</p>
+<h2 id="1-understanding-multi-agent-systems">1. Understanding Multi-Agent Systems</h2>
+<p>An AI Agent is a system that goes beyond the capabilities of a standard Large Language Model (LLM). It can perceive its environment, make decisions, and take actions to achieve specific goals. A multi-agent system involves several of these agents collaborating to solve a problem that would be difficult or impossible for a single agent to handle alone.</p>
+<h3 id="common-application-scenarios">Common Application Scenarios</h3>
+<ul>
+<li><strong>Complex Problem Solving</strong>: Breaking down a large task (e.g., planning a company-wide event) into smaller sub-tasks handled by specialized agents (e.g., a budget agent, a logistics agent, a marketing agent).</li>
+<li><strong>Virtual Assistants</strong>: A primary assistant agent delegating tasks like scheduling, research, and booking to other specialized agents.</li>
+<li><strong>Automated Content Creation</strong>: A workflow where one agent drafts content, another reviews it for accuracy and tone, and a third publishes it.</li>
+</ul>
+<h3 id="multi-agent-patterns">Multi-Agent Patterns</h3>
+<p>Multi-agent systems can be organized in several patterns, which determine how they interact:</p>
+<ul>
+<li><strong>Sequential</strong>: Agents work in a predefined order, like an assembly line. The output of one agent becomes the input for the next.</li>
+<li><strong>Concurrent</strong>: Agents work in parallel on different parts of a task, and their results are aggregated at the end.</li>
+<li><strong>Conditional</strong>: The workflow follows different paths based on the output of an agent, similar to an if-then-else statement.</li>
+</ul>
+<h2 id="2-the-microsoft-agent-framework-workflow-architecture">2. The Microsoft Agent Framework Workflow Architecture</h2>
+<p>The Agent Framework's workflow system is an advanced orchestration engine designed to manage complex interactions between multiple agents. It is built on a graph-based architecture that uses a <a href="https://kowshik.github.io/JPregel/pregel_paper.pdf">Pregel-style execution model</a>, where processing occurs in synchronized steps called "supersteps."</p>
+<h3 id="core-components">Core Components</h3>
+<p>The architecture is composed of three main parts:</p>
+<ol>
+<li><strong>Executors</strong>: These are the fundamental processing units. In our examples, an <code>Agent</code> is a type of executor. Each executor can have multiple message handlers that are automatically invoked based on the type of message received.</li>
+<li><strong>Edges</strong>: These define the path that messages take between executors. Edges can have conditions, allowing for dynamic routing of information through the workflow graph.</li>
+<li><strong>Workflow</strong>: This component orchestrates the entire process, managing the executors, edges, and the overall flow of execution. It ensures that messages are processed in the correct order and streams events for observability.</li>
+</ol>
+<p><em>A diagram illustrating the core components of the workflow system.</em></p>
+<p>This structure allows for building robust and scalable applications using fundamental patterns like sequential chains, fan-out/fan-in for parallel processing, and switch-case logic for conditional flows.</p>
+<h2 id="3-practical-examples-and-code-analysis">3. Practical Examples and Code Analysis</h2>
+<p>Now, let's explore how to implement different workflow patterns using the framework. We will look at both Python and .NET code for each example.</p>
+<h3 id="case-1-basic-sequential-workflow">Case 1: Basic Sequential Workflow</h3>
+<p>This is the simplest pattern, where one agent's output is passed directly to another. Our scenario involves a hotel <code>FrontDesk</code> agent that makes a travel recommendation, which is then reviewed by a <code>Concierge</code> agent.</p>
+<p><em>Diagram of the basic FrontDesk -&gt; Concierge workflow.</em></p>
+<h4 id="scenario-background">Scenario Background</h4>
+<p>A traveler asks for a recommendation in Paris.</p>
+<ol>
+<li>The <code>FrontDesk</code> agent, designed for brevity, suggests visiting the Louvre Museum.</li>
+<li>The <code>Concierge</code> agent, who prioritizes authentic experiences, receives this suggestion. It reviews the recommendation and provides feedback, suggesting a more local, less touristy alternative.</li>
+</ol>
+<h4 id="python-implementation-analysis">Python Implementation Analysis</h4>
+<p>In the Python example, we first define and create the two agents, each with specific instructions.</p>
+<pre><code class="language-python"># 01.python-agent-framework-workflow-ghmodel-basic.ipynb
+
+# Define agent roles and instructions
+REVIEWER_NAME = &quot;Concierge&quot;
+REVIEWER_INSTRUCTIONS = &quot;&quot;&quot;
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
+    &quot;&quot;&quot;
+
+FRONTDESK_NAME = &quot;FrontDesk&quot;
+FRONTDESK_INSTRUCTIONS = &quot;&quot;&quot;
+    You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
+    &quot;&quot;&quot;
+
+# Create agent instances
+reviewer_agent = chat_client.as_agent(
+    instructions=(REVIEWER_INSTRUCTIONS),
+    name=REVIEWER_NAME,
+)
+
+front_desk_agent = chat_client.as_agent(
+    instructions=(FRONTDESK_INSTRUCTIONS),
+    name=FRONTDESK_NAME,
+)
+</code></pre>
+<p>Next, the <code>WorkflowBuilder</code> is used to construct the graph. The <code>front_desk_agent</code> starts the workflow and passes its response to the <code>reviewer_agent</code>. The reviewer's response is the workflow output.</p>
+<pre><code class="language-python"># 01.python-agent-framework-workflow-ghmodel-basic.ipynb
+
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
+</code></pre>
+<p>Finally, the workflow is executed with the initial user prompt.</p>
+<pre><code class="language-python"># 01.python-agent-framework-workflow-ghmodel-basic.ipynb
+
+result =''
+# run executes the workflow; get_outputs() returns the output executor's result.
+events = await workflow.run('I would like to go to Paris.')
+outputs = events.get_outputs()
+result = outputs[0].text if outputs else ''
+</code></pre>
+<h4 id="net-c-implementation-analysis">.NET (C#) Implementation Analysis</h4>
+<p>The .NET implementation follows a very similar logic. First, constants are defined for the agents' names and instructions.</p>
+<pre><code class="language-csharp">// 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
+
+const string ReviewerAgentName = &quot;Concierge&quot;;
+const string ReviewerAgentInstructions = @&quot;
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...&quot;;
+
+const string FrontDeskAgentName = &quot;FrontDesk&quot;;
+const string FrontDeskAgentInstructions = @&quot;
+    You are a Front Desk Travel Agent with ten years of experience and are known for brevity...&quot;;
+</code></pre>
+<p>The .NET agents share a model-backed Responses client from the Microsoft Foundry project. <code>WorkflowBuilder</code> routes the front desk recommendation to the reviewer.</p>
+<pre><code class="language-csharp">// 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
+
+// Create AIAgent instances
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
+    name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
+    name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
+
+// Build the workflow
+var workflow = new WorkflowBuilder(frontDeskAgent)
+            .AddEdge(frontDeskAgent, reviewerAgent)
+            .Build();
+</code></pre>
+<p>The workflow is then run with the user's message, and the results are streamed back.</p>
+<h3 id="case-2-multi-step-sequential-workflow">Case 2: Multi-Step Sequential Workflow</h3>
+<p>This pattern extends the basic sequence to include more agents. It's ideal for processes that require multiple stages of refinement or transformation.</p>
+<h4 id="scenario-background_1">Scenario Background</h4>
+<p>A user asks for a furniture quote based on a description or image of a living room.</p>
+<ol>
+<li><strong>Sales-Agent</strong>: Identifies the furniture items and creates a list.</li>
+<li><strong>Price-Agent</strong>: Takes the list of items and provides a detailed price breakdown, including budget, mid-range, and premium options.</li>
+<li><strong>Quote-Agent</strong>: Receives the priced list and formats it into a formal quote document in Markdown.</li>
+</ol>
+<p><em>Diagram of the Sales -&gt; Price -&gt; Quote workflow.</em></p>
+<h4 id="python-implementation-analysis_1">Python Implementation Analysis</h4>
+<p>Three agents are defined, each with a specialized role. The workflow is constructed using <code>add_edge</code> to create a chain: <code>sales_agent</code> -&gt; <code>price_agent</code> -&gt; <code>quote_agent</code>.</p>
+<pre><code class="language-python"># 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
+
+# Create three specialized agents
+sales_agent = chat_client.as_agent(...)
+price_agent = chat_client.as_agent(...)
+quote_agent = chat_client.as_agent(...)
+
+# Build the sequential workflow
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
+</code></pre>
+<p>The input is a text description of the room. Each agent passes its response to the next agent. The quote agent's response is the workflow output.</p>
+<pre><code class="language-python"># 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
+
+message = (
+    &quot;I am furnishing a modern living room and want pieces that fit a warm, &quot;
+    &quot;inviting style: a comfortable three-seat sofa, two accent armchairs, a &quot;
+    &quot;wooden coffee table, a TV stand, a floor lamp, and a soft area rug. &quot;
+    &quot;Please find appropriate furniture and give the corresponding price for &quot;
+    &quot;each piece, then produce a final purchase quote.&quot;
+)
+
+# Run the workflow
+events = await workflow.run(message)
+</code></pre>
+<h4 id="net-c-implementation-analysis_1">.NET (C#) Implementation Analysis</h4>
+<p>The .NET example mirrors the Python version. Three agents (<code>salesAgent</code>, <code>priceAgent</code>, <code>quoteAgent</code>) are created. The <code>WorkflowBuilder</code> links them sequentially.</p>
+<pre><code class="language-csharp">// 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
+
+// Create agent instances
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
+
+// Build the workflow by adding edges sequentially
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
+            .Build();
+</code></pre>
+<p>The user's message is constructed with both the image data (as bytes) and the text prompt. The <code>InProcessExecution.RunStreamingAsync</code> method initiates the workflow, and the final output is captured from the stream.</p>
+<h3 id="case-3-concurrent-workflow">Case 3: Concurrent Workflow</h3>
+<p>This pattern is used when tasks can be performed simultaneously to save time. It involves a "fan-out" to multiple agents and a "fan-in" to aggregate the results.</p>
+<h4 id="scenario-background_2">Scenario Background</h4>
+<p>A user asks to plan a trip to Seattle.</p>
+<ol>
+<li><strong>Dispatcher (Fan-Out)</strong>: The user's request is sent to two agents at the same time.</li>
+<li><strong>Researcher-Agent</strong>: Researches attractions, weather, and key considerations for a trip to Seattle in December.</li>
+<li><strong>Plan-Agent</strong>: Independently creates a detailed day-by-day travel itinerary.</li>
+<li><strong>Aggregator (Fan-In)</strong>: The outputs from both the researcher and the planner are collected and presented together as the final result.</li>
+</ol>
+<p><em>Diagram of the concurrent Researcher and Planner workflow.</em></p>
+<h4 id="python-implementation-analysis_2">Python Implementation Analysis</h4>
+<p>The notebook uses an <code>InputDispatcher</code> executor to send the same request to both agents. <code>WorkflowBuilder</code> then fans that message out and designates both agents as output executors:</p>
+<pre><code class="language-python"># 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
+
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -&gt; None:
+        await ctx.send_message(text)
+
+dispatcher = InputDispatcher(id=&quot;dispatcher&quot;)
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
+</code></pre>
+<p>Both agents receive the original request independently. The planner creates an itinerary from that request; it cannot use the researcher's response in this graph. Stream the workflow's output events to label each answer with its <code>event.executor_id</code>; completion order can vary, so don't assign meaning based on response position.</p>
+<pre><code class="language-python">async for event in workflow.run(&quot;Plan a trip to Seattle in December&quot;, stream=True):
+    if event.type == &quot;output&quot;:
+        print(f&quot;{event.executor_id}: {event.data.text}&quot;)
+</code></pre>
+<p>If the planner must use the researcher's findings, use a sequential edge instead of fan-out:</p>
+<pre><code class="language-python">workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+</code></pre>
+<p>The sequential graph passes the researcher's output to the planner before the planner runs. See the <a href="#case-2-multi-step-sequential-workflow">sequential workflow example</a> for the pattern.</p>
+<h4 id="net-c-implementation-analysis_2">.NET (C#) Implementation Analysis</h4>
+<p>In .NET, this pattern requires a more explicit definition. Custom executors (<code>ConcurrentStartExecutor</code> and <code>ConcurrentAggregationExecutor</code>) are created to handle the fan-out and fan-in logic.</p>
+<pre><code class="language-csharp">// 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
+
+// Custom executor to broadcast the message to all agents
+public class ConcurrentStartExecutor() : ...
+{
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
+    {
+        // Send message to all connected agents
+        await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
+        // Send a token to start processing
+        await context.SendMessageAsync(new TurnToken(emitEvents: true));
+    }
+}
+
+// Custom executor to collect results
+public class ConcurrentAggregationExecutor() : ...
+{
+    private readonly List&lt;ChatMessage&gt; _messages = [];
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
+    {
+        this._messages.Add(message);
+        // Once both agents have responded, yield the final output
+        if (this._messages.Count == 2)
+        {
+            ...
+            await context.YieldOutputAsync(formattedMessages);
+        }
+    }
+}
+</code></pre>
+<p>The <code>WorkflowBuilder</code> then uses <code>AddFanOutEdge</code> and <code>AddFanInBarrierEdge</code> to construct the graph with these custom executors and the agents.</p>
+<pre><code class="language-csharp">// 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
+
+var workflow = new WorkflowBuilder(startExecutor)
+            .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
+            .WithOutputFrom(aggregationExecutor)
+            .Build();
+</code></pre>
+<h3 id="case-4-conditional-workflow">Case 4: Conditional Workflow</h3>
+<p>Conditional workflows introduce branching logic, allowing the system to take different paths based on intermediate results.</p>
+<h4 id="scenario-background_3">Scenario Background</h4>
+<p>This workflow automates the creation and publication of a technical tutorial.</p>
+<ol>
+<li><strong>Evangelist-Agent</strong>: Writes a draft of the tutorial based on a given outline and URLs.</li>
+<li><strong>ContentReviewer-Agent</strong>: Reviews the draft. It checks if the word count is over 200 words.</li>
+<li><strong>Conditional Branch</strong>:<ul>
+<li><strong>If Approved (<code>Yes</code>)</strong>: The workflow proceeds to the <code>Publisher-Agent</code>.</li>
+<li><strong>If Rejected (<code>No</code>)</strong>: The workflow stops and outputs the reason for rejection.</li>
+</ul>
+</li>
+<li><strong>Publisher-Agent</strong>: If the draft is approved, this agent saves the content to a Markdown file.</li>
+</ol>
+<h4 id="python-implementation-analysis_3">Python Implementation Analysis</h4>
+<p>This example uses a custom function, <code>select_targets</code>, to implement the conditional logic. This function is passed to <code>add_multi_selection_edge_group</code> and directs the workflow based on the <code>review_result</code> field from the reviewer's output.</p>
+<pre><code class="language-python"># 04.python-agent-framework-workflow-aifoundry-condition.ipynb
+
+# This function determines the next step based on the review result
+def select_targets(review: ReviewResult, target_ids: list[str]) -&gt; list[str]:
+    handle_review_id, save_draft_id = target_ids
+    if review.review_result == &quot;Yes&quot;:
+        # If approved, proceed to the 'save_draft' executor
+        return [save_draft_id]
+    else:
+        # If rejected, proceed to the 'handle_review' executor to report failure
+        return [handle_review_id]
+
+# The workflow builder uses the selection function for routing
+workflow = (
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
+        .add_edge(evangelist_agent, reviewer_agent)
+        .add_edge(reviewer_agent, to_reviewer_result)
+        # The multi-selection edge implements the conditional logic
+        .add_multi_selection_edge_group(
+            to_reviewer_result,
+            [handle_review, save_draft],
+            selection_func=select_targets,
+        )
+        .add_edge(save_draft, publisher_agent)
+        .build()
+)
+</code></pre>
+<p>Custom executors like <code>to_reviewer_result</code> are used to parse the JSON output from the agents and convert it into strongly-typed objects that the selection function can inspect.</p>
+<h4 id="net-c-implementation-analysis_3">.NET (C#) Implementation Analysis</h4>
+<p>In .NET, the drafter uses a project Grounding with Bing Search connection. The reviewer's structured response becomes a <code>ReviewResult</code>; typed edge conditions select the Code Interpreter publisher or the revision notice.</p>
+<pre><code class="language-csharp">// 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
+
+// The workflow is built with conditional edges
+var workflow = new WorkflowBuilder(draftExecutor)
+            .AddEdge(draftExecutor, contentReviewerExecutor)
+            // Add an edge to the publisher only if the review result is &quot;Yes&quot;
+            .AddEdge&lt;ReviewResult&gt;(contentReviewerExecutor, publishExecutor, review =&gt; review?.Result == &quot;Yes&quot;)
+            // Add an edge to the reviewer feedback executor if the result is &quot;No&quot;
+            .AddEdge&lt;ReviewResult&gt;(contentReviewerExecutor, sendReviewerExecutor, review =&gt; review?.Result == &quot;No&quot;)
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
+            .Build();
+</code></pre>
+<p>Only <code>Yes</code> reaches <code>publishExecutor</code>; <code>No</code> sends the reason and draft back for revision. The review executor rejects any other value.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The Microsoft Agent Framework Workflow provides a robust and flexible foundation for orchestrating complex, multi-agent systems. By leveraging its graph-based architecture and core components, developers can design and implement sophisticated workflows in both Python and .NET. Whether your application requires simple sequential processing, parallel execution, or dynamic conditional logic, the framework offers the tools to build powerful, scalable, and type-safe AI-powered solutions.</p>
+</article>
+</body>
+</html>

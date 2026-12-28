@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>factor-01-natural-language-to-tool-calls</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://github.com/humanlayer/12-factor-agents/blob/main/README.md">← Back to README</a></p>
+<h3 id="1-natural-language-to-tool-calls">1. Natural Language to Tool Calls</h3>
+<p>One of the most common patterns in agent building is to convert natural language to structured tool calls. This is a powerful pattern that allows you to build agents that can reason about tasks and execute them.</p>
+<p><img alt="110-natural-language-tool-calls" src="../img/110-natural-language-tool-calls.png"></p>
+<p>This pattern, when applied atomically, is the simple translation of a phrase like</p>
+<blockquote>
+<p>can you create a payment link for $750 to Terri for sponsoring the february AI tinkerers meetup? </p>
+</blockquote>
+<p>to a structured object that describes a Stripe API call like</p>
+<pre><code class="language-json">{
+  &quot;function&quot;: {
+    &quot;name&quot;: &quot;create_payment_link&quot;,
+    &quot;parameters&quot;: {
+      &quot;amount&quot;: 750,
+      &quot;customer&quot;: &quot;cust_128934ddasf9&quot;,
+      &quot;product&quot;: &quot;prod_8675309&quot;,
+      &quot;price&quot;: &quot;prc_09874329fds&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;memo&quot;: &quot;Hey Jeff - see below for the payment link for the february ai tinkerers meetup&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Note</strong>: in reality the stripe API is a bit more complex, a <a href="https://github.com/dexhorthy/mailcrew">real agent that does this</a> (<a href="https://www.youtube.com/watch?v=f_cKnoPC_Oo">video</a>) would list customers, list products, list prices, etc to build this payload with the proper ids, or include those ids in the prompt/context window (we'll see below how those are kinda the same thing though!)</p>
+<p>From there, deterministic code can pick up the payload and do something with it. (More on this in <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md">factor 3</a>)</p>
+<pre><code class="language-python"># The LLM takes natural language and returns a structured object
+nextStep = await llm.determineNextStep(
+  &quot;&quot;&quot;
+  create a payment link for $750 to Jeff 
+  for sponsoring the february AI tinkerers meetup
+  &quot;&quot;&quot;
+  )
+
+# Handle the structured output based on its function
+if nextStep.function == 'create_payment_link':
+    stripe.paymentlinks.create(nextStep.parameters)
+    return  # or whatever you want, see below
+elif nextStep.function == 'something_else':
+    # ... more cases
+    pass
+else:  # the model didn't call a tool we know about
+    # do something else
+    pass
+</code></pre>
+<p><strong>NOTE</strong>: While a full agent would then receive the API call result and loop with it, eventually returning something like</p>
+<blockquote>
+<p>I've successfully created a payment link for $750 to Terri for sponsoring the february AI tinkerers meetup. Here's the link: https://buy.stripe.com/test_1234567890</p>
+</blockquote>
+<p><strong>Instead</strong>, We're actually going to skip that step here, and save it for another factor, which you may or may not want to also incorporate (up to you!)</p>
+<p><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/brief-history-of-software.md">← How We Got Here</a> | <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-02-own-your-prompts.md">Own Your Prompts →</a></p>
+</article>
+</body>
+</html>

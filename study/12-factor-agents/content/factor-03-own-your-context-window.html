@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>factor-03-own-your-context-window</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://github.com/humanlayer/12-factor-agents/blob/main/README.md">← Back to README</a></p>
+<h3 id="3-own-your-context-window">3. Own your context window</h3>
+<p>You don't necessarily need to use standard message-based formats for conveying context to an LLM.</p>
+<blockquote>
+<h4 id="at-any-given-point-your-input-to-an-llm-in-an-agent-is-heres-whats-happened-so-far-whats-the-next-step">At any given point, your input to an LLM in an agent is "here's what's happened so far, what's the next step"</h4>
+</blockquote>
+<!-- todo syntax highlighting -->
+<!-- ![130-own-your-context-building](../img/130-own-your-context-building.png) -->
+
+<p>Everything is context engineering. <a href="https://thedataexchange.media/baml-revolution-in-ai-engineering/">LLMs are stateless functions</a> that turn inputs into outputs. To get the best outputs, you need to give them the best inputs.</p>
+<p>Creating great context means:</p>
+<ul>
+<li>The prompt and instructions you give to the model</li>
+<li>Any documents or external data you retrieve (e.g. RAG)</li>
+<li>Any past state, tool calls, results, or other history </li>
+<li>Any past messages or events from related but separate histories/conversations (Memory)</li>
+<li>Instructions about what sorts of structured data to output</li>
+</ul>
+<p><img alt="image" src="https://github.com/user-attachments/assets/0f1f193f-8e94-4044-a276-576bd7764fd0"></p>
+<h3 id="on-context-engineering">on context engineering</h3>
+<p>This guide is all about getting as much as possible out of today's models. Notably not mentioned are:</p>
+<ul>
+<li>Changes to models parameters like temperature, top_p, frequency_penalty, presence_penalty, etc.</li>
+<li>Training your own completion or embedding models</li>
+<li>Fine-tuning existing models</li>
+</ul>
+<p>Again, I don't know what's the best way to hand context to an LLM, but I know you want the flexibility to be able to try EVERYTHING.</p>
+<h4 id="standard-vs-custom-context-formats">Standard vs Custom Context Formats</h4>
+<p>Most LLM clients use a standard message-based format like this:</p>
+<pre><code class="language-yaml">[
+  {
+    &quot;role&quot;: &quot;system&quot;,
+    &quot;content&quot;: &quot;You are a helpful assistant...&quot;
+  },
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Can you deploy the backend?&quot;
+  },
+  {
+    &quot;role&quot;: &quot;assistant&quot;,
+    &quot;content&quot;: null,
+    &quot;tool_calls&quot;: [
+      {
+        &quot;id&quot;: &quot;1&quot;,
+        &quot;name&quot;: &quot;list_git_tags&quot;,
+        &quot;arguments&quot;: &quot;{}&quot;
+      }
+    ]
+  },
+  {
+    &quot;role&quot;: &quot;tool&quot;,
+    &quot;name&quot;: &quot;list_git_tags&quot;,
+    &quot;content&quot;: &quot;{\&quot;tags\&quot;: [{\&quot;name\&quot;: \&quot;v1.2.3\&quot;, \&quot;commit\&quot;: \&quot;abc123\&quot;, \&quot;date\&quot;: \&quot;2024-03-15T10:00:00Z\&quot;}, {\&quot;name\&quot;: \&quot;v1.2.2\&quot;, \&quot;commit\&quot;: \&quot;def456\&quot;, \&quot;date\&quot;: \&quot;2024-03-14T15:30:00Z\&quot;}, {\&quot;name\&quot;: \&quot;v1.2.1\&quot;, \&quot;commit\&quot;: \&quot;abe033d\&quot;, \&quot;date\&quot;: \&quot;2024-03-13T09:15:00Z\&quot;}]}&quot;,
+    &quot;tool_call_id&quot;: &quot;1&quot;
+  }
+]
+</code></pre>
+<p>While this works great for most use cases, if you want to really get THE MOST out of today's LLMs, you need to get your context into the LLM in the most token- and attention-efficient way you can.</p>
+<p>As an alternative to the standard message-based format, you can build your own context format that's optimized for your use case. For example, you can use custom objects and pack/spread them into one or more user, system, assistant, or tool messages as makes sense.</p>
+<p>Here's an example of putting the whole context window into a single user message:</p>
+<pre><code class="language-yaml">
+[
+  {
+    &quot;role&quot;: &quot;system&quot;,
+    &quot;content&quot;: &quot;You are a helpful assistant...&quot;
+  },
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: |
+            Here's everything that happened so far:
+
+        &lt;slack_message&gt;
+            From: @alex
+            Channel: #deployments
+            Text: Can you deploy the backend?
+        &lt;/slack_message&gt;
+
+        &lt;list_git_tags&gt;
+            intent: &quot;list_git_tags&quot;
+        &lt;/list_git_tags&gt;
+
+        &lt;list_git_tags_result&gt;
+            tags:
+              - name: &quot;v1.2.3&quot;
+                commit: &quot;abc123&quot;
+                date: &quot;2024-03-15T10:00:00Z&quot;
+              - name: &quot;v1.2.2&quot;
+                commit: &quot;def456&quot;
+                date: &quot;2024-03-14T15:30:00Z&quot;
+              - name: &quot;v1.2.1&quot;
+                commit: &quot;ghi789&quot;
+                date: &quot;2024-03-13T09:15:00Z&quot;
+        &lt;/list_git_tags_result&gt;
+
+        what's the next step?
+    }
+]
+</code></pre>
+<p>The model may infer that you're asking it <code>what's the next step</code> by the tool schemas you supply, but it never hurts to roll it into your prompt template.</p>
+<h3 id="code-example">code example</h3>
+<p>We can build this with something like: </p>
+<pre><code class="language-python">
+class Thread:
+  events: List[Event]
+
+class Event:
+  # could just use string, or could be explicit - up to you
+  type: Literal[&quot;list_git_tags&quot;, &quot;deploy_backend&quot;, &quot;deploy_frontend&quot;, &quot;request_more_information&quot;, &quot;done_for_now&quot;, &quot;list_git_tags_result&quot;, &quot;deploy_backend_result&quot;, &quot;deploy_frontend_result&quot;, &quot;request_more_information_result&quot;, &quot;done_for_now_result&quot;, &quot;error&quot;]
+  data: ListGitTags | DeployBackend | DeployFrontend | RequestMoreInformation |  
+        ListGitTagsResult | DeployBackendResult | DeployFrontendResult | RequestMoreInformationResult | string
+
+def event_to_prompt(event: Event) -&gt; str:
+    data = event.data if isinstance(event.data, str) \
+           else stringifyToYaml(event.data)
+
+    return f&quot;&lt;{event.type}&gt;\n{data}\n&lt;/{event.type}&gt;&quot;
+
+
+def thread_to_prompt(thread: Thread) -&gt; str:
+  return '\n\n'.join(event_to_prompt(event) for event in thread.events)
+</code></pre>
+<h4 id="example-context-windows">Example Context Windows</h4>
+<p>Here's how context windows might look with this approach:</p>
+<p><strong>Initial Slack Request:</strong></p>
+<pre><code class="language-xml">&lt;slack_message&gt;
+    From: @alex
+    Channel: #deployments
+    Text: Can you deploy the latest backend to production?
+&lt;/slack_message&gt;
+</code></pre>
+<p><strong>After Listing Git Tags:</strong></p>
+<pre><code class="language-xml">&lt;slack_message&gt;
+    From: @alex
+    Channel: #deployments
+    Text: Can you deploy the latest backend to production?
+    Thread: []
+&lt;/slack_message&gt;
+
+&lt;list_git_tags&gt;
+    intent: &quot;list_git_tags&quot;
+&lt;/list_git_tags&gt;
+
+&lt;list_git_tags_result&gt;
+    tags:
+      - name: &quot;v1.2.3&quot;
+        commit: &quot;abc123&quot;
+        date: &quot;2024-03-15T10:00:00Z&quot;
+      - name: &quot;v1.2.2&quot;
+        commit: &quot;def456&quot;
+        date: &quot;2024-03-14T15:30:00Z&quot;
+      - name: &quot;v1.2.1&quot;
+        commit: &quot;ghi789&quot;
+        date: &quot;2024-03-13T09:15:00Z&quot;
+&lt;/list_git_tags_result&gt;
+</code></pre>
+<p><strong>After Error and Recovery:</strong></p>
+<pre><code class="language-xml">&lt;slack_message&gt;
+    From: @alex
+    Channel: #deployments
+    Text: Can you deploy the latest backend to production?
+    Thread: []
+&lt;/slack_message&gt;
+
+&lt;deploy_backend&gt;
+    intent: &quot;deploy_backend&quot;
+    tag: &quot;v1.2.3&quot;
+    environment: &quot;production&quot;
+&lt;/deploy_backend&gt;
+
+&lt;error&gt;
+    error running deploy_backend: Failed to connect to deployment service
+&lt;/error&gt;
+
+&lt;request_more_information&gt;
+    intent: &quot;request_more_information_from_human&quot;
+    question: &quot;I had trouble connecting to the deployment service, can you provide more details and/or check on the status of the service?&quot;
+&lt;/request_more_information&gt;
+
+&lt;human_response&gt;
+    data:
+      response: &quot;I'm not sure what's going on, can you check on the status of the latest workflow?&quot;
+&lt;/human_response&gt;
+</code></pre>
+<p>From here your next step might be: </p>
+<pre><code class="language-python">nextStep = await determine_next_step(thread_to_prompt(thread))
+</code></pre>
+<pre><code class="language-python">{
+  &quot;intent&quot;: &quot;get_workflow_status&quot;,
+  &quot;workflow_name&quot;: &quot;tag_push_prod.yaml&quot;,
+}
+</code></pre>
+<p>The XML-style format is just one example - the point is you can build your own format that makes sense for your application. You'll get better quality if you have the flexibility to experiment with different context structures and what you store vs. what you pass to the LLM. </p>
+<p>Key benefits of owning your context window:</p>
+<ol>
+<li><strong>Information Density</strong>: Structure information in ways that maximize the LLM's understanding</li>
+<li><strong>Error Handling</strong>: Include error information in a format that helps the LLM recover. Consider hiding errors and failed calls from context window once they are resolved.</li>
+<li><strong>Safety</strong>: Control what information gets passed to the LLM, filtering out sensitive data</li>
+<li><strong>Flexibility</strong>: Adapt the format as you learn what works best for your use case</li>
+<li><strong>Token Efficiency</strong>: Optimize context format for token efficiency and LLM understanding</li>
+</ol>
+<p>Context includes: prompts, instructions, RAG documents, history, tool calls, memory</p>
+<p>Remember: The context window is your primary interface with the LLM. Taking control of how you structure and present information can dramatically improve your agent's performance.</p>
+<p>Example - information density - same message, fewer tokens:</p>
+<p><img alt="Loom Screenshot 2025-04-22 at 09 00 56" src="https://github.com/user-attachments/assets/5cf041c6-72da-4943-be8a-99c73162b12a"></p>
+<h3 id="dont-take-it-from-me">Don't take it from me</h3>
+<p>About 2 months after 12-factor agents was published, context engineering started to become a pretty popular term.</p>
+<p><a href="https://x.com/karpathy/status/1937902205765607626"><img width="378" alt="Screenshot 2025-06-25 at 4 11 45 PM" src="https://github.com/user-attachments/assets/97e6e667-c35f-4855-8233-af40f05d6bce" /></a> <a href="https://x.com/tobi/status/1935533422589399127"><img width="378" alt="Screenshot 2025-06-25 at 4 12 59 PM" src="https://github.com/user-attachments/assets/7e6f5738-0d38-4910-82d1-7f5785b82b99" /></a></p>
+<p>There's also a quite good <a href="https://x.com/lenadroid/status/1943685060785524824">Context Engineering Cheat Sheet</a> from <a href="https://x.com/lenadroid">@lenadroid</a> from July 2025.</p>
+<p><a href="https://x.com/lenadroid/status/1943685060785524824"><img width="256" alt="image" src="https://github.com/user-attachments/assets/cac88aa3-8faf-440b-9736-cab95a9de477" /></a></p>
+<p>Recurring theme here: I don't know what's the best approach, but I know you want the flexibility to be able to try EVERYTHING.</p>
+<p><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-02-own-your-prompts.md">← Own Your Prompts</a> | <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-04-tools-are-structured-outputs.md">Tools Are Structured Outputs →</a></p>
+</article>
+</body>
+</html>

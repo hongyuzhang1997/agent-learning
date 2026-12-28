@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>GitHub MCP 服务器示例</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="github-mcp">GitHub MCP 服务器示例</h1>
+<h2 id="_1">描述</h2>
+<p>这是为微软 Reactor 举办的 AI Agents 黑客松创建的演示。</p>
+<p>这些工具用于根据用户的 GitHub 仓库推荐黑客松项目。
+具体做法如下：</p>
+<ol>
+<li><strong>GitHub Agent</strong> - 使用 GitHub MCP 服务器检索仓库及其相关信息。</li>
+<li><strong>Hackathon Agent</strong> - 获取 GitHub Agent 提供的数据，并根据用户的项目、使用的语言以及 AI Agents 黑客松的项目赛道，提出创意黑客松项目构想。</li>
+<li><strong>Events Agent</strong> - 根据黑客松代理的建议，活动代理将推荐 AI Agent 黑客松系列中的相关活动。</li>
+</ol>
+<h2 id="_2">运行代码</h2>
+<h3 id="_3">安装依赖项</h3>
+<p>此可选的 Chainlit UI 使用 Chainlit 内置的 MCP 集成。Chainlit
+2.12.0 当前需要 <code>mcp&lt;2</code>，而课程中的其他 MCP 示例使用
+MCP SDK 2.3.0。请在其独立的虚拟环境中运行此演示：</p>
+<pre><code class="language-bash">python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="_4">环境变量</h3>
+<p>此演示使用 Microsoft Agent Framework、Azure OpenAI Service、GitHub MCP 服务器和 Azure AI Search。</p>
+<p>确保已设置正确的环境变量，以便使用这些工具：</p>
+<pre><code class="language-python">AZURE_AI_PROJECT_ENDPOINT=&quot;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&quot;
+AZURE_SEARCH_SERVICE_ENDPOINT=&quot;&quot;
+AZURE_SEARCH_API_KEY=&quot;&quot;
+</code></pre>
+<h2 id="chainlit">运行 Chainlit 服务器</h2>
+<p>为了连接到 MCP 服务器，此演示使用 Chainlit 作为聊天界面。 </p>
+<p>要运行服务器，请在终端中使用以下命令：</p>
+<pre><code class="language-bash">chainlit run app.py -w
+</code></pre>
+<p>这将启动 Chainlit 服务器（地址为 <code>localhost:8000</code>），并使用 <code>event-descriptions.md</code> 内容填充 Azure AI Search 索引。 </p>
+<h2 id="mcp">连接到 MCP 服务器</h2>
+<p>要连接到 GitHub MCP 服务器，请点击“在此输入消息...”聊天框下方的“插头”图标：</p>
+<p><img alt="MCP 连接" src="../../../../../translated_images/zh-CN/mcp-chainlit-1.7ed66d648e3cfb28.webp"></p>
+<p>然后，点击“连接 MCP”以添加连接到 GitHub MCP 服务器的命令：</p>
+<pre><code class="language-bash">npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
+</code></pre>
+<p>将“[YOUR PERSONAL ACCESS TOKEN]”替换为你的实际个人访问令牌。 </p>
+<p>连接后，你应该会看到插头图标旁边显示 (1)，以确认已连接。如果没有，请尝试使用 <code>chainlit run app.py -w</code> 重启 Chainlit 服务器。</p>
+<h2 id="_5">使用演示</h2>
+<p>要启动推荐黑客松项目的代理工作流，你可以输入类似以下的消息： </p>
+<p>“为 GitHub 用户 koreyspace 推荐黑客松项目”</p>
+<p>Router Agent 将分析你的请求，并确定由哪些代理（GitHub、Hackathon 和 Events）组合处理你的查询最为合适。这些代理协同工作，根据 GitHub 仓库分析、项目构思和相关技术活动提供全面的建议。</p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

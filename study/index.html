@@ -104,7 +104,7 @@
   </header>
 
   <div class="note">
-    <p><strong>怎么读：</strong>推荐用 VS Code 打开 <code>study/</code>，先预览 <a href="README.md">README.md</a>（<code>Ctrl+Shift+V</code>）；本页用来按顺序点开各周材料、勾选进度。浏览器直接点 <code>.md</code> 可能会显示源码或下载，属正常现象。</p>
+    <p><strong>怎么读：</strong>推荐用 VS Code 打开 <code>study/</code>，先预览 <a href="README.html">README.md</a>（<code>Ctrl+Shift+V</code>）；本页用来按顺序点开各周材料、勾选进度。浏览器直接点 <code>.md</code> 可能会显示源码或下载，属正常现象。</p>
     <p><strong>提问方式：</strong>章节 + 原句/代码 + 你的理解或卡点。遇到不懂的随时问导师，不要卡在环境配置上。课程代码默认多用 OpenAI / Anthropic / Azure，跑之前改成本地 <code>.env</code> 的火山 / DeepSeek 兼容接口。</p>
   </div>
 
@@ -124,8 +124,8 @@
           </header>
           <p class="goal">先弄懂 Agent 是什么、ReAct / Plan-and-Solve / Reflection 三种经典范式怎么工作；第 1–3 章快读即可，第 4 章精读并跑代码。</p>
           <ol class="reads">
-          <li><a href="hello-agents/docs/前言.md">前言</a> → <a href="hello-agents/docs/chapter1/第一章%20初识智能体.md">第 1 章 初识智能体</a>（快读）；<a href="hello-agents/docs/chapter2/第二章%20智能体发展史.md">第 2 章 智能体发展史</a>、<a href="hello-agents/docs/chapter3/第三章%20大语言模型基础.md">第 3 章 大语言模型基础</a> 扫读查缺</li>
-          <li>精读 <a href="hello-agents/docs/chapter4/第四章%20智能体经典范式构建.md">第 4 章 智能体经典范式构建</a>：Thought → Action → Observation 循环</li>
+          <li><a href="hello-agents/docs/前言.html">前言</a> → <a href="hello-agents/docs/chapter1/第一章%20初识智能体.html">第 1 章 初识智能体</a>（快读）；<a href="hello-agents/docs/chapter2/第二章%20智能体发展史.html">第 2 章 智能体发展史</a>、<a href="hello-agents/docs/chapter3/第三章%20大语言模型基础.html">第 3 章 大语言模型基础</a> 扫读查缺</li>
+          <li>精读 <a href="hello-agents/docs/chapter4/第四章%20智能体经典范式构建.html">第 4 章 智能体经典范式构建</a>：Thought → Action → Observation 循环</li>
           <li>读 <a href="hello-agents/code/chapter4/llm_client.py">llm_client.py</a>、<a href="hello-agents/code/chapter4/tools.py">tools.py</a> 后跑 <a href="hello-agents/code/chapter4/ReAct.py">ReAct.py</a>、<a href="hello-agents/code/chapter4/Plan_and_solve.py">Plan_and_solve.py</a>、<a href="hello-agents/code/chapter4/Reflection.py">Reflection.py</a></li>
           </ol>
           <div class="accept"><strong>验收</strong>：能用自己的话说清三种范式区别，并指出工作台 <code>week1/day03_tool_calling.py</code> 中哪一段对应 Observation（<code>role="tool"</code>）。</div>
@@ -141,8 +141,8 @@
           </header>
           <p class="goal">从“会用框架”走到“懂 State、Reducer、Send 并行”。读 hello-agents 第 6 章时只重点看 LangGraph 一节，其余框架理解模式即可。</p>
           <ol class="reads">
-          <li><a href="hello-agents/docs/chapter6/第六章%20框架开发实践.md">第 6 章 框架开发实践</a> + <a href="hello-agents/code/chapter6/Langgraph/Dialogue_System.py">Dialogue_System.py</a></li>
-          <li><a href="hello-agents/docs/chapter7/第七章%20构建你的Agent框架.md">第 7 章 构建你的 Agent 框架</a>：跑 <a href="hello-agents/code/chapter7/my_react_agent.py">my_react_agent.py</a>、<a href="hello-agents/code/chapter7/test_react_agent.py">test_react_agent.py</a></li>
+          <li><a href="hello-agents/docs/chapter6/第六章%20框架开发实践.html">第 6 章 框架开发实践</a> + <a href="hello-agents/code/chapter6/Langgraph/Dialogue_System.py">Dialogue_System.py</a></li>
+          <li><a href="hello-agents/docs/chapter7/第七章%20构建你的Agent框架.html">第 7 章 构建你的 Agent 框架</a>：跑 <a href="hello-agents/code/chapter7/my_react_agent.py">my_react_agent.py</a>、<a href="hello-agents/code/chapter7/test_react_agent.py">test_react_agent.py</a></li>
           <li>langchain-academy：<a href="langchain-academy/module-2/state-schema.ipynb">state-schema</a>、<a href="langchain-academy/module-2/state-reducers.ipynb">state-reducers</a>、<a href="langchain-academy/module-2/multiple-schemas.ipynb">multiple-schemas</a>；<a href="langchain-academy/module-4/parallelization.ipynb">parallelization</a>、<a href="langchain-academy/module-4/sub-graph.ipynb">sub-graph</a>、<a href="langchain-academy/module-4/map-reduce.ipynb">map-reduce</a></li>
           </ol>
           <div class="accept"><strong>验收</strong>：对照 WorkbenchState 与 Send 讲清工作台编排；给工作台补 1 个测试或小改动（改状态字段或加一个 reducer）。</div>
@@ -158,10 +158,10 @@
           </header>
           <p class="goal">把记忆与 RAG、上下文工程、MCP/A2A、流式与人工介入串起来，并落成 M4 的检索工具与工具封装。</p>
           <ol class="reads">
-          <li><a href="hello-agents/docs/chapter8/第八章%20记忆与检索.md">第 8 章 记忆与检索</a> + <a href="hello-agents/docs/chapter9/第九章%20上下文工程.md">第 9 章 上下文工程</a> + <a href="hello-agents/Extra-Chapter/Extra02-上下文工程补充知识.md">Extra02 上下文工程补充</a></li>
-          <li><a href="hello-agents/docs/chapter10/第十章%20智能体通信协议.md">第 10 章 智能体通信协议</a>：选看 <a href="hello-agents/code/chapter10/02_Connect2MCP.py">02_Connect2MCP.py</a>、<a href="hello-agents/code/chapter10/14_weather_mcp_server.py">14_weather_mcp_server.py</a></li>
+          <li><a href="hello-agents/docs/chapter8/第八章%20记忆与检索.html">第 8 章 记忆与检索</a> + <a href="hello-agents/docs/chapter9/第九章%20上下文工程.html">第 9 章 上下文工程</a> + <a href="hello-agents/Extra-Chapter/Extra02-上下文工程补充知识.html">Extra02 上下文工程补充</a></li>
+          <li><a href="hello-agents/docs/chapter10/第十章%20智能体通信协议.html">第 10 章 智能体通信协议</a>：选看 <a href="hello-agents/code/chapter10/02_Connect2MCP.py">02_Connect2MCP.py</a>、<a href="hello-agents/code/chapter10/14_weather_mcp_server.py">14_weather_mcp_server.py</a></li>
           <li>langchain-academy：<a href="langchain-academy/module-3/streaming-interruption.ipynb">streaming-interruption</a>、<a href="langchain-academy/module-3/breakpoints.ipynb">breakpoints</a>、<a href="langchain-academy/module-3/edit-state-human-feedback.ipynb">edit-state-human-feedback</a></li>
-          <li>all-in-rag 专题：<a href="all-in-rag/docs/chapter2/04_data_load.md">第 2 章 数据准备</a>、<a href="all-in-rag/docs/chapter3/06_vector_embedding.md">第 3 章 向量与索引</a>、<a href="all-in-rag/docs/chapter4/11_hybrid_search.md">第 4 章 检索与查询</a>（<a href="all-in-rag/README.md">全部目录</a>）</li>
+          <li>all-in-rag 专题：<a href="all-in-rag/docs/chapter2/04_data_load.html">第 2 章 数据准备</a>、<a href="all-in-rag/docs/chapter3/06_vector_embedding.html">第 3 章 向量与索引</a>、<a href="all-in-rag/docs/chapter4/11_hybrid_search.html">第 4 章 检索与查询</a>（<a href="all-in-rag/README.html">全部目录</a>）</li>
           </ol>
           <div class="accept"><strong>验收</strong>：能说清索引 → 检索 → 生成和上下文预算；在工作台 M4 加只读检索工具（只用虚构文档）并给出引用来源。</div>
           <div class="practice">辅助实验场：对照 workbench/server/tools.py、project_store.py、app.py</div>
@@ -176,11 +176,11 @@
           </header>
           <p class="goal">补齐评估、安全与架构表达；把工作台整理成能写进简历、面试讲得清的 Multi-Agent 项目。</p>
           <ol class="reads">
-          <li><a href="hello-agents/docs/chapter12/第十二章%20智能体性能评估.md">第 12 章 智能体性能评估</a>：选看 <a href="hello-agents/code/chapter12/README.md">code/chapter12/README.md</a>、<a href="hello-agents/code/chapter12/01_basic_agent_example.py">01_basic_agent_example.py</a></li>
-          <li><a href="hello-agents/docs/chapter16/第十六章%20毕业设计.md">第 16 章 毕业设计</a>（毕业设计直接用工作台，不另起项目）；<a href="hello-agents/Extra-Chapter/Extra01-面试问题总结.md">Extra01 面试问题总结</a> + <a href="hello-agents/Extra-Chapter/Extra01-参考答案.md">参考答案</a></li>
-          <li>微软中文课选读：<a href="ai-agents-for-beginners/translations/zh-CN/10-ai-agents-production/README.md">10 生产可观测与评估</a>、<a href="ai-agents-for-beginners/translations/zh-CN/11-agentic-protocols/README.md">11 MCP/A2A</a>、<a href="ai-agents-for-beginners/translations/zh-CN/12-context-engineering/README.md">12 上下文工程</a>、<a href="ai-agents-for-beginners/translations/zh-CN/13-agent-memory/README.md">13 记忆</a>、<a href="ai-agents-for-beginners/translations/zh-CN/18-securing-ai-agents/README.md">18 安全</a></li>
-          <li><a href="12-factor-agents/README.md">12-factor-agents README</a> + <a href="12-factor-agents/content/factor-04-tools-are-structured-outputs.md">Factor 4 工具即结构化输出</a>、<a href="12-factor-agents/content/factor-08-own-your-control-flow.md">Factor 8 掌控控制流</a>、<a href="12-factor-agents/content/factor-09-compact-errors.md">Factor 9 压缩错误</a>、<a href="12-factor-agents/content/factor-12-stateless-reducer.md">Factor 12 无状态 reducer</a></li>
-          <li><a href="ai-agent-book/book/chapter1.md">ai-agent-book 第 1 章</a>、<a href="ai-agent-book/book/chapter10.md">第 10 章</a> + <a href="ai-agent-book/docs/zh-CN/LEARNING.md">学习建议</a></li>
+          <li><a href="hello-agents/docs/chapter12/第十二章%20智能体性能评估.html">第 12 章 智能体性能评估</a>：选看 <a href="hello-agents/code/chapter12/README.html">code/chapter12/README.md</a>、<a href="hello-agents/code/chapter12/01_basic_agent_example.py">01_basic_agent_example.py</a></li>
+          <li><a href="hello-agents/docs/chapter16/第十六章%20毕业设计.html">第 16 章 毕业设计</a>（毕业设计直接用工作台，不另起项目）；<a href="hello-agents/Extra-Chapter/Extra01-面试问题总结.html">Extra01 面试问题总结</a> + <a href="hello-agents/Extra-Chapter/Extra01-参考答案.html">参考答案</a></li>
+          <li>微软中文课选读：<a href="ai-agents-for-beginners/translations/zh-CN/10-ai-agents-production/README.html">10 生产可观测与评估</a>、<a href="ai-agents-for-beginners/translations/zh-CN/11-agentic-protocols/README.html">11 MCP/A2A</a>、<a href="ai-agents-for-beginners/translations/zh-CN/12-context-engineering/README.html">12 上下文工程</a>、<a href="ai-agents-for-beginners/translations/zh-CN/13-agent-memory/README.html">13 记忆</a>、<a href="ai-agents-for-beginners/translations/zh-CN/18-securing-ai-agents/README.html">18 安全</a></li>
+          <li><a href="12-factor-agents/README.html">12-factor-agents README</a> + <a href="12-factor-agents/content/factor-04-tools-are-structured-outputs.html">Factor 4 工具即结构化输出</a>、<a href="12-factor-agents/content/factor-08-own-your-control-flow.html">Factor 8 掌控控制流</a>、<a href="12-factor-agents/content/factor-09-compact-errors.html">Factor 9 压缩错误</a>、<a href="12-factor-agents/content/factor-12-stateless-reducer.html">Factor 12 无状态 reducer</a></li>
+          <li><a href="ai-agent-book/book/chapter1.html">ai-agent-book 第 1 章</a>、<a href="ai-agent-book/book/chapter10.html">第 10 章</a> + <a href="ai-agent-book/docs/zh-CN/LEARNING.html">学习建议</a></li>
           </ol>
           <div class="accept"><strong>验收</strong>：整理 10 个面试问答；写出工作台架构图 + 3 个难点，能解释“为什么不把可靠性全交给框架”。</div>
           <div class="practice">辅助实验场：对照 workbench/ 与 PROGRESS.md，准备简历 STAR</div>
@@ -190,12 +190,12 @@
 
   <h2>它从哪来（节选清单）</h2>
   <div class="grid">
-    <div class="mini"><h3><a href="hello-agents/README.md">hello-agents/</a></h3><p>主教材（中文）：前言 + 第 1–4、6–10、12、16 章 + 配图 + 代码 + Extra01/02。</p><p>许可：CC BY-NC-SA 4.0（非商用）。</p></div>
-    <div class="mini"><h3><a href="langchain-academy/README.md">langchain-academy/</a></h3><p>官方 LangGraph 课程 module-0 ~ 6；重点 module-2 / 3 / 4，其余备用。</p><p>许可：MIT。</p></div>
-    <div class="mini"><h3><a href="all-in-rag/README.md">all-in-rag/</a></h3><p>RAG 中文教程第 2–4 章 + 代码 C2–C4。</p><p>许可：CC BY-NC-SA 4.0（非商用）。</p></div>
-    <div class="mini"><h3><a href="ai-agents-for-beginners/README.md">ai-agents-for-beginners/</a></h3><p>中文翻译全量 18 课 + 英文原课 02/04/05/07/08/10/11/12/13/18。</p><p>许可：MIT。</p></div>
-    <div class="mini"><h3><a href="12-factor-agents/README.md">12-factor-agents/</a></h3><p>12 条 Agent 工程原则（英文）：README + content/ + 配图。</p><p>许可：代码 Apache-2.0；正文 CC BY-SA 4.0。</p></div>
-    <div class="mini"><h3><a href="ai-agent-book/README.md">ai-agent-book/</a></h3><p>中文进阶书第 1、10 章 + 学习建议 + 配图。</p><p>许可：Apache-2.0。</p></div>
+    <div class="mini"><h3><a href="hello-agents/README.html">hello-agents/</a></h3><p>主教材（中文）：前言 + 第 1–4、6–10、12、16 章 + 配图 + 代码 + Extra01/02。</p><p>许可：CC BY-NC-SA 4.0（非商用）。</p></div>
+    <div class="mini"><h3><a href="langchain-academy/README.html">langchain-academy/</a></h3><p>官方 LangGraph 课程 module-0 ~ 6；重点 module-2 / 3 / 4，其余备用。</p><p>许可：MIT。</p></div>
+    <div class="mini"><h3><a href="all-in-rag/README.html">all-in-rag/</a></h3><p>RAG 中文教程第 2–4 章 + 代码 C2–C4。</p><p>许可：CC BY-NC-SA 4.0（非商用）。</p></div>
+    <div class="mini"><h3><a href="ai-agents-for-beginners/README.html">ai-agents-for-beginners/</a></h3><p>中文翻译全量 18 课 + 英文原课 02/04/05/07/08/10/11/12/13/18。</p><p>许可：MIT。</p></div>
+    <div class="mini"><h3><a href="12-factor-agents/README.html">12-factor-agents/</a></h3><p>12 条 Agent 工程原则（英文）：README + content/ + 配图。</p><p>许可：代码 Apache-2.0；正文 CC BY-SA 4.0。</p></div>
+    <div class="mini"><h3><a href="ai-agent-book/README.html">ai-agent-book/</a></h3><p>中文进阶书第 1、10 章 + 学习建议 + 配图。</p><p>许可：Apache-2.0。</p></div>
   </div>
 
   <h2>工作台对照（辅助）</h2>
@@ -207,7 +207,7 @@
   </div>
 
   <div class="footer">
-    来源、commit 与许可见 <a href="SOURCES.md">SOURCES.md</a>。为离线阅读，<code>hello-agents</code> 与 <code>12-factor-agents</code> 的图片地址已改写为本地相对路径，正文未改动。<code>hello-agents</code> / <code>all-in-rag</code> 为非商用许可，仅个人学习使用；练习只用虚构项目 <code>SodiumTrike-Demo</code> 与合成数据。
+    来源、commit 与许可见 <a href="SOURCES.html">SOURCES.md</a>。为离线阅读，<code>hello-agents</code> 与 <code>12-factor-agents</code> 的图片地址已改写为本地相对路径，正文未改动。<code>hello-agents</code> / <code>all-in-rag</code> 为非商用许可，仅个人学习使用；练习只用虚构项目 <code>SodiumTrike-Demo</code> 与合成数据。
   </div>
 </main>
 <script>

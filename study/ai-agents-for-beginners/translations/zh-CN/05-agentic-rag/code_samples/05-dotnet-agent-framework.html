@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>🔍 使用 Microsoft Foundry 构建企业级 RAG (.NET)</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="microsoft-foundry-rag-net">🔍 使用 Microsoft Foundry 构建企业级 RAG (.NET)</h1>
+<h2 id="_1">📋 学习目标</h2>
+<p>使用 Microsoft Agent Framework 和一个版本化的 Microsoft Foundry 代理，根据提供的 <code>document.md</code>.</p>
+<ul>
+<li>上传文档，并等待其在向量存储中完成索引。</li>
+<li>为代理配置一个限定于该存储的 File Search 工具。</li>
+<li>请求一个附带引用的回答。再尝试一个无关的问题，看看代理是否会遵循指令拒绝回答。</li>
+<li>练习结束后，删除已上传的文件、存储和代理版本。</li>
+</ul>
+<h2 id="rag">🎯 企业级 RAG 架构</h2>
+<h3 id="_2">核心企业组件</h3>
+<ul>
+<li><strong>Microsoft Foundry</strong>: 具备安全性与合规性的托管企业 AI 平台</li>
+<li><strong>版本化代理</strong>: 声明式 Foundry 代理定义将 File Search 绑定到本次运行的向量存储</li>
+<li><strong>向量存储管理</strong>: 企业级文档索引与检索</li>
+<li><strong>身份集成</strong>: Microsoft Entra ID 身份验证和基于角色的访问控制</li>
+</ul>
+<h3 id="net">.NET 企业级优势</h3>
+<ul>
+<li><strong>类型安全</strong>: 对 RAG 操作和数据结构进行编译时验证</li>
+<li><strong>异步性能</strong>: 非阻塞式文档处理和搜索操作</li>
+<li><strong>内存管理</strong>: 高效利用资源来处理大型文档集合</li>
+<li><strong>集成模式</strong>: 通过依赖注入原生集成 Azure 服务</li>
+</ul>
+<h2 id="_3">🏗️ 技术架构</h2>
+<h3 id="rag_1">企业级 RAG 流程</h3>
+<pre><code>Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
+</code></pre>
+<h3 id="net_1">核心 .NET 组件</h3>
+<ul>
+<li><strong>Azure.AI.Projects</strong>: 创建版本化代理，并获取项目范围内的文件、向量存储和 Responses 客户端。</li>
+<li><strong>Azure.Identity</strong>: 使用 <code>AzureCliCredential</code> 之后 <code>az login</code>.</li>
+<li><strong>Microsoft Agent Framework</strong>: 将绑定到版本的 Responses 客户端适配为 <code>AIAgent</code> 并在其中提出问题 <code>AgentSession</code>.</li>
+</ul>
+<h2 id="_4">🔧 企业级功能与优势</h2>
+<p>安全性、扩展和部署部分介绍的是扩展示例时需要考虑的事项，并非此演示实际实现的控制措施。</p>
+<h3 id="_5">安全与合规</h3>
+<ul>
+<li><strong>Microsoft Entra ID 集成</strong>: 企业身份管理与身份验证</li>
+<li><strong>基于角色的访问</strong>: 对文档访问和操作进行精细化权限控制</li>
+<li><strong>数据保护</strong>: 对敏感文档进行静态和传输加密</li>
+<li><strong>审计日志记录</strong>: 全面跟踪活动，以满足合规要求</li>
+</ul>
+<h3 id="_6">性能与可扩展性</h3>
+<ul>
+<li><strong>连接池</strong>: 高效管理 Azure 服务连接</li>
+<li><strong>异步处理</strong>: 适用于高吞吐量场景的非阻塞操作</li>
+<li><strong>缓存策略</strong>: 对频繁访问的文档进行智能缓存</li>
+<li><strong>负载均衡</strong>: 用于大规模部署的分布式处理</li>
+</ul>
+<h3 id="_7">管理与监控</h3>
+<ul>
+<li><strong>运行状况检查</strong>: 内置 RAG 系统组件监控</li>
+<li><strong>性能指标</strong>: 关于搜索质量和响应时间的详细分析</li>
+<li><strong>错误处理</strong>: 全面的异常管理与重试策略</li>
+<li><strong>配置管理</strong>: 经过验证的环境专属设置</li>
+</ul>
+<h2 id="_8">⚙️ 先决条件与设置</h2>
+<p>从 <code>05-agentic-rag/code_samples</code> 以便 <code>document.md</code> 能够解析。使用 C# (.NET Interactive) 内核运行笔记本。固定版本的 SDK 包将某些 Responses 和工具类型标记为实验性；示例会明确选择启用这些诊断。</p>
+<p><strong>开发环境:</strong>
+- .NET 10 SDK 或更高版本
+- 支持 .NET 10 的 Visual Studio，或搭配 C# 扩展的 VS Code
+- 拥有 Microsoft Foundry 访问权限的 Azure 订阅</p>
+<p><strong>所需的 NuGet 包:</strong></p>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;Azure.AI.Projects&quot; Version=&quot;3.0.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Azure.Identity&quot; Version=&quot;1.21.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Extensions.AI.OpenAI&quot; Version=&quot;10.11.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Agents.AI&quot; Version=&quot;1.28.0&quot; /&gt;
+&lt;PackageReference Include=&quot;DotNetEnv&quot; Version=&quot;3.2.0&quot; /&gt;
+</code></pre>
+<p><strong>环境与权限:</strong> 使用 <code>az login</code>登录。你的身份需要在项目中拥有 <strong>Foundry User</strong> 角色，才能创建代理版本并使用 File Search。请按照 <a href="../../00-course-setup/README.html">课程设置</a> 验证项目访问权限。设置这些 shell 变量，或将其放入未跟踪的 <code>.env</code>:</p>
+<pre><code class="language-env">AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+</code></pre>
+<p>部署必须支持 Responses 和 File Search。应用只会上传提供的 <code>document.md</code>，等待索引完成，然后查询其创建的版本。应用会尝试删除该版本、向量存储和已上传的文件，删除操作在 <code>finally</code>中执行。如果运行中断，请检查项目中是否有遗留资源。</p>
+<h2 id="rag_2">📊 企业级 RAG 模式</h2>
+<h3 id="_9">文档管理模式</h3>
+<ul>
+<li><strong>批量上传</strong>: 高效处理大型文档集合</li>
+<li><strong>增量更新</strong>: 实时添加和修改文档</li>
+<li><strong>版本控制</strong>: 文档版本管理与变更跟踪</li>
+<li><strong>元数据管理</strong>: 丰富的文档属性和分类体系</li>
+</ul>
+<h3 id="_10">搜索与检索模式</h3>
+<ul>
+<li><strong>混合搜索</strong>: 结合语义搜索与关键词搜索，以获得最佳结果</li>
+<li><strong>分面搜索</strong>: 多维筛选与分类</li>
+<li><strong>相关性调优</strong>: 针对特定领域需求的自定义评分算法</li>
+<li><strong>结果排序</strong>: 集成业务逻辑的高级排序</li>
+</ul>
+<h3 id="_11">安全模式</h3>
+<ul>
+<li><strong>文档级安全</strong>: 针对每份文档的精细化访问控制</li>
+<li><strong>数据分类</strong>: 自动敏感度标记与保护</li>
+<li><strong>审计跟踪</strong>: 全面记录所有 RAG 操作</li>
+<li><strong>隐私保护</strong>: PII 检测与脱敏功能</li>
+</ul>
+<h2 id="_12">🔒 企业级安全功能</h2>
+<h3 id="_13">身份验证与授权</h3>
+<p><code>AIProjectClient</code> 使用你的 Azure CLI 身份。谁可以创建代理或读取已上传的文件，由项目角色分配决定，而非提示中的指令。</p>
+<h3 id="_14">数据保护</h3>
+<ul>
+<li><strong>加密</strong>: 对文档和搜索索引进行端到端加密</li>
+<li><strong>访问控制</strong>: 与 Microsoft Entra ID 集成，以管理用户和组权限</li>
+<li><strong>数据驻留</strong>: 用于满足合规要求的地理位置数据控制</li>
+<li><strong>备份与恢复</strong>: 自动备份与灾难恢复功能</li>
+</ul>
+<h2 id="_15">📈 性能优化</h2>
+<h3 id="_16">异步处理模式</h3>
+<pre><code class="language-csharp">// Efficient async document processing
+await foreach (var document in documentStream.AsAsyncEnumerable())
+{
+    await ProcessDocumentAsync(document, cancellationToken);
+}
+</code></pre>
+<h3 id="_17">内存管理</h3>
+<ul>
+<li><strong>流式处理</strong>: 处理大型文档，避免内存问题</li>
+<li><strong>资源池化</strong>: 高效复用开销较大的资源</li>
+<li><strong>垃圾回收</strong>: 优化内存分配模式</li>
+<li><strong>连接管理</strong>: 妥善管理 Azure 服务连接的生命周期</li>
+</ul>
+<h3 id="_18">缓存策略</h3>
+<ul>
+<li><strong>查询缓存</strong>: 缓存频繁执行的搜索</li>
+<li><strong>文档缓存</strong>: 对热点文档进行内存缓存</li>
+<li><strong>索引缓存</strong>: 优化向量索引缓存</li>
+<li><strong>结果缓存</strong>: 智能缓存生成的响应</li>
+</ul>
+<h2 id="_19">📊 企业级应用场景</h2>
+<h3 id="_20">知识管理</h3>
+<ul>
+<li><strong>企业 Wiki</strong>: 在公司知识库中进行智能搜索</li>
+<li><strong>政策与流程</strong>: 自动提供合规与流程指导</li>
+<li><strong>培训材料</strong>: 智能学习与发展辅助</li>
+<li><strong>研究数据库</strong>: 学术与研究论文分析系统</li>
+</ul>
+<h3 id="_21">客户支持</h3>
+<ul>
+<li><strong>支持知识库</strong>: 自动生成客户服务答复</li>
+<li><strong>产品文档</strong>: 智能检索产品信息</li>
+<li><strong>故障排除指南</strong>: 情境化问题解决辅助</li>
+<li><strong>常见问题系统</strong>: 从文档集合动态生成常见问题</li>
+</ul>
+<h3 id="_22">法规合规</h3>
+<ul>
+<li><strong>法律文档分析</strong>: 合同与法律文档智能分析</li>
+<li><strong>合规监控</strong>: 自动检查法规合规情况</li>
+<li><strong>风险评估</strong>: 基于文档的风险分析与报告</li>
+<li><strong>审计支持</strong>: 用于审计的智能文档发现</li>
+</ul>
+<h2 id="_23">🚀 生产环境部署</h2>
+<h3 id="_24">监控与可观测性</h3>
+<ul>
+<li><strong>Application Insights</strong>: 详细的遥测数据与性能监控</li>
+<li><strong>自定义指标</strong>: 针对业务的关键绩效指标跟踪与警报</li>
+<li><strong>分布式跟踪</strong>: 跨服务端到端跟踪请求</li>
+<li><strong>运行状况仪表板</strong>: 实时可视化系统运行状况与性能</li>
+</ul>
+<h3 id="_25">可扩展性与可靠性</h3>
+<ul>
+<li><strong>自动缩放</strong>: 根据负载和性能指标自动缩放</li>
+<li><strong>高可用性</strong>: 具备故障转移能力的多区域部署</li>
+<li><strong>负载测试</strong>: 在企业级负载条件下验证性能</li>
+<li><strong>灾难恢复</strong>: 自动备份与恢复流程</li>
+</ul>
+<p>准备好构建能够大规模处理敏感文档的企业级 RAG 系统了吗？让我们为企业设计智能知识系统! 🏢📖✨</p>
+<h2 id="_26">代码实现</h2>
+<p><a href="./05-dotnet-agent-framework.ipynb">笔记本版本</a> · <a href="../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs">基于文件的应用</a></p>
+<p>运行示例：</p>
+<pre><code class="language-bash"># Make the script executable (Linux/macOS)
+chmod +x 05-dotnet-agent-framework.cs
+
+# Run the .NET Single File App
+./05-dotnet-agent-framework.cs
+</code></pre>
+<p>或者直接使用 <code>dotnet run</code> ：</p>
+<pre><code class="language-bash">dotnet run 05-dotnet-agent-framework.cs
+</code></pre>
+<p>代码演示了以下内容：</p>
+<ol>
+<li><strong>安装包</strong>: 安装 Azure AI Agents 所需的 NuGet 包</li>
+<li><strong>环境配置</strong>: 加载 Microsoft Foundry 终结点和模型设置</li>
+<li><strong>文档上传</strong>: 上传文档以进行 RAG 处理</li>
+<li><strong>创建向量存储</strong>: 创建用于语义搜索的向量存储</li>
+<li><strong>代理配置</strong>: 设置具备文件搜索功能的 AI 代理</li>
+<li><strong>查询执行</strong>: 针对已上传的文档运行查询</li>
+</ol>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

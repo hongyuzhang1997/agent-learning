@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Github MCP Server Example</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="github-mcp-server-example">Github MCP Server Example</h1>
+<h2 id="description">Description</h2>
+<p>This was a demo created for the AI Agents Hackathon hosted through the Microsoft Reactor.</p>
+<p>The tools is used to recommend hackathon projects based on a user's Github repos.
+This is done by:</p>
+<ol>
+<li><strong>Github Agent</strong> - Using the Github MCP Server to retrieve repos and information about those repos.</li>
+<li><strong>Hackathon Agent</strong> - Takes the data from the Github Agent and comes up with creative hackathon project ideas based on the projects, languages used by the user and the project tracks for the AI Agents hackathon.</li>
+<li><strong>Events Agent</strong> - Based on the hackathon agents suggestion, the events agent will recommend relevant events from the AI Agent Hackathon series.</li>
+</ol>
+<h2 id="running-the-code">Running the code</h2>
+<h3 id="install-dependencies">Install dependencies</h3>
+<p>This optional Chainlit UI uses Chainlit's built-in MCP integration. Chainlit
+2.12.0 currently requires <code>mcp&lt;2</code>, while the course's other MCP samples use
+MCP SDK 2.3.0. Keep this demo in its own virtual environment:</p>
+<pre><code class="language-bash">python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+</code></pre>
+<h3 id="environment-variables">Environment Variables</h3>
+<p>This demo uses Microsoft Agent Framework, Azure OpenAI Service, the Github MCP Server and Azure AI Search.</p>
+<p>Make sure that you have the proper environment variables set to use these tools:</p>
+<pre><code class="language-python">AZURE_AI_PROJECT_ENDPOINT=&quot;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&quot;
+AZURE_SEARCH_SERVICE_ENDPOINT=&quot;&quot;
+AZURE_SEARCH_API_KEY=&quot;&quot;
+</code></pre>
+<h2 id="running-the-chainlit-server">Running the Chainlit Server</h2>
+<p>To connect to the MCP server, this demo use Chainlit as a chat interface. </p>
+<p>To run the server, use the following command in your terminal:</p>
+<pre><code class="language-bash">chainlit run app.py -w
+</code></pre>
+<p>This should start your Chainlit server on <code>localhost:8000</code> as well as populate your Azure AI Search Index with the <code>event-descriptions.md</code> content. </p>
+<h2 id="connecting-to-the-mcp-server">Connecting to the MCP Server</h2>
+<p>To connect to the Github MCP Server, select the "plug" icon underneath the "Type your message here.." chat box:</p>
+<p><img alt="MCP Connect" src="./images/mcp-chainlit-1.png"></p>
+<p>From there you can click on the "Connect an MCP" to add the command to connect to the Github MCP Server:</p>
+<pre><code class="language-bash">npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
+</code></pre>
+<p>Replace "[YOUR PERSONAL ACCESS TOKEN]" with your actual Personal Access Token. </p>
+<p>After connecting, you should see a (1) next to the plug icon to confirm that its connected. If not, try restarting the chainlit server with <code>chainlit run app.py -w</code>.</p>
+<h2 id="using-the-demo">Using the Demo</h2>
+<p>To start the agent workflow of recommending hackathon projects, you can type a message like: </p>
+<p>"Recommend hackathon projects for the Github user koreyspace"</p>
+<p>The Router Agent will analyze your request and determine which combination of agents (GitHub, Hackathon, and Events) is best suited to handle your query. The agents work together to provide comprehensive recommendations based on GitHub repository analysis, project ideation, and relevant tech events.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>第二节 多模态嵌入</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">第二节 多模态嵌入</h1>
+<p>现代 AI 的一项重要突破，是将简单的词向量发展成了能统一理解图文、音视频的复杂系统。这一发展建立在<strong>注意力机制、Transformer 架构和对比学习</strong>等关键技术之上，它们解决了在共享向量空间中对齐不同数据模态的核心挑战。其发展环环相扣：Word2Vec 为 BERT 的上下文理解铺路，而 BERT 又为 CLIP 等模型的跨模态能力奠定了基础。</p>
+<h2 id="_2">一、为什么需要多模态嵌入？</h2>
+<p>前面的章节介绍了如何为文本创建向量嵌入。然而，仅有文本的世界是不完整的。现实世界的信息是多模态的，包含图像、音频、视频等。传统的文本嵌入无法理解“那张有红色汽车的图片”这样的查询，因为文本向量和图像向量处于相互隔离的空间，存在一堵“模态墙”。</p>
+<p><strong>多模态嵌入 (Multimodal Embedding)</strong> 的目标正是为了打破这堵墙。其目的是将不同类型的数据（如图像和文本）映射到<strong>同一个共享的向量空间</strong>。在这个统一的空间里，一段描述“一只奔跑的狗”的文字，其向量会非常接近一张真实小狗奔跑的图片向量。</p>
+<p>实现这一目标的关键，在于解决 <strong>跨模态对齐 (Cross-modal Alignment)</strong> 的挑战。以对比学习、视觉 Transformer (ViT) 等技术为代表的突破，让模型能够学习到不同模态数据之间的语义关联，最终催生了像 CLIP 这样的模型。</p>
+<h2 id="clip">二、CLIP 模型浅析</h2>
+<p>在图文多模态领域，OpenAI 的 <strong>CLIP (Contrastive Language-Image Pre-training)</strong> 是一个很有影响力的模型，它为多模态嵌入定义了一个有效的范式。</p>
+<p>CLIP 的架构清晰简洁。它采用<strong>双编码器架构 (Dual-Encoder Architecture)</strong>，包含一个图像编码器和一个文本编码器，分别将图像和文本映射到同一个共享的向量空间中。</p>
+<p><img alt="CLIP Architecture" src="./images/3_2_1.webp">
+<em>图：CLIP 的工作流程。(1) 通过对比学习训练双编码器，对齐图文向量空间。(2)和(3) 展示了如何利用该空间，通过图文相似度匹配实现零样本预测。</em></p>
+<p>为了让这两个编码器学会“对齐”不同模态的语义，CLIP 在训练时采用了<strong>对比学习 (Contrastive Learning)</strong> 策略。在处理一批图文数据时，模型的目标是：最大化正确图文对的向量相似度，同时最小化所有错误配对的相似度。通过这种“拉近正例，推远负例”的方式，模型从海量数据中学会了将语义相关的图像和文本在向量空间中拉近。</p>
+<p>这种大规模的对比学习赋予了 CLIP 有效的<strong>零样本（Zero-shot）识别能力</strong>。它能将一个传统的分类任务，转化为一个“图文检索”问题——例如，要判断一张图片是不是猫，只需计算图片向量与“a photo of a cat”文本向量的相似度即可。这使得 CLIP 无需针对特定任务进行微调，就能实现对视觉概念的泛化理解。</p>
+<h2 id="bge-visualized-m3">三、常用多模态嵌入模型(以bge-visualized-m3为例)</h2>
+<p>虽然 CLIP 为图文预训练提供了重要基础，但多模态领域的研究迅速发展，涌现了许多针对不同目标和场景进行优化的模型。例如，BLIP 系列专注于提升细粒度的图文理解与生成能力，而 ALIGN 则证明了利用海量噪声数据进行大规模训练的有效性。</p>
+<p>在众多优秀的模型中，由北京智源人工智能研究院（BAAI）开发的 <strong>bge-visualized-m3（Visualized-BGE 的 M3 版本）</strong> 是一个很有代表性的现代多模态嵌入模型。它是在 <strong>BGE-M3</strong>（文本嵌入底座）的基础上引入图像能力而来，体现了当前技术向“更统一、更全面”发展的趋势。</p>
+<p>bge-visualized-m3 的核心特性也可以概括为“M3”（主要继承自其文本底座 BGE-M3）：
+- <strong>多语言性 (Multi-Linguality)</strong>：支持超过 100 种语言的文本表示，可用于跨语言的图文检索（文本侧）。
+- <strong>多功能性 (Multi-Functionality)</strong>：在文本检索场景下，可按需求使用密集检索（Dense Retrieval）、多向量检索（Multi-Vector Retrieval）等不同范式。
+- <strong>多粒度性 (Multi-Granularity)</strong>：文本侧可处理从短句到长达 8192 个 token 的长文档，覆盖更广泛的应用需求。</p>
+<p>在技术架构上，bge-visualized-m3 会先用视觉编码器提取图像的 <strong>patch token</strong>，再将其映射到与文本同维度的“图像 token”，与文本 token 一起送入 BGE 的 Transformer 编码器进行联合建模，最终得到可用于图文检索的统一向量表示。</p>
+<h2 id="_3">四、代码示例</h2>
+<h3 id="41">4.1 环境准备</h3>
+<p><strong>步骤1：安装 visual_bge 模块</strong></p>
+<pre><code class="language-bash"># 进入 visual_bge 目录
+cd code/C3/visual_bge
+
+# 安装 visual_bge 模块及其依赖
+pip install -e .
+
+# 返回上级目录
+cd ..
+</code></pre>
+<p><strong>步骤2：下载模型权重</strong></p>
+<pre><code class="language-bash"># 运行模型下载脚本
+python download_model.py
+</code></pre>
+<p>模型下载脚本会自动检查 <code>../../models/bge/</code> 目录下是否存在模型文件，如果不存在则从 Hugging Face 镜像站下载。</p>
+<h3 id="42">4.2 基础示例</h3>
+<pre><code class="language-python">import os
+os.environ[&quot;HF_ENDPOINT&quot;] = &quot;https://hf-mirror.com&quot;
+import torch
+from visual_bge.visual_bge.modeling import Visualized_BGE
+
+model = Visualized_BGE(model_name_bge=&quot;BAAI/bge-base-en-v1.5&quot;,
+                      model_weight=&quot;../../models/bge/Visualized_base_en_v1.5.pth&quot;)
+model.eval()
+
+with torch.no_grad():
+    text_emb = model.encode(text=&quot;datawhale开源组织的logo&quot;)
+    img_emb_1 = model.encode(image=&quot;../../data/C3/imgs/datawhale01.png&quot;)
+    multi_emb_1 = model.encode(image=&quot;../../data/C3/imgs/datawhale01.png&quot;, text=&quot;datawhale开源组织的logo&quot;)
+    img_emb_2 = model.encode(image=&quot;../../data/C3/imgs/datawhale02.png&quot;)
+    multi_emb_2 = model.encode(image=&quot;../../data/C3/imgs/datawhale02.png&quot;, text=&quot;datawhale开源组织的logo&quot;)
+
+# 计算相似度
+sim_1 = img_emb_1 @ img_emb_2.T
+sim_2 = img_emb_1 @ multi_emb_1.T
+sim_3 = text_emb @ multi_emb_1.T
+sim_4 = multi_emb_1 @ multi_emb_2.T
+
+print(&quot;=== 相似度计算结果 ===&quot;)
+print(f&quot;纯图像 vs 纯图像: {sim_1}&quot;)
+print(f&quot;图文结合1 vs 纯图像: {sim_2}&quot;)
+print(f&quot;图文结合1 vs 纯文本: {sim_3}&quot;)
+print(f&quot;图文结合1 vs 图文结合2: {sim_4}&quot;)
+</code></pre>
+<p><strong>代码解读：</strong></p>
+<ul>
+<li><strong>模型架构</strong>: <code>Visualized_BGE</code> 是通过将图像token嵌入集成到BGE文本嵌入框架中构建的通用多模态嵌入模型，具备处理超越纯文本的多模态数据的灵活性。</li>
+<li><strong>模型参数</strong>:</li>
+<li><code>model_name_bge</code>: 指定底层BGE文本嵌入模型，继承其强大的文本表示能力。</li>
+<li><code>model_weight</code>: Visual BGE的预训练权重文件，包含视觉编码器参数。</li>
+<li><strong>多模态编码能力</strong>: Visual BGE提供了编码多模态数据的多样性，支持纯文本、纯图像或图文组合的格式：</li>
+<li><strong>纯文本编码</strong>: 保持原始BGE模型的强大文本嵌入能力。</li>
+<li><strong>纯图像编码</strong>: 使用基于EVA-CLIP的视觉编码器处理图像。</li>
+<li><strong>图文联合编码</strong>: 将图像和文本特征融合到统一的向量空间。</li>
+<li><strong>应用场景</strong>: 主要用于混合模态检索任务，包括多模态知识检索、组合图像检索、多模态查询的知识检索等。</li>
+<li><strong>相似度计算</strong>: 使用矩阵乘法计算余弦相似度，所有嵌入向量都被标准化到单位长度，确保相似度值在合理范围内。</li>
+</ul>
+<p><strong>运行结果：</strong></p>
+<pre><code class="language-bash">=== 相似度计算结果 ===
+纯图像 vs 纯图像: tensor([[0.8318]])
+图文结合1 vs 纯图像: tensor([[0.8291]])
+图文结合1 vs 纯文本: tensor([[0.7627]])
+图文结合1 vs 图文结合2: tensor([[0.9058]])
+</code></pre>
+<blockquote>
+<p><a href="https://github.com/datawhalechina/all-in-rag/blob/main/code/C3/01_bge_visualized.py">完整代码</a></p>
+</blockquote>
+<h2 id="_4">练习</h2>
+<p>尝试把代码中的部分文本替换一下，比如将<code>datawhale开源组织的logo</code>替换为<code>blue whale</code>看看结果有什么不同。</p>
+</article>
+</body>
+</html>

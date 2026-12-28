@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>🎯 使用 Microsoft Foundry（Responses API）进行规划与设计模式（.NET）</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="microsoft-foundryresponses-apinet">🎯 使用 Microsoft Foundry（Responses API）进行规划与设计模式（.NET）</h1>
+<h2 id="_1">📋 学习目标</h2>
+<p>本笔记本演示了如何在 .NET 中使用 Microsoft Agent Framework 和 Microsoft Foundry（Responses API）构建智能代理的企业级规划与设计模式。你将学习如何创建能够分解复杂问题、规划多步骤解决方案，并利用 .NET 的企业级功能执行复杂工作流的代理。</p>
+<h2 id="_2">⚙️ 先决条件与设置</h2>
+<p>此示例中的代理在进程内运行。它们调用项目 Responses API 进行模型推理；它们不是 Foundry 中注册的代理版本。固定版本的 SDK 包将某些 Responses 和工具类型标记为实验性；示例会明确选择启用这些诊断信息。</p>
+<p><strong>开发环境：</strong>
+- .NET 10 SDK 或更高版本
+- 支持 .NET 10 的 Visual Studio，或安装了 C# 扩展的 VS Code
+- 拥有 Microsoft Foundry 项目和支持 Responses 的模型部署的 Azure 订阅
+- Azure CLI — 使用 <code>az login</code> 登录</p>
+<p><strong>必需的依赖项：</strong></p>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;Azure.AI.Projects&quot; Version=&quot;3.0.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Azure.Identity&quot; Version=&quot;1.21.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Extensions.AI.OpenAI&quot; Version=&quot;10.11.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Agents.AI&quot; Version=&quot;1.28.0&quot; /&gt;
+&lt;PackageReference Include=&quot;DotNetEnv&quot; Version=&quot;3.2.0&quot; /&gt;
+</code></pre>
+<p><strong>环境配置（.env 文件）：</strong></p>
+<pre><code class="language-env">AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+</code></pre>
+<h2 id="_3">运行代码</h2>
+<p>本课程包含一个 .NET 单文件应用实现。运行方法如下：</p>
+<pre><code class="language-bash"># Make the file executable (Linux/macOS)
+chmod +x 07-dotnet-agent-framework.cs
+
+# Run the application
+./07-dotnet-agent-framework.cs
+</code></pre>
+<p>或使用 dotnet run 命令：</p>
+<pre><code class="language-bash">dotnet run 07-dotnet-agent-framework.cs
+</code></pre>
+<h2 id="_4">代码实现</h2>
+<p>完整实现位于 <code>07-dotnet-agent-framework.cs</code>，其中演示了：</p>
+<ul>
+<li>使用 DotNetEnv 加载环境配置</li>
+<li>配置 Microsoft Foundry 客户端，并使用 <code>GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()</code> 创建 AI 代理</li>
+<li>使用 JSON 序列化定义结构化数据模型（Plan 和 TravelPlan）</li>
+<li>使用 JSON 架构创建具有结构化输出的 AI 代理</li>
+<li>使用类型安全的响应执行规划请求</li>
+</ul>
+<h2 id="_5">核心概念</h2>
+<h3 id="_6">使用类型安全模型进行结构化规划</h3>
+<p>代理使用 C# 类来定义规划输出的结构：</p>
+<pre><code class="language-csharp">public class Plan
+{
+    [JsonPropertyName(&quot;assigned_agent&quot;)]
+    public string? Assigned_agent { get; set; }
+
+    [JsonPropertyName(&quot;task_details&quot;)]
+    public string? Task_details { get; set; }
+}
+
+public class TravelPlan
+{
+    [JsonPropertyName(&quot;main_task&quot;)]
+    public string? Main_task { get; set; }
+
+    [JsonPropertyName(&quot;subtasks&quot;)]
+    public IList&lt;Plan&gt; Subtasks { get; set; }
+}
+</code></pre>
+<h3 id="json">用于结构化输出的 JSON 架构</h3>
+<p>代理经过配置，可返回符合 TravelPlan 架构的响应：</p>
+<pre><code class="language-csharp">ChatClientAgentOptions agentOptions = new()
+{
+    Name = AGENT_NAME,
+    ChatOptions = new()
+    {
+        Instructions = AGENT_INSTRUCTIONS,
+        ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
+            schemaName: &quot;TravelPlan&quot;,
+            schemaDescription: &quot;Travel Plan with main_task and subtasks&quot;)
+    }
+};
+</code></pre>
+<h3 id="_7">规划代理指令</h3>
+<p>规划器通过 <code>ChatOptions.Instructions</code> 接收路由指令，并据此将子任务分配给下方列出的代理。</p>
+<ul>
+<li>FlightBooking：用于预订航班并提供航班信息</li>
+<li>HotelBooking：用于预订酒店并提供酒店信息</li>
+<li>CarRental：用于租车并提供租车信息</li>
+<li>ActivitiesBooking：用于预订活动并提供活动信息</li>
+<li>DestinationInfo：用于提供目的地信息</li>
+<li>DefaultAgent：用于处理一般请求</li>
+</ul>
+<h2 id="_8">预期输出</h2>
+<p>使用旅行规划请求运行代理时，它会分析请求并生成结构化计划，将任务恰当地分配给专业代理，并以符合 TravelPlan 架构的 JSON 格式呈现。</p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

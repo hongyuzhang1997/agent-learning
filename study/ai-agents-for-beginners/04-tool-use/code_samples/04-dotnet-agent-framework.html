@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>🛠️ Advanced Tool Use with Microsoft Foundry (Responses API) (.NET)</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="advanced-tool-use-with-microsoft-foundry-responses-api-net">🛠️ Advanced Tool Use with Microsoft Foundry (Responses API) (.NET)</h1>
+<h2 id="learning-objectives">📋 Learning Objectives</h2>
+<p>This notebook demonstrates enterprise-grade tool integration patterns using the Microsoft Agent Framework in .NET with Microsoft Foundry (Responses API). You'll learn to build sophisticated agents with multiple specialized tools, leveraging C#'s strong typing and .NET's enterprise features.</p>
+<h3 id="advanced-tool-capabilities-youll-master">Advanced Tool Capabilities You'll Master</h3>
+<ul>
+<li>🔧 <strong>Multi-Tool Architecture</strong>: Building agents with multiple specialized capabilities</li>
+<li>🎯 <strong>Type-Safe Tool Execution</strong>: Leveraging C#'s compile-time validation</li>
+<li>📊 <strong>Enterprise Tool Patterns</strong>: Production-ready tool design and error handling</li>
+<li>🔗 <strong>Tool Composition</strong>: Combining tools for complex business workflows</li>
+</ul>
+<h2 id="net-tool-architecture-benefits">🎯 .NET Tool Architecture Benefits</h2>
+<h3 id="enterprise-tool-features">Enterprise Tool Features</h3>
+<ul>
+<li><strong>Compile-Time Validation</strong>: Strong typing ensures tool parameter correctness</li>
+<li><strong>Dependency Injection</strong>: IoC container integration for tool management</li>
+<li><strong>Async/Await Patterns</strong>: Non-blocking tool execution with proper resource management</li>
+<li><strong>Structured Logging</strong>: Built-in logging integration for tool execution monitoring</li>
+</ul>
+<h3 id="production-ready-patterns">Production-Ready Patterns</h3>
+<ul>
+<li><strong>Exception Handling</strong>: Comprehensive error management with typed exceptions</li>
+<li><strong>Resource Management</strong>: Proper disposal patterns and memory management</li>
+<li><strong>Performance Monitoring</strong>: Built-in metrics and performance counters</li>
+<li><strong>Configuration Management</strong>: Type-safe configuration with validation</li>
+</ul>
+<h2 id="technical-architecture">🔧 Technical Architecture</h2>
+<h3 id="core-net-tool-components">Core .NET Tool Components</h3>
+<ul>
+<li><strong>Microsoft.Extensions.AI</strong>: Unified tool abstraction layer</li>
+<li><strong>Microsoft.Agents.AI</strong>: Enterprise-grade tool orchestration</li>
+<li><strong>Microsoft Foundry (Responses API)</strong>: High-performance API client with connection pooling</li>
+</ul>
+<h3 id="tool-execution-pipeline">Tool Execution Pipeline</h3>
+<pre><code class="language-mermaid">graph LR
+    A[User Request] --&gt; B[Agent Analysis]
+    B --&gt; C[Tool Selection]
+    C --&gt; D[Type Validation]
+    B --&gt; E[Parameter Binding]
+    E --&gt; F[Tool Execution]
+    C --&gt; F
+    F --&gt; G[Result Processing]
+    D --&gt; G
+    G --&gt; H[Response]
+</code></pre>
+<h2 id="tool-categories-patterns">🛠️ Tool Categories &amp; Patterns</h2>
+<h3 id="1-data-processing-tools">1. <strong>Data Processing Tools</strong></h3>
+<ul>
+<li><strong>Input Validation</strong>: Strong typing with data annotations</li>
+<li><strong>Transform Operations</strong>: Type-safe data conversion and formatting</li>
+<li><strong>Business Logic</strong>: Domain-specific calculation and analysis tools</li>
+<li><strong>Output Formatting</strong>: Structured response generation</li>
+</ul>
+<h3 id="2-integration-tools">2. <strong>Integration Tools</strong></h3>
+<ul>
+<li><strong>API Connectors</strong>: RESTful service integration with HttpClient</li>
+<li><strong>Database Tools</strong>: Entity Framework integration for data access</li>
+<li><strong>File Operations</strong>: Secure file system operations with validation</li>
+<li><strong>External Services</strong>: Third-party service integration patterns</li>
+</ul>
+<h3 id="3-utility-tools">3. <strong>Utility Tools</strong></h3>
+<ul>
+<li><strong>Text Processing</strong>: String manipulation and formatting utilities</li>
+<li><strong>Date/Time Operations</strong>: Culture-aware date/time calculations</li>
+<li><strong>Mathematical Tools</strong>: Precision calculations and statistical operations</li>
+<li><strong>Validation Tools</strong>: Business rule validation and data verification</li>
+</ul>
+<p>Ready to build enterprise-grade agents with powerful, type-safe tool capabilities in .NET? Let's architect some professional-grade solutions! 🏢⚡</p>
+<h2 id="getting-started">🚀 Getting Started</h2>
+<p>The agents in this sample run in process. They call the project Responses API for model inference; they are not registered agent versions in Foundry. The pinned SDK packages mark some Responses and tool types experimental; the examples opt in to those diagnostics explicitly.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> or higher</li>
+<li>An <a href="https://azure.microsoft.com/free/">Azure subscription</a> with a Microsoft Foundry project and a Responses-capable model deployment</li>
+<li>The <a href="https://learn.microsoft.com/cli/azure/install-azure-cli">Azure CLI</a> — sign in with <code>az login</code></li>
+</ul>
+<h3 id="required-environment-variables">Required Environment Variables</h3>
+<pre><code class="language-bash"># zsh/bash
+export AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+export AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+# Then sign in so AzureCliCredential can get a token
+az login
+</code></pre>
+<pre><code class="language-powershell"># PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = &quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = &quot;&lt;deployment&gt;&quot;
+# Then sign in so AzureCliCredential can get a token
+az login
+</code></pre>
+<h3 id="sample-code">Sample Code</h3>
+<p>To run the code example,</p>
+<pre><code class="language-bash"># zsh/bash
+chmod +x ./04-dotnet-agent-framework.cs
+./04-dotnet-agent-framework.cs
+</code></pre>
+<p>Or using the dotnet CLI:</p>
+<pre><code class="language-bash">dotnet run ./04-dotnet-agent-framework.cs
+</code></pre>
+<p>See <a href="./04-dotnet-agent-framework.cs"><code>04-dotnet-agent-framework.cs</code></a> for the complete code.</p>
+</article>
+</body>
+</html>

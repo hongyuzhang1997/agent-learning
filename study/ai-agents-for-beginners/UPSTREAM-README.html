@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>AI Agents for Beginners - A Course</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="ai-agents-for-beginners-a-course">AI Agents for Beginners - A Course</h1>
+<p><img alt="AI Agents for Beginners" src="./images/repo-thumbnailv3.png"></p>
+<h2 id="a-course-teaching-everything-you-need-to-know-to-start-building-ai-agents">A course teaching everything you need to know to start building AI Agents</h2>
+<p><a href="https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst"><img alt="GitHub license" src="https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub contributors" src="https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub issues" src="https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub pull-requests" src="https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg"></a>
+<a href="http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square"></a></p>
+<h3 id="multi-language-support">🌐 Multi-Language Support</h3>
+<h4 id="translations-maintained-with-co-op-translator">Translations maintained with <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a></h4>
+<!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
+<p><a href="./translations/ar/README.md">Arabic</a> | <a href="./translations/bn/README.md">Bengali</a> | <a href="./translations/bg/README.md">Bulgarian</a> | <a href="./translations/my/README.md">Burmese (Myanmar)</a> | <a href="translations/zh-CN/README.html">Chinese (Simplified)</a> | <a href="./translations/zh-HK/README.md">Chinese (Traditional, Hong Kong)</a> | <a href="./translations/zh-MO/README.md">Chinese (Traditional, Macau)</a> | <a href="./translations/zh-TW/README.md">Chinese (Traditional, Taiwan)</a> | <a href="./translations/hr/README.md">Croatian</a> | <a href="./translations/cs/README.md">Czech</a> | <a href="./translations/da/README.md">Danish</a> | <a href="./translations/nl/README.md">Dutch</a> | <a href="./translations/et/README.md">Estonian</a> | <a href="./translations/fi/README.md">Finnish</a> | <a href="./translations/fr/README.md">French</a> | <a href="./translations/de/README.md">German</a> | <a href="./translations/el/README.md">Greek</a> | <a href="./translations/he/README.md">Hebrew</a> | <a href="./translations/hi/README.md">Hindi</a> | <a href="./translations/hu/README.md">Hungarian</a> | <a href="./translations/id/README.md">Indonesian</a> | <a href="./translations/it/README.md">Italian</a> | <a href="./translations/ja/README.md">Japanese</a> | <a href="./translations/kn/README.md">Kannada</a> | <a href="./translations/km/README.md">Khmer</a> | <a href="./translations/ko/README.md">Korean</a> | <a href="./translations/lt/README.md">Lithuanian</a> | <a href="./translations/ms/README.md">Malay</a> | <a href="./translations/ml/README.md">Malayalam</a> | <a href="./translations/mr/README.md">Marathi</a> | <a href="./translations/ne/README.md">Nepali</a> | <a href="./translations/pcm/README.md">Nigerian Pidgin</a> | <a href="./translations/no/README.md">Norwegian</a> | <a href="./translations/fa/README.md">Persian (Farsi)</a> | <a href="./translations/pl/README.md">Polish</a> | <a href="./translations/pt-BR/README.md">Portuguese (Brazil)</a> | <a href="./translations/pt-PT/README.md">Portuguese (Portugal)</a> | <a href="./translations/pa/README.md">Punjabi (Gurmukhi)</a> | <a href="./translations/ro/README.md">Romanian</a> | <a href="./translations/ru/README.md">Russian</a> | <a href="./translations/sr/README.md">Serbian (Cyrillic)</a> | <a href="./translations/sk/README.md">Slovak</a> | <a href="./translations/sl/README.md">Slovenian</a> | <a href="./translations/es/README.md">Spanish</a> | <a href="./translations/sw/README.md">Swahili</a> | <a href="./translations/sv/README.md">Swedish</a> | <a href="./translations/tl/README.md">Tagalog (Filipino)</a> | <a href="./translations/ta/README.md">Tamil</a> | <a href="./translations/te/README.md">Telugu</a> | <a href="./translations/th/README.md">Thai</a> | <a href="./translations/tr/README.md">Turkish</a> | <a href="./translations/uk/README.md">Ukrainian</a> | <a href="./translations/ur/README.md">Urdu</a> | <a href="./translations/vi/README.md">Vietnamese</a></p>
+<blockquote>
+<p><strong>Prefer to Clone Locally?</strong></p>
+<p>This repository includes 50+ language translations which significantly increases the download size. To clone without translations, use sparse checkout:</p>
+<p><strong>Bash / macOS / Linux:</strong>
+<code>bash
+git clone --filter=blob:none --sparse https://github.com/microsoft/ai-agents-for-beginners.git
+cd ai-agents-for-beginners
+git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'</code></p>
+<p><strong>CMD (Windows):</strong>
+<code>cmd
+git clone --filter=blob:none --sparse https://github.com/microsoft/ai-agents-for-beginners.git
+cd ai-agents-for-beginners
+git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"</code></p>
+<p>This gives you everything you need to complete the course with a much faster download.</p>
+</blockquote>
+<!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
+
+<p><strong>For additional language options, see <a href="https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md">Co-op Translator's supported languages</a>.</strong></p>
+<p><a href="https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub watchers" src="https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&amp;label=Watch"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub forks" src="https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&amp;label=Fork"></a>
+<a href="https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst"><img alt="GitHub stars" src="https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&amp;label=Star"></a></p>
+<p><a href="https://discord.com/invite/ATgtXmAS5D"><img alt="Microsoft Foundry Discord" src="https://dcbadge.limes.pink/api/server/ATgtXmAS5D"></a></p>
+<h2 id="getting-started">🌱 Getting Started</h2>
+<p>This course has lessons covering the fundamentals of building AI Agents. Each lesson covers its own topic so start wherever you like!</p>
+<p>There is multi-language support for this course. Go to our <a href="#-multi-language-support">available languages here</a>. </p>
+<p>If you would like a suggested learning path and lesson-by-lesson review prompts, see the <a href="STUDY_GUIDE.html">Study Guide</a>.</p>
+<p>If this is your first time building with Generative AI models, check out our <a href="https://aka.ms/genai-beginners">Generative AI For Beginners</a> course, which includes 21 lessons on building with GenAI.</p>
+<p>Don't forget to <a href="https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst">star (🌟) this repo</a> and <a href="https://github.com/microsoft/ai-agents-for-beginners/fork">fork this repo</a> to run the code.</p>
+<h3 id="meet-other-learners-get-your-questions-answered">Meet Other Learners, Get Your Questions Answered</h3>
+<p>If you get stuck or have any questions about building AI Agents, join our dedicated Discord Channel in the <a href="https://aka.ms/ai-agents/discord">Microsoft Foundry Discord</a>.</p>
+<h3 id="what-you-need">What You Need</h3>
+<p>Each lesson in this course includes code examples, which can be found in the code_samples folder. You can <a href="https://github.com/microsoft/ai-agents-for-beginners/fork">fork this repo</a> to create your own copy.  </p>
+<p>The main Python notebooks run Microsoft Agent Framework agents in your Jupyter kernel and call the Responses API on a Microsoft Foundry project. Running a notebook does not deploy an agent. Later lessons cover managed prompt agents and deploying your own code as a hosted agent.</p>
+<ul>
+<li><a href="https://aka.ms/ai-agents-beginners/ai-foundry">Microsoft Foundry</a> — an Azure subscription is required for the cloud examples. A personal Microsoft account can be used; a work or school account and a new tenant are not required. See <a href="./00-course-setup/README.md">Course Setup</a> for sign-in and project access.</li>
+</ul>
+<p>This course uses the following AI Agent frameworks and services from Microsoft:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/agent-framework/overview/">Microsoft Agent Framework (MAF)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview">Microsoft Foundry Agent Service</a></li>
+</ul>
+<p>Some code samples also support alternative OpenAI-compatible providers such as <a href="https://platform.minimaxi.com/">MiniMax</a>, which offers large-context models (up to 204K tokens). See the <a href="./00-course-setup/README.md">Course Setup</a> for configuration details.</p>
+<p>For more information on running the code for this course, go to the <a href="./00-course-setup/README.md">Course Setup</a>.</p>
+<h2 id="want-to-help">🙏 Want to help?</h2>
+<p>Do you have suggestions or found spelling or code errors? <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst">Raise an issue</a> or <a href="https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst">Create a pull request</a></p>
+<h2 id="each-lesson-includes">📂 Each lesson includes</h2>
+<ul>
+<li>A written lesson in its README, with a video where available</li>
+<li>Python and/or .NET code samples; most cloud Python examples use Microsoft Agent Framework with Microsoft Foundry</li>
+<li>Links to extra resources to continue your learning</li>
+</ul>
+<h2 id="lessons">🗃️ Lessons</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Lesson</strong></th>
+<th><strong>Text &amp; Code</strong></th>
+<th><strong>Video</strong></th>
+<th><strong>Extra Learning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intro to AI Agents and Agent Use Cases</td>
+<td><a href="./01-intro-to-ai-agents/README.md">Link</a></td>
+<td><a href="https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Exploring AI Agentic Frameworks</td>
+<td><a href="02-explore-agentic-frameworks/README.html">Link</a></td>
+<td><a href="https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Understanding AI Agentic Design Patterns</td>
+<td><a href="./03-agentic-design-patterns/README.md">Link</a></td>
+<td><a href="https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Tool Use Design Pattern</td>
+<td><a href="04-tool-use/README.html">Link</a></td>
+<td><a href="https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Agentic RAG</td>
+<td><a href="05-agentic-rag/README.html">Link</a></td>
+<td><a href="https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Building Trustworthy AI Agents</td>
+<td><a href="./06-building-trustworthy-agents/README.md">Link</a></td>
+<td><a href="https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Planning Design Pattern</td>
+<td><a href="07-planning-design/README.html">Link</a></td>
+<td><a href="https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Multi-Agent Design Pattern</td>
+<td><a href="08-multi-agent/README.html">Link</a></td>
+<td><a href="https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Metacognition Design Pattern</td>
+<td><a href="./09-metacognition/README.md">Link</a></td>
+<td><a href="https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>AI Agents in Production</td>
+<td><a href="10-ai-agents-production/README.html">Link</a></td>
+<td><a href="https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Using Agentic Protocols (MCP, A2A and NLWeb)</td>
+<td><a href="11-agentic-protocols/README.html">Link</a></td>
+<td><a href="https://youtu.be/X-Dh9R3Opn8">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Context Engineering for AI Agents</td>
+<td><a href="12-context-engineering/README.html">Link</a></td>
+<td><a href="https://youtu.be/F5zqRV7gEag">Video</a></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+<tr>
+<td>Managing Agentic Memory</td>
+<td><a href="13-agent-memory/README.html">Link</a></td>
+<td><a href="https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx">Video</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Exploring Microsoft Agent Framework</td>
+<td><a href="./14-microsoft-agent-framework/README.md">Link</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Building Computer Use Agents (CUA)</td>
+<td><a href="./15-browser-use/README.md">Link</a></td>
+<td></td>
+<td><a href="https://docs.browser-use.com/examples/templates/playwright-integration">Link</a></td>
+</tr>
+<tr>
+<td>Deploying Scalable Agents</td>
+<td><a href="./16-deploying-scalable-agents/README.md">Link</a></td>
+<td></td>
+<td><a href="https://learn.microsoft.com/azure/foundry/agents/overview">Link</a></td>
+</tr>
+<tr>
+<td>Creating Local AI Agents</td>
+<td><a href="./17-creating-local-ai-agents/README.md">Link</a></td>
+<td></td>
+<td><a href="https://learn.microsoft.com/azure/foundry-local/get-started">Link</a></td>
+</tr>
+<tr>
+<td>Securing AI Agents</td>
+<td><a href="18-securing-ai-agents/README.html">Link</a></td>
+<td></td>
+<td><a href="https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst">Link</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="other-courses">🎒 Other Courses</h2>
+<p>Our team produces other courses! Check out:</p>
+<!-- CO-OP TRANSLATOR OTHER COURSES START -->
+<h3 id="langchain">LangChain</h3>
+<p><a href="https://aka.ms/langchain4j-for-beginners"><img alt="LangChain4j for Beginners" src="https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&amp;&amp;labelColor=E5E7EB&amp;color=0553D6"></a>
+<a href="https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin"><img alt="LangChain.js for Beginners" src="https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=0553D6"></a>
+<a href="https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin"><img alt="LangChain for Beginners" src="https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=0553D6"></a></p>
+<hr>
+<h3 id="azure-edge-mcp-agents">Azure / Edge / MCP / Agents</h3>
+<p><a href="https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="AZD for Beginners" src="https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=0078D4"></a>
+<a href="https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="Edge AI for Beginners" src="https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=00B8E4"></a>
+<a href="https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="MCP for Beginners" src="https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=009688"></a>
+<a href="https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="AI Agents for Beginners" src="https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=00C49A"></a></p>
+<hr>
+<h3 id="generative-ai-series">Generative AI Series</h3>
+<p><a href="https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="Generative AI for Beginners" src="https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=8B5CF6"></a>
+<a href="https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst"><img alt="Generative AI (.NET)" src="https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=9333EA"></a>
+<a href="https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst"><img alt="Generative AI (Java)" src="https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=C084FC"></a>
+<a href="https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst"><img alt="Generative AI (JavaScript)" src="https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=E879F9"></a></p>
+<hr>
+<h3 id="core-learning">Core Learning</h3>
+<p><a href="https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst"><img alt="ML for Beginners" src="https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=22C55E"></a>
+<a href="https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst"><img alt="Data Science for Beginners" src="https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=84CC16"></a>
+<a href="https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst"><img alt="AI for Beginners" src="https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=A3E635"></a>
+<a href="https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung"><img alt="Cybersecurity for Beginners" src="https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=F97316"></a>
+<a href="https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst"><img alt="Web Dev for Beginners" src="https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=EC4899"></a>
+<a href="https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst"><img alt="IoT for Beginners" src="https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=14B8A6"></a>
+<a href="https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst"><img alt="XR Development for Beginners" src="https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=38BDF8"></a></p>
+<hr>
+<h3 id="copilot-series">Copilot Series</h3>
+<p><a href="https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst"><img alt="Copilot for AI Paired Programming" src="https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=FACC15"></a>
+<a href="https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst"><img alt="Copilot for C#/.NET" src="https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=FBBF24"></a>
+<a href="https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst"><img alt="Copilot Adventure" src="https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&amp;labelColor=E5E7EB&amp;color=FDE68A"></a></p>
+<!-- CO-OP TRANSLATOR OTHER COURSES END -->
+
+<h2 id="community-thanks">🌟 Community Thanks</h2>
+<p>Thanks to <a href="https://www.linkedin.com/in/shivam2003/">Shivam Goyal</a> for contributing important code samples demonstrating Agentic RAG. </p>
+<h2 id="contributing">Contributing</h2>
+<p>This project welcomes contributions and suggestions.  Most contributions require you to agree to a
+Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us
+the rights to use your contribution. For details, visit <a href="https://cla.opensource.microsoft.com">https://cla.opensource.microsoft.com</a>.</p>
+<p>When you submit a pull request, a CLA bot will automatically determine whether you need to provide
+a CLA and decorate the PR appropriately (e.g., status check, comment). Simply follow the instructions
+provided by the bot. You will only need to do this once across all repos using our CLA.</p>
+<p>This project has adopted the <a href="https://opensource.microsoft.com/codeofconduct/">Microsoft Open Source Code of Conduct</a>.
+For more information see the <a href="https://opensource.microsoft.com/codeofconduct/faq/">Code of Conduct FAQ</a> or
+contact <a href="mailto:opencode@microsoft.com">opencode@microsoft.com</a> with any additional questions or comments.</p>
+<h2 id="trademarks">Trademarks</h2>
+<p>This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft
+trademarks or logos is subject to and must follow
+<a href="https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general">Microsoft's Trademark &amp; Brand Guidelines</a>.
+Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship.
+Any use of third-party trademarks or logos is subject to those third-parties' policies.</p>
+<h2 id="getting-help">Getting Help</h2>
+<p>If you get stuck or have any questions about building AI apps, join:</p>
+<p><a href="https://aka.ms/foundry/discord"><img alt="Microsoft Foundry Discord" src="https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&amp;logo=discord&amp;color=5865f2&amp;logoColor=fff"></a></p>
+<p>If you have product feedback or errors while building visit:</p>
+<p><a href="https://aka.ms/foundry/forum"><img alt="Microsoft Foundry Developer Forum" src="https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&amp;logo=github&amp;color=000000&amp;logoColor=fff"></a></p>
+</article>
+</body>
+</html>

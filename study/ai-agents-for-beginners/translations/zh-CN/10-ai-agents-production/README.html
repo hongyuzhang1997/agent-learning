@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>生产环境中的 AI 智能体：可观测性与评估</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="ai">生产环境中的 AI 智能体：可观测性与评估</h1>
+<p><a href="https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9"><img alt="生产环境中的 AI 智能体" src="../../../translated_images/zh-CN/lesson-10-thumbnail.2b79a30773db093e.webp"></a></p>
+<p>随着 AI 智能体从实验性原型走向实际应用，理解其行为、监控其性能并系统地评估其输出的能力变得越来越重要。</p>
+<h2 id="_1">学习目标</h2>
+<p>完成本课后，你将了解如何/理解：
+- 智能体可观测性与评估的核心概念
+- 提高智能体性能、降低成本并提升效果的技术
+- 如何系统地评估 AI 智能体，以及评估哪些方面
+- 如何在生产环境中部署 AI 智能体时控制成本
+- 如何为使用 Microsoft Agent Framework 构建的智能体添加监控</p>
+<p>本课旨在帮助你掌握相关知识，将“黑盒”智能体转变为透明、易管理且可靠的系统。</p>
+<p><em><strong>注意:</strong> 部署安全、可信赖的 AI 智能体非常重要。请参阅 <a href="../06-building-trustworthy-agents/README.html">构建可信赖的 AI 智能体</a> 课程.</em></p>
+<h2 id="_2">跟踪记录与跨度</h2>
+<p>可观测性工具，例如 <a href="https://langfuse.com/">Langfuse</a> 或 <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry">Microsoft Foundry</a> 通常会将智能体的运行表示为跟踪记录和跨度。</p>
+<ul>
+<li><strong>跟踪记录</strong> 表示从开始到结束的一项完整智能体任务 (例如处理用户查询).</li>
+<li><strong>跨度</strong> 是跟踪记录中的独立步骤 (例如调用语言模型或检索数据).</li>
+</ul>
+<p><img alt="Langfuse 中的跟踪树" src="https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png"></p>
+<!-- Image URL retained for illustration purposes -->
+
+<p>缺乏可观测性时，AI 智能体可能就像一个“黑盒”——其内部状态和推理过程不透明，因此很难诊断问题或优化性能。有了可观测性，智能体就成了“玻璃盒”，能够提供透明度，这对于建立信任并确保其按预期运行至关重要。 </p>
+<h2 id="_3">为什么可观测性在生产环境中至关重要</h2>
+<p>将 AI 智能体转移到生产环境会带来一系列新的挑战和要求。可观测性不再是“锦上添花”，而是一项关键能力：</p>
+<ul>
+<li><strong>调试和根本原因分析</strong>: 当智能体失败或生成意外输出时，可观测性工具会提供跟踪记录，帮助定位错误来源。这对于涉及多次 LLM 调用、工具交互和条件逻辑的复杂智能体尤为重要。</li>
+<li><strong>延迟和成本管理</strong>: AI 智能体通常依赖 LLM 和其他按令牌数或调用次数计费的外部 API。可观测性能够精确跟踪这些调用，帮助识别耗时过长或成本过高的操作。这使团队能够优化提示词、选择效率更高的模型或重新设计工作流，以管理运营成本并确保良好的用户体验。</li>
+<li><strong>信任、安全与合规</strong>: 在许多应用中，确保智能体的行为安全且合乎道德非常重要。可观测性能够提供智能体操作和决策的审计跟踪。这可用于检测和缓解提示词注入、生成有害内容或不当处理个人身份信息等问题 (PII)。例如，你可以查看跟踪记录，了解智能体为何给出某个回答或使用某个特定工具。</li>
+<li><strong>持续改进循环</strong>: 可观测性数据是迭代开发流程的基础。通过监控智能体在实际环境中的表现，团队可以找出需要改进的方面、收集用于微调模型的数据，并验证更改的影响。这会形成一个反馈循环：在线评估获得的生产环境洞见可用于指导离线实验和优化，从而逐步提升智能体的性能。</li>
+</ul>
+<h2 id="_4">需要跟踪的关键指标</h2>
+<p>为了监控并了解智能体的行为，应跟踪一系列指标和信号。具体指标可能因智能体的用途而异，但有些指标普遍重要。</p>
+<p>以下是可观测性工具监控的一些最常见指标：</p>
+<p><strong>延迟:</strong> 智能体响应有多快？等待时间过长会对用户体验产生负面影响。你应该通过跟踪智能体运行，测量任务和各个步骤的延迟。例如，如果智能体的所有模型调用总共耗时 20 秒，可以通过使用更快的模型或并行运行模型调用来加速。</p>
+<p><strong>成本:</strong> 每次智能体运行的费用是多少？AI 智能体依赖按令牌数计费的 LLM 调用或外部 API。频繁使用工具或多次调用提示词会迅速推高成本。例如，如果智能体为了略微提升质量而调用 LLM 五次，你就必须评估这笔成本是否合理，或者是否可以减少调用次数或使用更便宜的模型。实时监控还有助于发现意外的成本激增 (例如，导致 API 调用循环过多的错误).</p>
+<p><strong>请求错误:</strong> 智能体有多少请求失败？其中可能包括 API 错误或工具调用失败。为了让智能体在生产环境中更能抵御这些问题，你可以设置回退或重试机制。例如，如果 LLM 提供商 A 出现故障，就切换到 LLM 提供商 B 作为备用。</p>
+<p><strong>用户反馈:</strong> 收集用户的直接评价能够提供有价值的见解。这可以包括明确的评分 (👍赞/👎踩、⭐1-5 星) 或文字评论。持续的负面反馈应引起你的注意，因为这表明智能体未按预期运行。 </p>
+<p><strong>隐式用户反馈:</strong> 即使没有明确评分，用户行为也能提供间接反馈。这可能包括立即改写问题、重复查询或点击重试按钮。例如，如果你发现用户反复提出同一个问题，这表明智能体未按预期运行。</p>
+<p><strong>准确性:</strong> 智能体生成正确或符合预期输出的频率如何？准确性的定义各不相同 (例如，问题解决的正确性、信息检索的准确性、用户满意度)。第一步是定义智能体成功的标准。你可以通过自动检查、评估分数或任务完成标签来跟踪准确性。例如，将跟踪记录标记为“成功”或“失败”。 </p>
+<p><strong>自动评估指标:</strong> 你还可以设置自动评估。例如，你可以使用 LLM 对智能体的输出评分，例如判断其是否有帮助、准确等。此外，还有多个开源库可以帮助你评估智能体的不同方面。例如， <a href="https://docs.ragas.io/">RAGAS</a> 可用于 RAG 智能体，而 <a href="https://github.com/protectai/llm-guard">LLM Guard</a> 可用于检测有害语言或提示词注入。 </p>
+<p>在实践中，结合使用这些指标最能全面反映 AI 智能体的健康状况。在本章的 <a href="./code_samples/10-expense_claim-demo.ipynb">示例笔记本</a>中，我们会通过实际示例展示这些指标的表现；但首先，我们来了解典型评估工作流的样子。</p>
+<h2 id="_5">为智能体添加监控</h2>
+<p>要收集跟踪数据，你需要为代码添加监控。目标是在智能体代码中添加监控，使其发出跟踪记录和指标，以便可观测性平台捕获、处理和可视化这些数据。</p>
+<p><strong>OpenTelemetry (OTel):</strong> <a href="https://opentelemetry.io/">OpenTelemetry</a> 已成为 LLM 可观测性的行业标准。它提供一组 API、SDK 和工具，用于生成、收集和导出遥测数据。 </p>
+<p>许多监控库会封装现有的智能体框架，让你能够轻松地将 OpenTelemetry 跨度导出到可观测性工具。Microsoft Agent Framework 原生集成了 OpenTelemetry。下面是为 MAF 智能体添加监控的示例：</p>
+<pre><code class="language-python">from agent_framework.observability import get_tracer, get_meter
+
+tracer = get_tracer()
+meter = get_meter()
+
+with tracer.start_as_current_span(&quot;agent_run&quot;):
+    # Agent execution is traced automatically
+    pass
+</code></pre>
+<p>本章的 <a href="./code_samples/10-expense_claim-demo.ipynb">示例笔记本</a> 将演示如何为 MAF 智能体添加监控。</p>
+<p><strong>手动创建跨度:</strong> 虽然监控库提供了良好的基础，但在许多情况下，我们还需要更详细或自定义的信息。你可以手动创建跨度，以添加自定义应用逻辑。更重要的是，你可以使用自定义属性丰富自动或手动创建的跨度 (也称为标签或元数据)。这些属性可以包括特定于业务的数据、中间计算结果，或任何有助于调试或分析的上下文，例如 <code>user_id</code>, <code>session_id</code>，或 <code>model_version</code>.</p>
+<p>使用 <a href="https://langfuse.com/docs/sdk/python/sdk-v3">Langfuse Python SDK</a>: </p>
+<pre><code class="language-python">from langfuse import get_client
+
+langfuse = get_client()
+
+span = langfuse.start_span(name=&quot;my-span&quot;)
+
+span.end()
+</code></pre>
+<h2 id="_6">智能体评估</h2>
+<p>可观测性为我们提供指标，而评估则是分析这些数据 (并进行测试) 以确定 AI 智能体的表现如何，以及如何改进。换句话说，获得这些跟踪记录和指标后，你该如何利用它们来评判智能体并做出决策？ </p>
+<p>定期评估很重要，因为 AI 智能体通常具有非确定性，而且可能会发生变化 (例如，通过更新或模型行为漂移) ——如果不进行评估，你就无法知道“智能智能体”是否真正做好了工作，或者性能是否退步。</p>
+<p>AI 智能体的评估分为两类： <strong>在线评估</strong> 和 <strong>离线评估</strong>. 两者都很有价值，并且能够互为补充。我们通常从离线评估开始，因为这是部署任何智能体之前的最低必要步骤。</p>
+<h3 id="_7">离线评估</h3>
+<p><img alt="Langfuse 中的数据集条目" src="https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png"></p>
+<p>这指的是在受控环境中评估智能体，通常使用测试数据集，而不是实时用户查询。你可以使用经过整理的数据集，其中包含预期输出或正确行为，然后在这些数据上运行智能体。 </p>
+<p>例如，如果你构建了一个数学应用题智能体，可能会准备一个包含 <a href="https://huggingface.co/datasets/openai/gsm8k">测试数据集</a> 的数据集，其中有 100 道答案已知的题目。离线评估通常在开发期间进行 (并且可以纳入 CI/CD 流水线) 以检查改进效果或防止性能退化。其优点是 <strong>可重复执行，而且由于拥有真实标注数据，因此能获得明确的准确性指标</strong>. 你也可以模拟用户查询，并将智能体的响应与理想答案进行比较，或者使用上文所述的自动化指标。 </p>
+<p>离线评估的主要挑战在于确保测试数据集全面且始终适用——智能体可能在固定测试集上表现良好，却在生产环境中遇到截然不同的查询。因此，你应该持续更新测试集，纳入新的边缘案例和反映真实场景的示例。结合使用少量“冒烟测试”案例和较大的评估集很有帮助：小型数据集用于快速检查，大型数据集用于衡量更全面的性能。</p>
+<h3 id="_8">在线评估</h3>
+<p><img alt="可观测性指标概览" src="https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png"></p>
+<p>这指的是在实时的真实环境中评估智能体，也就是在生产环境的实际使用过程中进行评估。在线评估包括监控智能体在真实用户交互中的表现，并持续分析结果。 </p>
+<p>例如，你可以跟踪实时流量中的成功率、用户满意度评分或其他指标。在线评估的优势在于，它 <strong>能够捕捉你在实验环境中可能预料不到的情况</strong> ——你可以观察模型随时间发生的漂移 (例如输入模式变化导致智能体效果下降) 并发现测试数据中未涵盖的意外查询或情况。它能真实地反映智能体在实际环境中的行为。 </p>
+<p>在线评估通常包括收集前文讨论的隐式和显式用户反馈，也可能会运行影子测试或 A/B 测试 (让新版本的智能体并行运行，以便与旧版本进行比较)。其挑战在于，难以为实时交互获取可靠的标签或评分——你可能需要依赖用户反馈或下游指标 (例如用户是否点击了结果). </p>
+<h3 id="_9">结合两种评估</h3>
+<p>在线评估和离线评估并不互斥，而是高度互补的。在线监控获得的见解 (例如智能体表现不佳的新类型用户查询) 可用于扩充和改进离线测试数据集。反过来，在离线测试中表现良好的智能体就可以更有把握地部署，并在线监控。 </p>
+<p>事实上，许多团队会采用这样的循环： </p>
+<p><em>离线评估 -&gt; 部署 -&gt; 在线监控 -&gt; 收集新的失败案例 -&gt; 添加到离线数据集 -&gt; 改进智能体 -&gt; 重复</em>.</p>
+<h2 id="_10">常见问题</h2>
+<p>将 AI 智能体部署到生产环境时，你可能会遇到各种挑战。以下是一些常见问题及其潜在解决方案：</p>
+<table>
+<thead>
+<tr>
+<th><strong>问题</strong></th>
+<th><strong>潜在解决方案</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 智能体执行任务的表现不稳定</td>
+<td>- 优化提供给 AI 智能体的提示词；明确说明目标。<br>- 找出将任务拆分为子任务并交由多个智能体处理是否有帮助。</td>
+</tr>
+<tr>
+<td>AI 智能体陷入持续循环</td>
+<td>- 确保终止条件明确，让智能体知道何时停止流程。<br>- 对于需要推理和规划的复杂任务，使用更大的、专门用于推理任务的模型。</td>
+</tr>
+<tr>
+<td>AI 智能体的工具调用效果不佳</td>
+<td>- 在智能体系统之外测试并验证工具的输出。<br>- 优化已定义的参数、提示词和工具名称。</td>
+</tr>
+<tr>
+<td>多智能体系统表现不稳定</td>
+<td>- 优化提供给每个智能体的提示词，确保其具体明确且彼此不同。<br>- 使用“路由”智能体或控制器智能体构建分层系统，以确定应该由哪个智能体处理任务。</td>
+</tr>
+</tbody>
+</table>
+<p>在具备可观测性的情况下，可以更有效地发现许多此类问题。我们前面讨论的跟踪记录和指标有助于准确定位智能体工作流中的问题，从而大幅提高调试和优化效率。</p>
+<h2 id="_11">成本管理</h2>
+<p>以下是一些管理 AI 智能体生产环境部署成本的策略：</p>
+<p><strong>使用更小的模型:</strong> 小型语言模型 (SLM) 在某些智能体应用场景中表现出色，并能大幅降低成本。如前所述，构建评估系统来确定并比较其与较大模型的性能，是了解 SLM 在你的用例中表现如何的最佳方式。可以考虑将 SLM 用于意图分类或参数提取等简单任务，同时将较大的模型用于复杂推理。</p>
+<p><strong>使用路由模型:</strong> 一种类似的策略是使用多种不同规模的模型。你可以使用 LLM/、SLM 或无服务器函数，根据请求的复杂程度将其路由到最合适的模型。这样既有助于降低成本，也能确保模型在相应任务上发挥出色。例如，将简单查询路由到更小、更快的模型，仅在复杂推理任务中使用成本较高的大型模型。</p>
+<p><strong>缓存响应:</strong> 识别常见请求和任务，并在它们进入智能体系统之前提供相应响应，是减少类似请求数量的好方法。你甚至可以使用更基础的 AI 模型，构建一个流程来判断请求与你缓存的请求有多相似。对于常见问题或常见工作流，这种策略可以大幅降低成本。</p>
+<h2 id="_12">来看看实际操作</h2>
+<p>要运行 <a href="./code_samples/10-python-agent-framework.ipynb">Foundry 评估笔记本</a>，请完成 <a href="../00-course-setup/README.html#verify-your-setup">课程设置</a>。其评估器使用相同的模型部署，无需外部遥测服务。</p>
+<p>在本节的 <a href="./code_samples/10-expense_claim-demo.ipynb">示例笔记本</a>中，我们将看到如何使用可观测性工具来监控和评估智能体。</p>
+<h3 id="ai_1">对生产环境中的 AI 智能体还有其他疑问？</h3>
+<p>加入 <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> 与其他学习者交流、参加答疑时间，并获得 AI 智能体相关问题的解答。</p>
+<h2 id="_13">准备好发布了吗？</h2>
+<p>现在，你已经了解如何通过跟踪记录、跨度和指标来观察智能体，也了解了如何对其进行离线和在线评估。这些理念会在后续课程中逐步深入，包括第 16 课：大规模部署。若想学习一门独立的端到端课程，了解如何将生产实践应用到一个智能体上，请参阅：</p>
+<p><strong><a href="https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production">从零到生产环境构建 AI 智能体</a></strong> 本课程围绕一个示例，按顺序逐步展开：一个 <strong>开发者入职引导智能体</strong>. 课程将带你了解该智能体的完整生命周期：</p>
+<ul>
+<li><strong>设计</strong>, ，然后 <strong>使用 Microsoft Agent Framework</strong> 进行构建。</li>
+<li><strong>在 Microsoft Foundry 中</strong> 进行评估，并应用本课介绍的离线和在线评估理念。</li>
+<li><strong>部署</strong> 为托管式智能体，并做好投入生产环境的准备：治理、记忆、基于 MCP 的工具箱，以及 A2A。</li>
+</ul>
+<p>本课程通过多节课介绍生产环境的相关概念，而《从零到生产环境》则围绕一个智能体，通过端到端的学习旅程将这些内容融会贯通。</p>
+<h2 id="_14">上一课</h2>
+<p><a href="../09-metacognition/README.html">元认知设计模式</a></p>
+<h2 id="_15">下一课</h2>
+<p><a href="../11-agentic-protocols/README.html">智能体协议</a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

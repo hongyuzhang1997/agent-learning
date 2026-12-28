@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Planning Design</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr"><img alt="Planning Design Pattern" src="./images/lesson-7-thumbnail.png"></a></p>
+<blockquote>
+<p><em>(Click the image above to view video of this lesson)</em></p>
+</blockquote>
+<h1 id="planning-design">Planning Design</h1>
+<h2 id="introduction">Introduction</h2>
+<p>This lesson will cover</p>
+<ul>
+<li>Defining a clear overall goal and breaking a complex task into manageable tasks.</li>
+<li>Leveraging structured output for more reliable and machine-readable responses.</li>
+<li>Applying an event-driven approach to handle dynamic tasks and unexpected inputs.</li>
+</ul>
+<h2 id="learning-goals">Learning Goals</h2>
+<p>After completing this lesson, you will have an understanding about:</p>
+<ul>
+<li>Identify and set an overall goal for an AI agent, ensuring it clearly knows what needs to be achieved.</li>
+<li>Decompose a complex task into manageable subtasks and organize them into a logical sequence.</li>
+<li>Equip agents with the right tools (e.g., search tools or data analytics tools), decide when and how they are used, and handle unexpected situations that arise.</li>
+<li>Evaluate subtask outcomes, measure performance, and iterate on actions to improve the final output.</li>
+</ul>
+<h2 id="defining-the-overall-goal-and-breaking-down-a-task">Defining the Overall Goal and Breaking Down a Task</h2>
+<p><img alt="Defining Goals and Tasks" src="./images/defining-goals-tasks.png"></p>
+<p>Most real-world tasks are too complex to tackle in a single step. An AI agent needs a concise objective to guide its planning and actions. For example, consider the goal:</p>
+<pre><code>"Generate a 3-day travel itinerary."
+</code></pre>
+<p>While it is simple to state, it still needs refinement. The clearer the goal, the better the agent (and any human collaborators) can focus on achieving the right outcome, such as creating a comprehensive itinerary with flight options, hotel recommendations, and activity suggestions.</p>
+<h3 id="task-decomposition">Task Decomposition</h3>
+<p>Large or intricate tasks become more manageable when split into smaller, goal-oriented subtasks.
+For the travel itinerary example, you could decompose the goal into:</p>
+<ul>
+<li>Flight Booking</li>
+<li>Hotel Booking</li>
+<li>Car Rental</li>
+<li>Personalization</li>
+</ul>
+<p>Each subtask can then be tackled by dedicated agents or processes. One agent might specialize in searching for the best flight deals, another focuses on hotel bookings, and so on. A coordinating or “downstream” agent can then compile these results into one cohesive itinerary to the end user.</p>
+<p>This modular approach also allows for incremental enhancements. For instance, you could add specialized agents for Food Recommendations or Local Activity Suggestions and refine the itinerary over time.</p>
+<h3 id="structured-output">Structured output</h3>
+<p>Large Language Models (LLMs) can generate structured output (e.g. JSON) that is easier for downstream agents or services to parse and process. This is especially useful in a multi-agent context, where we can action these tasks after the planning output is received.</p>
+<p>The following Python snippet demonstrates a simple planning agent decomposing a goal into subtasks and generating a structured plan:</p>
+<pre><code class="language-python">from pydantic import BaseModel
+from enum import Enum
+from typing import List, Optional, Union
+import json
+import os
+from typing import Optional
+from pprint import pprint
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+class AgentEnum(str, Enum):
+    FlightBooking = &quot;flight_booking&quot;
+    HotelBooking = &quot;hotel_booking&quot;
+    CarRental = &quot;car_rental&quot;
+    ActivitiesBooking = &quot;activities_booking&quot;
+    DestinationInfo = &quot;destination_info&quot;
+    DefaultAgent = &quot;default_agent&quot;
+    GroupChatManager = &quot;group_chat_manager&quot;
+
+# Travel SubTask Model
+class TravelSubTask(BaseModel):
+    task_details: str
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
+
+class TravelPlan(BaseModel):
+    main_task: str
+    subtasks: List[TravelSubTask]
+    is_greeting: bool
+
+provider = FoundryChatClient(
+    project_endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;],
+    model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+    credential=AzureCliCredential(),
+)
+
+# Define the user message
+system_prompt = &quot;&quot;&quot;You are a planner agent.
+    Your job is to decide which agents to run based on the user's request.
+    Provide your response in JSON format with the following structure:
+{'main_task': 'Plan a family trip from Singapore to Melbourne.',
+ 'subtasks': [{'assigned_agent': 'flight_booking',
+               'task_details': 'Book round-trip flights from Singapore to '
+                               'Melbourne.'}
+    Below are the available agents specialised in different tasks:
+    - FlightBooking: For booking flights and providing flight information
+    - HotelBooking: For booking hotels and providing hotel information
+    - CarRental: For booking cars and providing car rental information
+    - ActivitiesBooking: For booking activities and providing activity information
+    - DestinationInfo: For providing information about destinations
+    - DefaultAgent: For handling general requests&quot;&quot;&quot;
+
+user_message = &quot;Create a travel plan for a family of 2 kids from Singapore to Melbourne&quot;
+
+response = client.create_response(input=user_message, instructions=system_prompt)
+
+response_content = response.output_text
+pprint(json.loads(response_content))
+</code></pre>
+<h3 id="planning-agent-with-multi-agent-orchestration">Planning Agent with Multi-Agent Orchestration</h3>
+<p>In this example, a Semantic Router Agent receives a user request (e.g., "I need a hotel plan for my trip.").</p>
+<p>The planner then:</p>
+<ul>
+<li>Receives the Hotel Plan: The planner takes the user’s message and, based on a system prompt (including available agent details), generates a structured travel plan.</li>
+<li>Lists Agents and Their Tools: The agent registry holds a list of agents (e.g., for flight, hotel, car rental, and activities) along with the functions or tools they offer.</li>
+<li>Routes the Plan to the Respective Agents: Depending on the number of subtasks, the planner either sends the message directly to a dedicated agent (for single-task scenarios) or coordinates via a group chat manager for multi-agent collaboration.</li>
+<li>Summarizes the Outcome: Finally, the planner summarizes the generated plan for clarity.
+The following Python code sample illustrates these steps:</li>
+</ul>
+<pre><code class="language-python">
+from pydantic import BaseModel
+
+from enum import Enum
+from typing import List, Optional, Union
+
+class AgentEnum(str, Enum):
+    FlightBooking = &quot;flight_booking&quot;
+    HotelBooking = &quot;hotel_booking&quot;
+    CarRental = &quot;car_rental&quot;
+    ActivitiesBooking = &quot;activities_booking&quot;
+    DestinationInfo = &quot;destination_info&quot;
+    DefaultAgent = &quot;default_agent&quot;
+    GroupChatManager = &quot;group_chat_manager&quot;
+
+# Travel SubTask Model
+
+class TravelSubTask(BaseModel):
+    task_details: str
+    assigned_agent: AgentEnum # we want to assign the task to the agent
+
+class TravelPlan(BaseModel):
+    main_task: str
+    subtasks: List[TravelSubTask]
+    is_greeting: bool
+import json
+import os
+from typing import Optional
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+# Create the client
+
+provider = FoundryChatClient(
+    project_endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;],
+    model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+    credential=AzureCliCredential(),
+)
+
+from pprint import pprint
+
+# Define the user message
+
+system_prompt = &quot;&quot;&quot;You are a planner agent.
+    Your job is to decide which agents to run based on the user's request.
+    Below are the available agents specialized in different tasks:
+    - FlightBooking: For booking flights and providing flight information
+    - HotelBooking: For booking hotels and providing hotel information
+    - CarRental: For booking cars and providing car rental information
+    - ActivitiesBooking: For booking activities and providing activity information
+    - DestinationInfo: For providing information about destinations
+    - DefaultAgent: For handling general requests&quot;&quot;&quot;
+
+user_message = &quot;Create a travel plan for a family of 2 kids from Singapore to Melbourne&quot;
+
+response = client.create_response(input=user_message, instructions=system_prompt)
+
+response_content = response.output_text
+
+# Print the response content after loading it as JSON
+
+pprint(json.loads(response_content))
+</code></pre>
+<p>What follows is the output from the previous code and you can then use this structured output to route to <code>assigned_agent</code> and summarize the travel plan to the end user.</p>
+<pre><code class="language-json">{
+    &quot;is_greeting&quot;: &quot;False&quot;,
+    &quot;main_task&quot;: &quot;Plan a family trip from Singapore to Melbourne.&quot;,
+    &quot;subtasks&quot;: [
+        {
+            &quot;assigned_agent&quot;: &quot;flight_booking&quot;,
+            &quot;task_details&quot;: &quot;Book round-trip flights from Singapore to Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;hotel_booking&quot;,
+            &quot;task_details&quot;: &quot;Find family-friendly hotels in Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;car_rental&quot;,
+            &quot;task_details&quot;: &quot;Arrange a car rental suitable for a family of four in Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;activities_booking&quot;,
+            &quot;task_details&quot;: &quot;List family-friendly activities in Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;destination_info&quot;,
+            &quot;task_details&quot;: &quot;Provide information about Melbourne as a travel destination.&quot;
+        }
+    ]
+}
+</code></pre>
+<p>Complete the <a href="../00-course-setup/README.md#verify-your-setup">Foundry notebook setup</a>, then run the <a href="./code_samples/07-python-agent-framework.ipynb">planning notebook</a>. Its booking tools are simulated; no travel service credentials are needed.</p>
+<h3 id="iterative-planning">Iterative Planning</h3>
+<p>Some tasks require a back-and-forth or re-planning, where the outcome of one subtask influences the next. For example, if the agent discovers an unexpected data format while booking flights, it might need to adapt its strategy before moving on to hotel bookings.</p>
+<p>Additionally, user feedback (e.g. a human deciding they prefer an earlier flight) can trigger a partial re-plan. This dynamic, iterative approach ensures that the final solution aligns with real-world constraints and evolving user preferences.</p>
+<p>e.g sample code</p>
+<pre><code class="language-python">import os
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+#.. same as previous code and pass on the user history, current plan
+
+system_prompt = &quot;&quot;&quot;You are a planner agent to optimize the
+    Your job is to decide which agents to run based on the user's request.
+    Below are the available agents specialized in different tasks:
+    - FlightBooking: For booking flights and providing flight information
+    - HotelBooking: For booking hotels and providing hotel information
+    - CarRental: For booking cars and providing car rental information
+    - ActivitiesBooking: For booking activities and providing activity information
+    - DestinationInfo: For providing information about destinations
+    - DefaultAgent: For handling general requests&quot;&quot;&quot;
+
+user_message = &quot;Create a travel plan for a family of 2 kids from Singapore to Melbourne&quot;
+
+response = client.create_response(
+    input=user_message,
+    instructions=system_prompt,
+    context=f&quot;Previous travel plan - {TravelPlan}&quot;,
+)
+# .. re-plan and send the tasks to respective agents
+</code></pre>
+<p>For more comprehensive planning do checkout Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> for solving complex tasks.</p>
+<h2 id="summary">Summary</h2>
+<p>In this article we have looked at an example of how we can create a planner that can dynamically select the available agents defined. The output of the Planner decomposes the tasks and assigns the agents so they can be executed. It is assumed the agents have access to the functions/tools that are required to perform the task. In addition to the agents you can include other patterns like reflection, summarizer, and round robin chat to further customize.</p>
+<h2 id="additional-resources">Additional Resources</h2>
+<p>Magentic One - A Generalist multi-agent system for solving complex tasks and has achieved impressive results on multiple challenging agentic benchmarks. Reference: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. In this implementation the orchestrator creates task specific plans and delegates these tasks to the available agents. In addition to planning the orchestrator also employs a tracking mechanism to monitor the progress of the task and re-plans as required.</p>
+<h3 id="got-more-questions-about-the-planning-design-pattern">Got More Questions about the Planning Design Pattern?</h3>
+<p>Join the <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> to meet with other learners, attend office hours and get your AI Agents questions answered.</p>
+<h2 id="previous-lesson">Previous Lesson</h2>
+<p><a href="../06-building-trustworthy-agents/README.md">Building Trustworthy AI Agents</a></p>
+<h2 id="next-lesson">Next Lesson</h2>
+<p><a href="../08-multi-agent/README.html">Multi-Agent Design Pattern</a></p>
+</article>
+</body>
+</html>

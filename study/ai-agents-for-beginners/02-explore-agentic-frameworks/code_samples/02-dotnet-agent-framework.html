@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>🔍 Exploring Microsoft Agent Framework - Basic Agent (.NET)</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="exploring-microsoft-agent-framework-basic-agent-net">🔍 Exploring Microsoft Agent Framework - Basic Agent (.NET)</h1>
+<h2 id="learning-objectives">📋 Learning Objectives</h2>
+<p>This example explores the fundamental concepts of the Microsoft Agent Framework through a basic agent implementation in .NET. You'll learn core agentic patterns and understand how intelligent agents work under the hood using C# and the .NET ecosystem.</p>
+<h3 id="what-youll-discover">What You'll Discover</h3>
+<ul>
+<li>🏗️ <strong>Agent Architecture</strong>: Understanding the basic structure of AI agents in .NET</li>
+<li>🛠️ <strong>Tool Integration</strong>: How agents use external functions to extend capabilities  </li>
+<li>💬 <strong>Conversation Flow</strong>: Managing multi-turn conversations and context with session management</li>
+<li>🔧 <strong>Configuration Patterns</strong>: Best practices for agent setup and management in .NET</li>
+</ul>
+<h2 id="key-concepts-covered">🎯 Key Concepts Covered</h2>
+<h3 id="agentic-framework-principles">Agentic Framework Principles</h3>
+<ul>
+<li><strong>Autonomy</strong>: How agents make independent decisions using .NET AI abstractions</li>
+<li><strong>Reactivity</strong>: Responding to environmental changes and user inputs</li>
+<li><strong>Proactivity</strong>: Taking initiative based on goals and context</li>
+<li><strong>Social Ability</strong>: Interacting through natural language with agent sessions</li>
+</ul>
+<h3 id="technical-components">Technical Components</h3>
+<ul>
+<li><strong>AIAgent</strong>: Core agent orchestration and conversation management (.NET)</li>
+<li><strong>Tool Functions</strong>: Extending agent capabilities with C# methods and attributes</li>
+<li><strong>Microsoft Foundry Integration</strong>: Leveraging language models through the Microsoft Foundry Responses API</li>
+<li><strong>Secure Configuration</strong>: Environment-based endpoint management</li>
+</ul>
+<h2 id="technical-stack">🔧 Technical Stack</h2>
+<h3 id="core-technologies">Core Technologies</h3>
+<ul>
+<li>Microsoft Agent Framework (.NET)</li>
+<li>Microsoft Foundry (Responses API) integration</li>
+<li>Azure.AI.Projects client patterns</li>
+<li>Environment-based configuration from the process environment</li>
+</ul>
+<h3 id="agent-capabilities">Agent Capabilities</h3>
+<ul>
+<li>Natural language understanding and generation</li>
+<li>Function calling and tool usage with C# attributes</li>
+<li>Context-aware responses with conversation sessions</li>
+<li>Extensible architecture with dependency injection patterns</li>
+</ul>
+<h2 id="framework-comparison">📚 Framework Comparison</h2>
+<p>This example demonstrates the Microsoft Agent Framework approach compared to other agentic frameworks:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Microsoft Agent Framework</th>
+<th>Other Frameworks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Native Microsoft ecosystem</td>
+<td>Varied compatibility</td>
+</tr>
+<tr>
+<td><strong>Simplicity</strong></td>
+<td>Clean, intuitive API</td>
+<td>Often complex setup</td>
+</tr>
+<tr>
+<td><strong>Extensibility</strong></td>
+<td>Easy tool integration</td>
+<td>Framework-dependent</td>
+</tr>
+<tr>
+<td><strong>Enterprise Ready</strong></td>
+<td>Built for production</td>
+<td>Varies by framework</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-started">🚀 Getting Started</h2>
+<p>The agents in this sample run in process. They call the project Responses API for model inference; they are not registered agent versions in Foundry. The pinned SDK packages mark some Responses and tool types experimental; the examples opt in to those diagnostics explicitly.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> or higher</li>
+<li>An <a href="https://azure.microsoft.com/free/">Azure subscription</a> with a Microsoft Foundry project and a Responses-capable model deployment</li>
+<li>The <a href="https://learn.microsoft.com/cli/azure/install-azure-cli">Azure CLI</a> — sign in with <code>az login</code></li>
+</ul>
+<h3 id="required-environment-variables">Required Environment Variables</h3>
+<pre><code class="language-bash"># zsh/bash
+export AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+export AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+# Then sign in so AzureCliCredential can get a token
+az login
+</code></pre>
+<pre><code class="language-powershell"># PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = &quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = &quot;&lt;deployment&gt;&quot;
+# Then sign in so AzureCliCredential can get a token
+az login
+</code></pre>
+<h3 id="sample-code">Sample Code</h3>
+<p>To run the code example,</p>
+<pre><code class="language-bash"># zsh/bash
+chmod +x ./02-dotnet-agent-framework.cs
+./02-dotnet-agent-framework.cs
+</code></pre>
+<p>Or using the dotnet CLI:</p>
+<pre><code class="language-bash">dotnet run ./02-dotnet-agent-framework.cs
+</code></pre>
+<p>See <a href="./02-dotnet-agent-framework.cs"><code>02-dotnet-agent-framework.cs</code></a> for the complete code.</p>
+<h2 id="key-takeaways">🎓 Key Takeaways</h2>
+<ol>
+<li><strong>Agent Architecture</strong>: The Microsoft Agent Framework provides a clean, type-safe approach to building AI agents in .NET</li>
+<li><strong>Tool Integration</strong>: Functions decorated with <code>[Description]</code> attributes become available tools for the agent</li>
+<li><strong>Conversation Context</strong>: Session management enables multi-turn conversations with full context awareness</li>
+<li><strong>Configuration Management</strong>: Environment variables and secure credential handling follow .NET best practices</li>
+<li><strong>Microsoft Foundry Responses API</strong>: The agent uses the Microsoft Foundry Responses API through the Azure.AI.Projects SDK</li>
+</ol>
+<h2 id="additional-resources">🔗 Additional Resources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/agent-framework">Microsoft Agent Framework Documentation</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview">Microsoft Foundry SDKs</a></li>
+<li><a href="https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai">Microsoft.Extensions.AI</a></li>
+<li><a href="https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app">.NET Single File Apps</a></li>
+</ul>
+</article>
+</body>
+</html>

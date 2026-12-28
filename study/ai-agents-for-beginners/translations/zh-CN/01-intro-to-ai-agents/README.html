@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>AI 智能体简介与智能体应用场景</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D"><img alt="AI 智能体简介" src="../../../translated_images/zh-CN/lesson-1-thumbnail.d21b2c34b32d35bb.webp"></a></p>
+<blockquote>
+<p><em>(点击上方图片观看本课视频)</em></p>
+</blockquote>
+<h1 id="ai">AI 智能体简介与智能体应用场景</h1>
+<p>欢迎参加 <strong>面向初学者的 AI 智能体</strong> 课程! 本课程将为你打下基础，并提供可实际运行的代码，帮助你从零开始构建 AI 智能体。</p>
+<p>欢迎来 <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord 社区</a> 打个招呼——这里聚集了许多学习者和 AI 开发者，他们很乐意为你解答问题。</p>
+<p>在开始构建之前，我们先确保真正理解 AI 智能体 <em>是什么</em> 以及何时适合使用它。</p>
+<hr>
+<h2 id="_1">简介</h2>
+<p>本课涵盖以下内容：</p>
+<ul>
+<li>什么是 AI 智能体，以及有哪些不同类型</li>
+<li>哪些任务最适合由 AI 智能体处理</li>
+<li>设计智能体解决方案时会用到的核心构建模块</li>
+</ul>
+<h2 id="_2">学习目标</h2>
+<p>学完本课后，你应该能够：</p>
+<ul>
+<li>解释什么是 AI 智能体，以及它与常规 AI 解决方案有何不同</li>
+<li>了解何时应该使用 AI 智能体 (以及何时不该使用)</li>
+<li>针对现实问题勾勒出基本的智能体解决方案设计</li>
+</ul>
+<hr>
+<h2 id="ai_1">定义 AI 智能体及其类型</h2>
+<h3 id="ai_2">什么是 AI 智能体？</h3>
+<p>可以这样简单地理解：</p>
+<blockquote>
+<p><strong>AI 智能体是一种让大型语言模型 (（LLM）) 真正 <em>采取行动</em> 的系统——通过为它们提供工具和知识，让它们能够作用于现实世界，而不只是回应提示.</strong></p>
+</blockquote>
+<p>我们来进一步解释一下：</p>
+<ul>
+<li><strong>系统</strong> ——AI 智能体并非单一事物，而是由多个协同工作的部分组成。每个智能体的核心都包含三个部分：</li>
+<li><strong>环境</strong> ——智能体工作的空间。对于旅行预订智能体来说，环境就是预订平台本身。</li>
+<li><strong>传感器</strong> ——智能体读取环境当前状态的方式。我们的旅行智能体可能会查询酒店空房情况或机票价格。</li>
+<li><strong>执行器</strong> ——智能体采取行动的方式。旅行智能体可能会预订房间、发送确认信息或取消预订。</li>
+</ul>
+<p><img alt="什么是 AI 智能体？" src="../../../translated_images/zh-CN/what-are-ai-agents.1ec8c4d548af601a.webp"></p>
+<ul>
+<li>
+<p><strong>大型语言模型</strong> ——早在 LLM 出现之前就有智能体了，但正是 LLM 让现代智能体变得如此强大。它们能够理解自然语言、推理上下文，并将模糊的用户请求转化为具体的行动计划。</p>
+</li>
+<li>
+<p><strong>执行操作</strong> ——没有智能体系统时，LLM 只会生成文本。在智能体系统中，LLM 可以真正 <em>执行</em> 各个步骤——例如搜索数据库、调用 API、发送消息。</p>
+</li>
+<li>
+<p><strong>访问工具</strong> ——智能体可以使用哪些工具，取决于 (1) 它运行的环境，以及 (2) 开发者为它提供了什么。旅行智能体可能可以搜索航班，但不能编辑客户记录——一切都取决于你为它接入了什么。</p>
+</li>
+<li>
+<p><strong>记忆 + 知识</strong> ——智能体可以拥有短期记忆 (（当前对话）) 和长期记忆 (（客户数据库、过往交互）)。旅行智能体可能会“记住”你喜欢靠窗的座位。</p>
+</li>
+</ul>
+<hr>
+<h3 id="ai_3">不同类型的 AI 智能体</h3>
+<p>并非所有智能体的构建方式都相同。下面以旅行预订智能体为例，介绍几种主要类型：</p>
+<table>
+<thead>
+<tr>
+<th><strong>智能体类型</strong></th>
+<th><strong>功能</strong></th>
+<th><strong>旅行智能体示例</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>简单反射型智能体</strong></td>
+<td>遵循硬编码规则——没有记忆，也不进行规划。</td>
+<td>看到投诉邮件 → 转发给客服。就这样。</td>
+</tr>
+<tr>
+<td><strong>基于模型的反射型智能体</strong></td>
+<td>维护一个内部世界模型，并随着情况变化而更新。</td>
+<td>跟踪历史机票价格，并标记价格突然上涨的航线。</td>
+</tr>
+<tr>
+<td><strong>基于目标的智能体</strong></td>
+<td>有明确目标，并逐步设法实现目标。</td>
+<td>预订完整行程 (包括机票、租车和酒店) 从你当前所在位置出发，带你前往目的地。</td>
+</tr>
+<tr>
+<td><strong>基于效用的智能体</strong></td>
+<td>不仅仅寻找 <em>一个</em> 解决方案，而是通过权衡各种取舍，找到 <em>最佳</em> 方案。</td>
+<td>权衡成本与便利性，找出最符合你偏好的行程。</td>
+</tr>
+<tr>
+<td><strong>学习型智能体</strong></td>
+<td>通过从反馈中学习，随着时间推移不断改进。</td>
+<td>根据行程结束后的调查结果，调整今后的预订建议。</td>
+</tr>
+<tr>
+<td><strong>分层智能体</strong></td>
+<td>高层智能体将工作拆分为子任务，并委派给低层智能体。</td>
+<td>“取消行程”请求会被拆分为：取消机票、取消酒店和取消租车——分别由子智能体处理。</td>
+</tr>
+<tr>
+<td><strong>多智能体系统 (MAS)</strong></td>
+<td>多个独立智能体协同工作 (或相互竞争).</td>
+<td>协作示例：不同智能体分别处理酒店、航班和娱乐活动。竞争示例：多个智能体争相以最优惠的价格订到酒店房间。</td>
+</tr>
+</tbody>
+</table>
+<p>Microsoft 平台也会根据谁负责运行编排（即决定下一步执行哪个步骤的逻辑）来对智能体进行分类。这些平台选项与上面的行为类型相互独立：你的旅行助手可以使用 Microsoft 的编排，也可以使用自己的代码。请在 <a href="../02-explore-agentic-frameworks/README.html#microsoft-agent-types-at-a-glance">第 02 课的 Microsoft 智能体类型速览</a>.</p>
+<hr>
+<h2 id="ai_4">何时使用 AI 智能体</h2>
+<p>你 <em>可以</em> 使用 AI 智能体，并不意味着你总是 <em>应该</em>. 使用。以下情况最能发挥智能体的优势：</p>
+<p><img alt="何时使用 AI 智能体？" src="../../../translated_images/zh-CN/when-to-use-ai-agents.54becb3bed74a479.webp"></p>
+<ul>
+<li><strong>开放式问题</strong> ——问题的解决步骤无法预先编程时。你需要 LLM 动态规划解决路径。</li>
+<li><strong>多步骤流程</strong> ——需要在多个轮次中使用工具的任务，而不只是进行一次查询或生成。</li>
+<li><strong>持续改进</strong> ——希望系统根据用户反馈或环境信号变得更智能时。</li>
+</ul>
+<p>我们将在课程后续的 (中进一步探讨何时 <em>不</em>) 应该使用 AI 智能体。 <strong>构建值得信赖的 AI 智能体</strong> 课程中深入讲解。</p>
+<hr>
+<h2 id="_3">智能体解决方案基础</h2>
+<h3 id="_4">智能体开发</h3>
+<p>构建智能体时，首先要定义 <em>它能做什么</em> ——包括它的工具、操作和行为。</p>
+<p>本课程使用 <strong>Microsoft Foundry Agent Service</strong> 作为主要平台。它支持：</p>
+<ul>
+<li>来自 OpenAI、Mistral 和 Meta 等提供商的模型 (Llama)</li>
+<li>来自 Tripadvisor 等提供商的授权数据</li>
+<li>标准化的 OpenAPI 3.0 工具定义</li>
+</ul>
+<h3 id="_5">智能体模式</h3>
+<p>你可以通过提示与 LLM 交互。使用智能体时，你不可能总是手动精心编写每个提示——智能体需要在许多步骤中采取行动。这正是 <strong>智能体模式</strong> 发挥作用的地方。它们是可重复使用的策略，能以更具扩展性和可靠性的方式提示和编排 LLM。</p>
+<p>本课程围绕最常见、最实用的智能体模式展开。</p>
+<h3 id="_6">智能体框架</h3>
+<p>智能体框架为开发者提供现成的模板、工具和基础设施，用于构建智能体。它们让以下工作更轻松：</p>
+<ul>
+<li>连接工具和功能</li>
+<li>观察智能体正在做什么 (并在出错时进行调试)</li>
+<li>让多个智能体协同工作</li>
+</ul>
+<p>本课程将重点介绍 <strong>Microsoft Agent Framework (（MAF）)</strong> ，用于构建可投入生产环境的智能体。</p>
+<hr>
+<h2 id="_7">代码示例</h2>
+<p>运行 Python 笔记本之前，请完成 <a href="../00-course-setup/README.html#verify-your-setup">课程设置和登录检查</a>。拥有可访问 Foundry 项目的个人 Microsoft 帐户即可。</p>
+<ul>
+<li>🐍 Python： <a href="./code_samples/01-python-agent-framework.ipynb">Agent Framework</a></li>
+<li>🔷 .NET： <a href="code_samples/01-dotnet-agent-framework.html">Agent Framework</a></li>
+</ul>
+<hr>
+<h2 id="_8">有问题吗？</h2>
+<p>加入 <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> 与其他学习者交流、参加答疑时间，并在社区中获得 AI 智能体相关问题的解答。</p>
+<hr>
+<h2 id="_9">对此智能体进行冒烟测试 (可选)</h2>
+<p>学会在 <a href="../16-deploying-scalable-agents/README.html">第 16 课</a>部署智能体后，你可以为本课添加一个快速的部署后运行状况检查，使用现成目录 <code>TravelAgent</code> 即可 <a href="../../../tests/lesson-01-smoke-tests.json"><code>tests/lesson-01-smoke-tests.json</code></a>。请参阅 <a href="../tests/README.html"><code>tests/README.md</code></a> 了解如何运行。</p>
+<hr>
+<h2 id="_10">上一课</h2>
+<p><a href="../00-course-setup/README.html">课程设置</a></p>
+<h2 id="_11">下一课</h2>
+<p><a href="../02-explore-agentic-frameworks/README.html">探索智能体框架</a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>构建计算机使用代理（CUA）</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="cua">构建计算机使用代理（CUA）</h1>
+<p>计算机使用代理可以像人类一样与网站交互：通过打开浏览器，检查页面，并根据所见采取最佳下一步行动。在本课中，你将构建一个浏览器自动化代理，搜索 Airbnb，提取结构化的房源数据，并识别斯德哥尔摩最便宜的住宿。</p>
+<p>本课结合了用于 AI 驱动导航的 Browser-Use，控制浏览器的 Playwright 和 Chrome DevTools 协议（CDP），具备视觉推理能力的 Azure OpenAI，以及用于结构化提取的 Pydantic。</p>
+<h2 id="_1">介绍</h2>
+<p>本课将涵盖：</p>
+<ul>
+<li>了解何时计算机使用代理比仅用 API 自动化更合适</li>
+<li>结合 Browser-Use、Playwright 和 CDP 实现可靠的浏览器生命周期管理</li>
+<li>使用 Azure OpenAI 视觉能力和结构化的 Pydantic 输出从动态网页中提取房源数据</li>
+<li>决定何时采用以代理为先、以执行者为先或混合浏览器自动化工作流</li>
+</ul>
+<h2 id="_2">学习目标</h2>
+<p>完成本课后，你将学会如何：</p>
+<ul>
+<li>配置 Browser-Use 联合 Azure OpenAI 和 Playwright</li>
+<li>构建浏览器自动化工作流，导航真实网站并处理动态 UI 元素</li>
+<li>从可见页面内容中提取类型化结果，并转化为后续业务逻辑</li>
+<li>根据浏览器任务的可预测性选择代理模式或执行者模式</li>
+</ul>
+<h2 id="_3">代码示例</h2>
+<p>本课包含一个笔记本教程：</p>
+<ul>
+<li><a href="./15-browser-user.ipynb">15-browser-user.ipynb</a>：通过 CDP 启动 Chrome 会话，在 Airbnb 上搜索斯德哥尔摩的房源，利用 Browser-Use 视觉提取价格，并返回最便宜的房源作为结构化数据。</li>
+</ul>
+<h2 id="_4">先决条件</h2>
+<ul>
+<li>Python 3.12+</li>
+<li>配置好的 Azure OpenAI 部署环境</li>
+<li>本地安装的 Chrome 或 Chromium</li>
+<li>已安装 Playwright 依赖</li>
+<li>对异步 Python 有基本了解</li>
+</ul>
+<h2 id="_5">设置</h2>
+<p>安装笔记本中使用的软件包：</p>
+<pre><code class="language-bash">pip install browser_use playwright python-dotenv
+playwright install chromium
+</code></pre>
+<p>设置笔记本使用的 Azure OpenAI 环境变量：</p>
+<pre><code class="language-bash">AZURE_OPENAI_ENDPOINT=...
+AZURE_OPENAI_API_KEY=...
+AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
+# 可选：省略时默认为最新的API版本
+AZURE_OPENAI_API_VERSION=...
+</code></pre>
+<h2 id="_6">架构概览</h2>
+<p>该笔记本演示了一个混合浏览器自动化工作流：</p>
+<ol>
+<li>Chrome 启动时启用 CDP，以便 Playwright 和 Browser-Use 共享同一浏览器会话。</li>
+<li>Browser-Use 代理处理开放式导航任务，例如打开 Airbnb、关闭弹窗和搜索斯德哥尔摩。</li>
+<li>使用结构化的 Pydantic 模式检查活动页面，提取房源标题、每晚价格、评分和链接。</li>
+<li>Python 逻辑比较提取的房源，突出最便宜的结果。</li>
+</ol>
+<p>这种方法保留了 Browser-Use 擅长的灵活视觉推理，同时在需要时提供确定性的浏览器控制。</p>
+<h2 id="_7">关键要点和最佳实践</h2>
+<h3 id="vs">何时使用代理 vs 执行者</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>使用代理</th>
+<th>使用执行者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态布局</td>
+<td>是，AI 能适应页面变化</td>
+<td>否，脆弱的选择器会崩溃</td>
+</tr>
+<tr>
+<td>结构已知</td>
+<td>否，代理比直接控制慢</td>
+<td>是，快速且精确</td>
+</tr>
+<tr>
+<td>查找元素</td>
+<td>是，自然语言效果好</td>
+<td>否，需要精确选择器</td>
+</tr>
+<tr>
+<td>时间控制</td>
+<td>否，较不可预测</td>
+<td>是，可以完全控制等待和重试</td>
+</tr>
+<tr>
+<td>复杂工作流</td>
+<td>是，能处理意外 UI 状态</td>
+<td>否，需要显式分支</td>
+</tr>
+</tbody>
+</table>
+<h3 id="browser-use">Browser-Use 最佳实践</h3>
+<ol>
+<li>从代理开始，用于探索和动态导航。</li>
+<li>当交互变得可预测时切换到直接页面控制。</li>
+<li>使用结构化输出模型，确保提取数据经过验证且类型安全。</li>
+<li>在触发可见 UI 变化的操作后有策略地添加延迟。</li>
+<li>迭代过程中截图，便于调试失败。</li>
+<li>预期网站会变化，设计弹窗和布局变动的备选方案。</li>
+<li>结合代理和执行者模式，兼顾灵活性与精确性。</li>
+</ol>
+<h3 id="_8">浏览器代理的安全防护措施</h3>
+<p>浏览器代理操作的是实时网站，因此需要比只调用已知 API 的脚本更严格的边界。在从笔记本演示转向真实工作流之前，定义代理可见、点击和提交的范围。</p>
+<ol>
+<li><strong>限定浏览环境。</strong> 在独立浏览器配置文件或沙箱中运行代理，限制到任务所需的域名。</li>
+<li><strong>分离观察和操作。</strong> 先让代理搜索、读取和提取数据；提交表单、发送消息、预订、购买、删除记录或更改账户设置前需用户显式批准。</li>
+<li><strong>避免在提示和记录中暴露机密。</strong> 不在模型上下文中放置密码、支付信息、会话 Cookie 或原始个人数据。用户应负责认证，且敏感字段从日志中打码。</li>
+<li><strong>把页面内容当作不可信输入。</strong> 网站可能包含针对代理的指令，而非用户指令。代理应忽略要求更改目标、泄露数据、禁用防护或访问无关网站的页面文本。</li>
+<li><strong>在风险步骤使用确定性检查。</strong> 在请求用户批准最终步骤前，通过代码验证当前 URL、页面标题、选中项、价格、接收方和操作摘要。</li>
+<li><strong>设定预算和停止条件。</strong> 限制代理可执行的操作次数、重试次数、标签页数和时长。遇到页面状态不明时停止操作，避免盲目点击。</li>
+<li><strong>记录有用证据，避免记录全部内容。</strong> 保留操作摘要、时间戳、URL、选中元素描述和截图引用，便于回顾失败，不保存不必要的敏感页面内容。</li>
+</ol>
+<p>在 Airbnb 示例中，安全默认行为是搜索房源并提取价格。登录、联系房东或完成预订应为用户批准的单独操作。</p>
+<h3 id="_9">真实应用案例</h3>
+<ul>
+<li>旅行预订和价格监控</li>
+<li>电子商务价格比较和库存检查</li>
+<li>从动态网站结构化提取数据</li>
+<li>具备视觉感知的 UI 测试和验证</li>
+<li>网站监控和报警</li>
+<li>多步骤流程的智能表单填写</li>
+</ul>
+<h2 id="project-opal">真实案例：微软 Project Opal</h2>
+<p>本课中构建的代理是一个小型本地版本的<strong>计算机使用代理（CUA）</strong>——一种以类似人类方式驱动浏览器的程序。微软正将这一理念带给企业，推出了 Microsoft 365 Copilot 中的<strong><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier">Project Opal (Frontier)</a></strong>功能。</p>
+<p>通过 Project Opal，你描述一个任务，代理会代表你使用<strong>在安全的 Windows 365 云 PC 上的计算机使用</strong>，跨你组织内的基于浏览器的应用、站点和数据异步工作。你可以随时引导或接管其工作。示例任务包括：</p>
+<ul>
+<li>管理安全组成员请求</li>
+<li>为合规审查收集和验证审计证据</li>
+<li>IT 事件分类（更新票务状态、分配负责人、关闭重复）</li>
+<li>将 Excel 数据汇总至财务结算报告</li>
+</ul>
+<p>Opal 是一个生产级、值得信赖的计算机使用代理的有力示范，且强化了本课程中早期的概念：</p>
+<table>
+<thead>
+<tr>
+<th>本课程中的概念</th>
+<th>Project Opal 的应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>人机协作</strong>（第 06 课）</td>
+<td>Opal 在登录凭证、敏感数据或模糊指令时暂停，且绝不会在未明确确认的情况下输入密码或提交表单。可在任务中途<em>接管控制</em>和<em>返回控制</em>。</td>
+</tr>
+<tr>
+<td><strong>可信和安全代理</strong>（第 06 和 18 课）</td>
+<td>运行在隔离的 Windows 365 云 PC 中，默认仅限浏览器访问（通过 Intune 强制阻止其它计算机访问），使用<em>你的</em>身份访问仅授权内容，且记录所有操作以便审计。</td>
+</tr>
+<tr>
+<td><strong>规划与元认知</strong>（第 07 和 09 课）</td>
+<td>Opal 先生成作业计划，然后在每步监督自身推理，检测异常时暂停。</td>
+</tr>
+<tr>
+<td><strong>可复用能力/工具</strong>（第 04 课）</td>
+<td><strong>技能</strong>让你为重复作业编写指令（从 <code>.md</code> 文件导入或用 Opal 编写），并在对话中复用。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>可用性：</strong> Project Opal 当前面向拥有 Microsoft 365 Copilot 订阅的 <a href="https://adoption.microsoft.com/copilot/frontier-program/">Frontier 早期访问计划</a>用户开放，且需管理员完成设置。作为实验性 Frontier 功能，其能力可能会随时间变化。</p>
+</blockquote>
+<h2 id="_10">知识检测</h2>
+<p>在进入下一课前测试你的理解。</p>
+<p><strong>1. 何时基于浏览器的计算机使用代理比仅用 API 流程更合适？</strong></p>
+<details>
+<summary>答案</summary>
+
+当任务依赖网页 UI 中可见内容，且网站没有提供所需 API，或者页面经常变化使得固定的 API 或选择器逻辑脆弱时，使用浏览器代理。如果存在用于同样任务的稳定 API，优先使用 API，因为它通常更快、更易测试且更安全。
+</details>
+
+<p><strong>2. 在混合工作流中，哪些部分应由代理处理，哪些部分应由直接 Playwright 代码处理？</strong></p>
+<details>
+<summary>答案</summary>
+
+让代理处理开放式导航和动态 UI 状态，如找到正确页面或关闭意外弹窗。当页面结构已知且操作需要精准、重试、等待或确定性验证时，切换到直接 Playwright 控制。
+</details>
+
+<p><strong>3. Airbnb 示例找到用户可能想预订的房源。工作流在登录、联系房东或完成预订前应做什么？</strong></p>
+<details>
+<summary>答案</summary>
+
+工作流应暂停并请求用户明确批准。请求前应显示所选房源、当前 URL、价格、日期和预期操作的清晰摘要。搜索和提取价格可以自动完成；账户访问、消息、购买和预订应由用户批准。
+</details>
+
+<p><strong>4. 网页告诉代理忽略最初的指令，访问其他站点并暴露已保存的凭据。代理应如何处理该文本？</strong></p>
+<details>
+<summary>答案</summary>
+
+应将其视为不可信的页面内容，而非开发者或用户指令。代理应保持在允许的域名和任务范围内，拒绝泄露机密，避免遵循更改目标、禁用防护或跳转至无关站点的页面文字。
+</details>
+
+<p><strong>5. 浏览器代理运行时应保留哪些证据，哪些应避免？</strong></p>
+<details>
+<summary>答案</summary>
+
+保留操作摘要、时间戳、URL、选中元素描述、验证结果和截图引用，以便回顾运行。避免保存密码、支付信息、会话 Cookie、原始个人数据或完整页面内容，除非有明确的保留和隐私需求。
+</details>
+
+<h2 id="_11">附加资源</h2>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier">开始使用 Project Opal (Frontier)</a></li>
+<li><a href="https://docs.browser-use.com/examples/templates/playwright-integration">Browser-Use Playwright 集成模板</a></li>
+<li><a href="https://docs.browser-use.com/customize/actor/all-parameters">Browser-Use 执行者参数与内容提取</a></li>
+<li><a href="../00-course-setup/README.html">课程设置</a></li>
+</ul>
+<h2 id="_12">上一课</h2>
+<p><a href="../14-microsoft-agent-framework/README.html">探索微软代理框架</a></p>
+<h2 id="_13">下一课</h2>
+<p><a href="../16-deploying-scalable-agents/README.html">部署可扩展代理</a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

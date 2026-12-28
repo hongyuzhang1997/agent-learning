@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>brief-history-of-software</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://github.com/humanlayer/12-factor-agents/blob/main/README.md">← Back to README</a></p>
+<h2 id="the-longer-version-how-we-got-here">The longer version: how we got here</h2>
+<h3 id="you-dont-have-to-listen-to-me">You don't have to listen to me</h3>
+<p>Whether you're new to agents or an ornery old veteran like me, I'm going to try to convince you to throw out most of what you think about AI Agents, take a step back, and rethink them from first principles. (spoiler alert if you didn't catch the OpenAI responses launch a few weeks back, but pushing MORE agent logic behind an API ain't it)</p>
+<h2 id="agents-are-software-and-a-brief-history-thereof">Agents are software, and a brief history thereof</h2>
+<p>let's talk about how we got here</p>
+<h3 id="60-years-ago">60 years ago</h3>
+<p>We're gonna talk a lot about Directed Graphs (DGs) and their Acyclic friends, DAGs. I'll start by pointing out that...well...software is a directed graph. There's a reason we used to represent programs as flow charts.</p>
+<p><img alt="010-software-dag" src="../img/010-software-dag.png"></p>
+<h3 id="20-years-ago">20 years ago</h3>
+<p>Around 20 years ago, we started to see DAG orchestrators become popular. We're talking classics like <a href="https://airflow.apache.org/">Airflow</a>, <a href="https://www.prefect.io/">Prefect</a>, some predecessors, and some newer ones like (<a href="https://dagster.io/">dagster</a>, <a href="https://www.inngest.com/">inggest</a>, <a href="https://www.windmill.dev/">windmill</a>). These followed the same graph pattern, with the added benefit of observability, modularity, retries, administration, etc.</p>
+<p><img alt="015-dag-orchestrators" src="../img/015-dag-orchestrators.png"></p>
+<h3 id="10-15-years-ago">10-15 years ago</h3>
+<p>When ML models started to get good enough to be useful, we started to see DAGs with ML models sprinkled in. You might imagine steps like "summarize the text in this column into a new column" or "classify the support issues by severity or sentiment".</p>
+<p><img alt="020-dags-with-ml" src="../img/020-dags-with-ml.png"></p>
+<p>But at the end of the day, it's still mostly the same good old deterministic software.</p>
+<h3 id="the-promise-of-agents">The promise of agents</h3>
+<p>I'm not the first <a href="https://youtu.be/Dc99-zTMyMg?si=bcT0hIwWij2mR-40&amp;t=73">person to say this</a>, but my biggest takeaway when I started learning about agents, was that you get to throw the DAG away. Instead of software engineers coding each step and edge case, you can give the agent a goal and a set of transitions:</p>
+<p><img alt="025-agent-dag" src="../img/025-agent-dag.png"></p>
+<p>And let the LLM make decisions in real time to figure out the path</p>
+<p><img alt="026-agent-dag-lines" src="../img/026-agent-dag-lines.png"></p>
+<p>The promise here is that you write less software, you just give the LLM the "edges" of the graph and let it figure out the nodes. You can recover from errors, you can write less code, and you may find that LLMs find novel solutions to problems.</p>
+<h3 id="agents-as-loops">Agents as loops</h3>
+<p>Put another way, you've got this loop consisting of 3 steps:</p>
+<ol>
+<li>LLM determines the next step in the workflow, outputting structured json ("tool calling")</li>
+<li>Deterministic code executes the tool call</li>
+<li>The result is appended to the context window </li>
+<li>repeat until the next step is determined to be "done"</li>
+</ol>
+<pre><code class="language-python">initial_event = {&quot;message&quot;: &quot;...&quot;}
+context = [initial_event]
+while True:
+  next_step = await llm.determine_next_step(context)
+  context.append(next_step)
+
+  if (next_step.intent === &quot;done&quot;):
+    return next_step.final_answer
+
+  result = await execute_step(next_step)
+  context.append(result)
+</code></pre>
+<p>Our initial context is just the starting event (maybe a user message, maybe a cron fired, maybe a webhook, etc),
+and we ask the llm to choose the next step (tool) or to determine that we're done.</p>
+<p>Here's a multi-step example:</p>
+<p><a href="https://github.com/user-attachments/assets/3beb0966-fdb1-4c12-a47f-ed4e8240f8fd"><img alt="027-agent-loop-animation" src="../img/027-agent-loop-animation.gif"></a></p>
+<details>
+<summary><a href="../img/027-agent-loop-animation.gif">GIF Version</a></summary>
+
+![027-agent-loop-animation](../img/027-agent-loop-animation.gif)
+
+</details>
+
+<p>And the "materialized" DAG that was generated would look something like:</p>
+<p><img alt="027-agent-loop-dag" src="../img/027-agent-loop-dag.png"></p>
+<h3 id="the-problem-with-this-loop-until-you-solve-it-pattern">The problem with this "loop until you solve it" pattern</h3>
+<p>The biggest problems with this pattern:</p>
+<ul>
+<li>Agents get lost when the context window gets too long - they spin out trying the same broken approach over and over again</li>
+<li>literally thats it, but that's enough to kneecap the approach</li>
+</ul>
+<p>Even if you haven't hand-rolled an agent, you've probably seen this long-context problem in working with agentic coding tools. They just get lost after a while and you need to start a new chat.</p>
+<p>I'll even perhaps posit something I've heard in passing quite a bit, and that YOU probably have developed your own intuition around:</p>
+<blockquote>
+<h3 id="even-as-models-support-longer-and-longer-context-windows-youll-always-get-better-results-with-a-small-focused-prompt-and-context"><strong>Even as models support longer and longer context windows, you'll ALWAYS get better results with a small, focused prompt and context</strong></h3>
+</blockquote>
+<p>Most builders I've talked to <strong>pushed the "tool calling loop" idea to the side</strong> when they realized that anything more than 10-20 turns becomes a big mess that the LLM can't recover from. Even if the agent gets it right 90% of the time, that's miles away from "good enough to put in customer hands". Can you imagine a web app that crashed on 10% of page loads?</p>
+<p><strong>Update 2025-06-09</strong> - I really like how <a href="https://x.com/swyx/status/1932125643384455237">@swyx</a> put this:</p>
+<p><a href="https://x.com/swyx/status/1932125643384455237"><img width="593" alt="Screenshot 2025-07-02 at 11 50 50 AM" src="https://github.com/user-attachments/assets/c7d94042-e4b9-4b87-87fd-55c7ff94bb3b" /></a></p>
+<h3 id="what-actually-works-micro-agents">What actually works - micro agents</h3>
+<p>One thing that I <strong>have</strong> seen in the wild quite a bit is taking the agent pattern and sprinkling it into a broader more deterministic DAG. </p>
+<p><img alt="micro-agent-dag" src="../img/028-micro-agent-dag.png"></p>
+<p>You might be asking - "why use agents at all in this case?" - we'll get into that shortly, but basically, having language models managing well-scoped sets of tasks makes it easy to incorporate live human feedback, translating it into workflow steps without spinning out into context error loops. (<a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-01-natural-language-to-tool-calls.md">factor 1</a>, <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md">factor 3</a> <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md">factor 7</a>).</p>
+<blockquote>
+<h4 id="having-language-models-managing-well-scoped-sets-of-tasks-makes-it-easy-to-incorporate-live-human-feedbackwithout-spinning-out-into-context-error-loops">having language models managing well-scoped sets of tasks makes it easy to incorporate live human feedback...without spinning out into context error loops</h4>
+</blockquote>
+<h3 id="a-real-life-micro-agent">A real life micro agent</h3>
+<p>Here's an example of how deterministic code might run one micro agent responsible for handling the human-in-the-loop steps for deployment. </p>
+<p><img alt="029-deploybot-high-level" src="../img/029-deploybot-high-level.png"></p>
+<ul>
+<li><strong>Human</strong> Merges PR to GitHub main branch</li>
+<li><strong>Deterministic Code</strong> Deploys to staging env</li>
+<li><strong>Deterministic Code</strong> Runs end-to-end (e2e) tests against staging</li>
+<li><strong>Deterministic Code</strong> Hands to agent for prod deployment, with initial context: "deploy SHA 4af9ec0 to production"</li>
+<li><strong>Agent</strong> calls <code>deploy_frontend_to_prod(4af9ec0)</code></li>
+<li><strong>Deterministic code</strong> requests human approval on this action</li>
+<li><strong>Human</strong> Rejects the action with feedback "can you deploy the backend first?"</li>
+<li><strong>Agent</strong> calls <code>deploy_backend_to_prod(4af9ec0)</code></li>
+<li><strong>Deterministic code</strong> requests human approval on this action</li>
+<li><strong>Human</strong> approves the action</li>
+<li><strong>Deterministic code</strong> executed the backend deployment</li>
+<li><strong>Agent</strong> calls <code>deploy_frontend_to_prod(4af9ec0)</code></li>
+<li><strong>Deterministic code</strong> requests human approval on this action</li>
+<li><strong>Human</strong> approves the action</li>
+<li><strong>Deterministic code</strong> executed the frontend deployment</li>
+<li><strong>Agent</strong> determines that the task was completed successfully, we're done!</li>
+<li><strong>Deterministic code</strong> run the end-to-end tests against production</li>
+<li><strong>Deterministic code</strong> task completed, OR pass to rollback agent to review failures and potentially roll back</li>
+</ul>
+<p><a href="https://github.com/user-attachments/assets/deb356e9-0198-45c2-9767-231cb569ae13"><img alt="033-deploybot-animation" src="../img/033-deploybot.gif"></a></p>
+<details>
+<summary><a href="../img/033-deploybot.gif">GIF Version</a></summary>
+
+![033-deploybot-animation](../img/033-deploybot.gif)
+
+</details>
+
+<p>This example is based on a real life <a href="https://github.com/got-agents/agents/tree/main/deploybot-ts">OSS agent we've shipped to manage our deployments at Humanlayer</a> - here is a real conversation I had with it last week:</p>
+<p><img alt="035-deploybot-conversation" src="../img/035-deploybot-conversation.png"></p>
+<p>We haven't given this agent a huge pile of tools or tasks. The primary value in the LLM is parsing the human's plaintext feedback and proposing an updated course of action. We isolate tasks and contexts as much as possible to keep the LLM focused on a small, 5-10 step workflow.</p>
+<p>Here's another <a href="https://x.com/chainlit_io/status/1858613325921480922">more classic support / chatbot demo</a>.</p>
+<h3 id="so-whats-an-agent-really">So what's an agent really?</h3>
+<ul>
+<li><strong>prompt</strong> - tell an LLM how to behave, and what "tools" it has available. The output of the prompt is a JSON object that describe the next step in the workflow (the "tool call" or "function call"). (<a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-02-own-your-prompts.md">factor 2</a>)</li>
+<li><strong>switch statement</strong> - based on the JSON that the LLM returns, decide what to do with it. (part of <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-08-own-your-control-flow.md">factor 8</a>)</li>
+<li><strong>accumulated context</strong> - store the list of steps that have happened and their results (<a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md">factor 3</a>)</li>
+<li><strong>for loop</strong> - until the LLM emits some sort of "Terminal" tool call (or plaintext response), add the result of the switch statement to the context window and ask the LLM to choose the next step. (<a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-08-own-your-control-flow.md">factor 8</a>)</li>
+</ul>
+<p><img alt="040-4-components" src="../img/040-4-components.png"></p>
+<p>In the "deploybot" example, we gain a couple benefits from owning the control flow and context accumulation:</p>
+<ul>
+<li>In our <strong>switch statement</strong> and <strong>for loop</strong>, we can hijack control flow to pause for human input or to wait for completion of long-running tasks</li>
+<li>We can trivially serialize the <strong>context</strong> window for pause+resume</li>
+<li>In our <strong>prompt</strong>, we can optimize the heck out of how we pass instructions and "what happened so far" to the LLM</li>
+</ul>
+<p><a href="https://github.com/humanlayer/12-factor-agents/blob/main/README.md#12-factor-agents">Part II</a> will <strong>formalize these patterns</strong> so they can be applied to add impressive AI features to any software project, without needing to go all in on conventional implementations/definitions of "AI agent".</p>
+<p><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-01-natural-language-to-tool-calls.md">Factor 1 - Natural Language to Tool Calls →</a></p>
+</article>
+</body>
+</html>

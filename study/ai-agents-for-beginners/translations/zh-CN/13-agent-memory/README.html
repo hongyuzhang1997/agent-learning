@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>AI Agent 的记忆</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="ai-agent">AI Agent 的记忆</h1>
+<p><a href="https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk"><img alt="Agent Memory" src="../../../translated_images/zh-CN/lesson-13-thumbnail.959e3bc52d210c64.webp"></a></p>
+<p>在讨论创建 AI Agent 的独特优势时，主要讨论两点：调用工具完成任务的能力和随着时间推移的改进能力。记忆是创建能够自我改进、为用户创造更好体验的 Agent 的基础。</p>
+<p>在本课中，我们将探讨 AI Agent 的记忆是什么，以及如何管理和使用它来提升应用的效果。</p>
+<h2 id="_1">简介</h2>
+<p>本课内容包括：</p>
+<p>• <strong>理解 AI Agent 记忆</strong>：记忆是什么以及为什么对 Agent 来说至关重要。</p>
+<p>• <strong>记忆的实现与存储</strong>：为 AI Agent 增加记忆功能的实用方法，重点关注短期和长期记忆。</p>
+<p>• <strong>使 AI Agent 实现自我改进</strong>：记忆如何使 Agent 从过去的交互中学习并随着时间提升。</p>
+<h2 id="_2">可用的实现方案</h2>
+<p>本课包含两个全面的笔记本教程：</p>
+<p>• <strong><a href="./13-agent-memory.ipynb">13-agent-memory.ipynb</a></strong>：使用 Mem0 和 Azure AI Search 结合 Microsoft Agent Framework 实现记忆</p>
+<p>• <strong><a href="./13-agent-memory-cognee.ipynb">13-agent-memory-cognee.ipynb</a></strong>：使用 Cognee 实现结构化记忆，自动构建由嵌入支持的知识图谱，进行图谱可视化和智能检索</p>
+<h2 id="_3">学习目标</h2>
+<p>完成本课后，您将掌握如何：</p>
+<p>• <strong>区分各种 AI Agent 记忆类型</strong>，包括工作记忆、短期记忆、长期记忆，以及角色记忆和情节记忆等特殊形式。</p>
+<p>• <strong>使用 Microsoft Agent Framework 实现和管理短期及长期记忆</strong>，利用 Mem0、Cognee、白板记忆等工具，并结合 Azure AI Search。</p>
+<p>• <strong>理解自我改进 AI Agent 的原理</strong>，以及健全的记忆管理系统如何促进持续学习和适应。</p>
+<h2 id="ai-agent_1">理解 AI Agent 记忆</h2>
+<p>本质上，<strong>AI Agent 的记忆指的是允许其保留和回忆信息的机制</strong>。这些信息可以是对话的具体细节、用户偏好、过往行为，甚至是学习到的模式。</p>
+<p>没有记忆，AI 应用通常是无状态的，这意味着每次交互都从头开始。这样会导致重复且令人沮丧的用户体验，Agent 会“忘记”之前的上下文或偏好。</p>
+<h3 id="_4">为什么记忆很重要？</h3>
+<p>Agent 的智能与其回忆和利用过去信息的能力密切相关。记忆使得 Agent 能够：</p>
+<p>• <strong>反思</strong>：从过去的行为和结果中学习。</p>
+<p>• <strong>互动</strong>：维持持续对话的上下文。</p>
+<p>• <strong>主动和反应</strong>：基于历史数据预判需求或做出适当回应。</p>
+<p>• <strong>自主</strong>：通过调用存储的知识更独立地操作。</p>
+<p>实现记忆的目标是让 Agent 更加<strong>可靠且有能力</strong>。</p>
+<h3 id="_5">记忆类型</h3>
+<h4 id="_6">工作记忆</h4>
+<p>可以把它看作代理在单次进行的任务或思考过程中使用的一张草稿纸。它保存执行下一步所需的即时信息。</p>
+<p>对 AI Agent 而言，工作记忆通常捕获对话中最相关的信息，即使完整的聊天记录很长或被截断。它专注于提取关键要素，如需求、提议、决策和行动。</p>
+<p><strong>工作记忆示例</strong></p>
+<p>在旅游预订代理中，工作记忆可能保存用户当前的请求，比如“我想预订去巴黎的行程”。这个具体需求保存在代理的即时上下文中，以指导当前交互。</p>
+<h4 id="_7">短期记忆</h4>
+<p>这种记忆保存会话或会话期间的信息。它是当前聊天的上下文，允许代理引用对话中的先前轮次。</p>
+<p>在<a href="https://github.com/microsoft/agent-framework">Microsoft Agent Framework</a> Python SDK 示例中，这对应于使用 <code>agent.create_session()</code> 创建的 <code>AgentSession</code>。会话是框架内建的短期记忆：当会话被重复使用时，它保持对话上下文，但当会话结束或应用重启时，该上下文不会被保存。需要永久保留的事实和偏好应存储于长期记忆，通常通过数据库、向量索引或其他持久存储。</p>
+<p><strong>短期记忆示例</strong></p>
+<p>如果用户问“去巴黎的航班多少钱？”，接着又问“那住宿怎么办？”，短期记忆确保代理知道“那里”指的是同一对话中的“巴黎”。</p>
+<h4 id="_8">长期记忆</h4>
+<p>这是跨多个会话或会话持续保存的信息。它允许 Agent 记住用户偏好、历史互动或一般知识，时间跨度很长。这对于个性化非常重要。</p>
+<p><strong>长期记忆示例</strong></p>
+<p>长期记忆可能保存“Ben 喜欢滑雪和户外活动，喜欢山景咖啡，并因过去受伤想避免高级滑雪道”等信息。这些从之前交互中学到的信息会影响未来的旅游规划建议，使其高度个性化。</p>
+<h4 id="_9">角色记忆</h4>
+<p>这种专门的记忆帮助 Agent 发展一致的“个性”或“角色”。它允许 Agent 记住关于自己或其角色的细节，使交互更加流畅和有针对性。</p>
+<p><strong>角色记忆示例</strong>
+如果旅游代理被设计为“滑雪专家”，角色记忆可能强化这个身份，影响其回答采用专家的语气和知识。</p>
+<h4 id="_10">工作流程/情节记忆</h4>
+<p>该记忆保存代理在复杂任务中采取的步骤序列，包括成功和失败。它类似于记住特定的“情节”或过往经验以便学习。</p>
+<p><strong>情节记忆示例</strong></p>
+<p>如果代理尝试预订某航班但因无票失败，情节记忆可以记录此失败，使代理在下次尝试时能够尝试替代航班或更明智地告知用户问题。</p>
+<h4 id="_11">实体记忆</h4>
+<p>这涉及从对话中提取并记忆具体实体（如人物、地点或事物）和事件。它允许代理构建讨论重点元素的结构化理解。</p>
+<p><strong>实体记忆示例</strong></p>
+<p>在谈论过去旅行的对话中，代理可能提取“巴黎”、“埃菲尔铁塔”和“在 Le Chat Noir 餐厅用餐”作为实体。未来交互时，代理能够回忆起“Le Chat Noir”并主动提出预订。</p>
+<h4 id="rag">结构化 RAG（检索增强生成）</h4>
+<p>虽然 RAG 是一个更广泛的技术，但“结构化 RAG”被突出为强大的记忆技术。它从各种来源（对话、电子邮件、图像）中提取密集的结构化信息，并用其提升回答的精准度、召回率和速度。与仅依赖语义相似性的传统 RAG 不同，结构化 RAG 依赖信息的固有结构。</p>
+<p><strong>结构化 RAG 示例</strong></p>
+<p>结构化 RAG 不仅是简单匹配关键词，还能从邮件解析出航班详情（目的地、日期、时间、航空公司）并结构化存储。这样可以精准查询“我星期二预订了哪趟去巴黎的航班？”。</p>
+<h2 id="_12">记忆的实现与存储</h2>
+<p>为 AI Agent 实现记忆涉及系统化的<strong>记忆管理</strong>过程，包括生成、存储、检索、整合、更新甚至“遗忘”（或删除）信息。检索尤为关键。</p>
+<h3 id="_13">专用记忆工具</h3>
+<h4 id="mem0">Mem0</h4>
+<p>管理代理记忆的一种方法是使用专用工具如 Mem0。Mem0 作为持久记忆层，使代理能够回忆相关交互、保存用户偏好和事实上下文，并通过反复学习成功和失败逐步提升。其核心思想是让无状态代理变为有状态代理。</p>
+<p>它通过<strong>两阶段记忆流水线：提取和更新</strong>工作。首先，将添加到代理线程的消息发送到 Mem0 服务，该服务利用大型语言模型（LLM）总结对话历史并提取新记忆。然后，基于 LLM 的更新阶段决定是否添加、修改或删除记忆，将它们存储于包含向量、图形和键值数据库的混合数据存储系统。该系统还支持多种记忆类型，并能融合图记忆管理实体间的关系。</p>
+<h4 id="cognee">Cognee</h4>
+<p>另一种强大方案是使用 <strong>Cognee</strong>，这是一个开源的 AI Agent 语义记忆，将结构化和非结构化数据转换为带嵌入支持的可查询知识图谱。Cognee 提供<strong>双存储架构</strong>，结合向量相似性搜索和图关系，使代理不仅理解信息的相似性，还理解概念间的关联。</p>
+<p>它擅长基于向量相似性、图结构和 LLM 推理的<strong>混合检索</strong>——从原始片段查找到图谱感知的问答。系统维护一步步演化的<strong>活跃记忆</strong>，作为一个连接的图谱保持可查询状态，支持短期会话上下文和长期持久记忆。</p>
+<p>Cognee 笔记本教程（<a href="./13-agent-memory-cognee.ipynb">13-agent-memory-cognee.ipynb</a>）展示了构建此统一记忆层的过程，包含吸收多样数据源、知识图谱可视化以及为特定 Agent 需求定制的多种查询策略实用示例。</p>
+<h3 id="rag_1">用 RAG 存储记忆</h3>
+<p>除了专用记忆工具如 Mem0 外，您可以利用强大的搜索服务如 <strong>Azure AI Search 作为存储和检索记忆的后端</strong>，特别适用于结构化 RAG。</p>
+<p>这允许您用自己的数据为 Agent 回答提供基础，确保答案更相关且准确。Azure AI Search 可用于存储用户特定的旅行记忆、产品目录或其他领域知识。</p>
+<p>Azure AI Search 支持包括<strong>结构化 RAG</strong>在内的功能，擅长从大量数据集（如对话历史、电子邮件甚至图像）中提取和检索密集的结构化信息。与传统的文本分块和嵌入方法相比，它提供“超越人类的精确度和召回率”。</p>
+<h2 id="ai-agent_2">使 AI Agent 自我改进</h2>
+<p>自我改进 Agent 的常见模式是引入一个<strong>“知识代理”</strong>。这个独立代理观察用户与主代理的主要对话，它的作用是：</p>
+<ol>
+<li>
+<p><strong>识别有价值信息</strong>：确定对话中是否存在可作为通用知识或具体用户偏好的值得保存内容。</p>
+</li>
+<li>
+<p><strong>提取和总结</strong>：萃取对话中的关键学习或偏好。</p>
+</li>
+<li>
+<p><strong>存入知识库</strong>：将提取信息持久化，通常存于向量数据库，以便后续检索。</p>
+</li>
+<li>
+<p><strong>增强未来查询</strong>：当用户发起新查询时，知识代理检索相关存储信息并附加到用户提示中，为主代理提供关键上下文（类似 RAG）。</p>
+</li>
+</ol>
+<h3 id="_14">记忆的优化</h3>
+<p>• <strong>延迟管理</strong>：为避免拖慢用户交互，先使用更便宜快速的模型快速判断信息是否有存储或检索价值，仅在必要时调用更复杂的提取/检索流程。</p>
+<p>• <strong>知识库维护</strong>：对于不断增长的知识库，较少使用的信息可迁移至“冷存储”以控制成本。</p>
+<h2 id="agent">对 Agent 记忆还有疑问？</h2>
+<p>加入 <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> 与其他学习者交流，参加答疑时段，获取您的 AI Agent 问题答案。</p>
+<h2 id="_15">上一课</h2>
+<p><a href="../12-context-engineering/README.html">AI Agent 的上下文工程</a></p>
+<h2 id="_16">下一课</h2>
+<p><a href="../14-microsoft-agent-framework/README.html">探索 Microsoft Agent Framework</a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

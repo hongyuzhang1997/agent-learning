@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Using Agentic Protocols (MCP, A2A and NLWeb)</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="using-agentic-protocols-mcp-a2a-and-nlweb">Using Agentic Protocols (MCP, A2A and NLWeb)</h1>
+<p><a href="https://youtu.be/X-Dh9R3Opn8"><img alt="Agentic Protocols" src="./images/lesson-11-thumbnail.png"></a></p>
+<blockquote>
+<p><em>(Click the image above to view video of this lesson)</em></p>
+</blockquote>
+<p>As the use of AI agents grows, so does the need for protocols that ensure standardization, security, and support open innovation. In this lesson, we will cover 3 protocols looking to meet this need - Model Context Protocol (MCP), Agent to Agent (A2A) and Natural Language Web (NLWeb).</p>
+<h2 id="introduction">Introduction</h2>
+<p>In this lesson, we will cover:</p>
+<p>• How <strong>MCP</strong> allows AI Agents to access external tools and data to complete user tasks.</p>
+<p>•  How <strong>A2A</strong> enables communication and collaboration between different AI agents.</p>
+<p>• How <strong>NLWeb</strong> brings natural language interfaces to any website enabling AI Agents to discover and interact with the content.</p>
+<h2 id="learning-goals">Learning Goals</h2>
+<p>• <strong>Identify</strong> the core purpose and benefits of MCP, A2A, and NLWeb in the context of AI agents.</p>
+<p>• <strong>Explain</strong> how each protocol facilitates communication and interaction between LLMs, tools, and other agents.</p>
+<p>• <strong>Recognize</strong> the distinct roles each protocol plays in building complex agentic systems.</p>
+<h2 id="model-context-protocol">Model Context Protocol</h2>
+<p>The <strong>Model Context Protocol (MCP)</strong> is an open standard that provides standardized way for applications to provide context and tools to LLMs. This enables a "universal adaptor" to different data sources and tools that AI Agents can connect to in a consistent way.</p>
+<p>Let’s look at the components of MCP, the benefits compared to direct API usage, and an example of how AI agents might use an MCP server.</p>
+<h3 id="mcp-core-components">MCP Core Components</h3>
+<p>MCP operates on a <strong>client-server architecture</strong> and the core components are:</p>
+<p>• <strong>Hosts</strong> are LLM applications (for example a code editor like VSCode) that start the connections to an MCP Server.</p>
+<p>• <strong>Clients</strong> are components within the host application that maintain one-to-one connections with servers.</p>
+<p>• <strong>Servers</strong> are lightweight programs that expose specific capabilities.</p>
+<p>Included in the protocol are three core primitives which are the capabilities of an MCP Server:</p>
+<p>• <strong>Tools</strong>: These are discrete actions or functions an AI agent can call to perform an action. For example, a weather service might expose a "get weather" tool, or an e-commerce server might expose a "purchase product" tool. MCP servers advertise each tool's name, description, and input/output schema in their capabilities listing.</p>
+<p>• <strong>Resources</strong>: These are read-only data items or documents that an MCP server can provide, and clients can retrieve them on demand. Examples include file contents, database records, or log files. Resources can be text (like code or JSON) or binary (like images or PDFs).</p>
+<p>• <strong>Prompts</strong>: These are predefined templates that provide suggested prompts, allowing for more complex workflows.</p>
+<h3 id="benefits-of-mcp">Benefits of MCP</h3>
+<p>MCP offers significant advantages for AI Agents:</p>
+<p>• <strong>Dynamic Tool Discovery</strong>: Agents can dynamically receive a list of available tools from a server along with descriptions of what they do. This contrasts with traditional APIs, which often require static coding for integrations, meaning any API change necessitates code updates. MCP offers an "integrate once" approach, leading to greater adaptability.</p>
+<p>• <strong>Interoperability Across LLMs</strong>: MCP works across different LLMs, providing flexibility to switch core models to evaluate for better performance.</p>
+<p>• <strong>Standardized Security</strong>: MCP includes a standard authentication method, improving scalability when adding access to additional MCP servers. This is simpler than managing different keys and authentication types for various traditional APIs.</p>
+<h3 id="mcp-example">MCP Example</h3>
+<p><img alt="MCP Diagram" src="./images/mcp-diagram.png"></p>
+<p>Imagine a user wants to book a flight using an AI assistant powered by MCP.</p>
+<ol>
+<li>
+<p><strong>Connection</strong>: The AI assistant (the MCP client) connects to an MCP server provided by an airline.</p>
+</li>
+<li>
+<p><strong>Tool Discovery</strong>: The client asks the airline's MCP server, "What tools do you have available?" The server responds with tools like "search flights" and "book flights".</p>
+</li>
+<li>
+<p><strong>Tool Invocation</strong>: You then ask the AI assistant, "Please search for a flight from Portland to Honolulu." The AI assistant, using its LLM, identifies that it needs to call the "search flights" tool and passes the relevant parameters (origin, destination) to the MCP server.</p>
+</li>
+<li>
+<p><strong>Execution and Response</strong>: The MCP server, acting as a wrapper, makes the actual call to the airline's internal booking API. It then receives the flight information (e.g., JSON data) and sends it back to the AI assistant.</p>
+</li>
+<li>
+<p><strong>Further Interaction</strong>: The AI assistant presents the flight options. Once you select a flight, the assistant might invoke the "book flight" tool on the same MCP server, completing the booking.</p>
+</li>
+</ol>
+<h2 id="agent-to-agent-protocol-a2a">Agent-to-Agent Protocol (A2A)</h2>
+<p>While MCP focuses on connecting LLMs to tools, the <strong>Agent-to-Agent (A2A) protocol</strong> takes it a step further by enabling communication and collaboration between different AI agents.  A2A connects AI agents across different organizations, environments and tech stacks to complete a shared task.</p>
+<p>We’ll examine the components and benefits of A2A, along with an example of how it could be applied in our travel application.</p>
+<p>The <a href="./code_samples/11-a2a-agent-framework.ipynb">travel-agent notebook</a> passes messages between agents in one Python process. It uses the <a href="../00-course-setup/README.md">standard course setup</a>, not an A2A client or server.</p>
+<p>To connect to a remote A2A agent instead, install the <a href="./code_samples/requirements-a2a.txt">optional A2A requirements</a> in the same environment. From the repository root, run <code>python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt</code>. This installs Microsoft's preview <code>agent-framework-a2a</code> adapter and the compatible <code>a2a-sdk</code> protocol library. See <a href="https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python">Connect to an A2A agent</a> for a client example.</p>
+<h3 id="a2a-core-components">A2A Core Components</h3>
+<p>A2A focuses on enabling communication between agents and having them work together to complete a subtask of user. Each component of the protocol contributes to this:</p>
+<h4 id="agent-card">Agent Card</h4>
+<p>Similar to how an MCP server shares a list of tools, an Agent Card has:
+- The Name of the Agent .
+- A <strong>description of the general tasks</strong> it completes.
+- A <strong>list of specific skills</strong> with descriptions to help other agents (or even human users) understand when and why they would want to call that agent.
+- The <strong>current Endpoint URL</strong> of the agent
+- The <strong>version</strong> and <strong>capabilities</strong> of the agent such as streaming responses and push notifications.</p>
+<h4 id="agent-executor">Agent Executor</h4>
+<p>The Agent Executor is responsible for <strong>passing the context of the user chat to the remote agent</strong>, the remote agent needs this to understand the task that needs to be completed. In an A2A server, an agent uses its own Large Language Model (LLM) to parse incoming requests and execute tasks using its own internal tools.</p>
+<h4 id="artifact">Artifact</h4>
+<p>Once a remote agent has completed the requested task, its work product is created as an artifact.  An artifact <strong>contains the result of the agent's work</strong>, a <strong>description of what was completed</strong>, and the <strong>text context</strong> that is sent through the protocol. After the artifact is sent, the connection with the remote agent is closed until it is needed again.</p>
+<h4 id="event-queue">Event Queue</h4>
+<p>This component is used for <strong>handling updates and passing messages</strong>. It is particularly important in production for agentic systems to prevent the connection between agents from being closed before a task is completed, especially when task completion times can take a longer time.</p>
+<h3 id="benefits-of-a2a">Benefits of A2A</h3>
+<p>• <strong>Enhanced Collaboration</strong>: It enables agents from different vendors and platforms to interact, share context, and work together, facilitating seamless automation across traditionally disconnected systems.</p>
+<p>• <strong>Model Selection Flexibility</strong>: Each A2A agent can decide which LLM it uses to service its requests, allowing for optimized or fine-tuned models per agent, unlike a single LLM connection in some MCP scenarios.</p>
+<p>• <strong>Built-in Authentication</strong>: Authentication is integrated directly into the A2A protocol, providing a robust security framework for agent interactions.</p>
+<h3 id="a2a-example">A2A Example</h3>
+<p><img alt="A2A Diagram" src="./images/A2A-Diagram.png"></p>
+<p>Let's expand on our travel booking scenario, but this time using A2A.</p>
+<ol>
+<li>
+<p><strong>User Request to Multi-Agent</strong>: A user interacts with a "Travel Agent" A2A client/agent, perhaps by saying, "Please book an entire trip to Honolulu for next week, including flights, a hotel, and a rental car".</p>
+</li>
+<li>
+<p><strong>Orchestration by Travel Agent</strong>: The Travel Agent receives this complex request. It uses its LLM to reason about the task and determine that it needs to interact with other specialized agents.</p>
+</li>
+<li>
+<p><strong>Inter-Agent Communication</strong>: The Travel Agent then uses the A2A protocol to connect to downstream agents, such as an "Airline Agent," a "Hotel Agent," and a "Car Rental Agent" that are created by different companies.</p>
+</li>
+<li>
+<p><strong>Delegated Task Execution</strong>: The Travel Agent sends specific tasks to these specialized agents (e.g., "Find flights to Honolulu," "Book a hotel," "Rent a car"). Each of these specialized agents, running their own LLMs and utilizing their own tools (which could be MCP servers themselves), performs its specific part of the booking.</p>
+</li>
+<li>
+<p><strong>Consolidated Response</strong>: Once all downstream agents complete their tasks, the Travel Agent compiles the results (flight details, hotel confirmation, car rental booking) and sends a comprehensive, chat-style response back to the user.</p>
+</li>
+</ol>
+<h2 id="natural-language-web-nlweb">Natural Language Web (NLWeb)</h2>
+<p>Websites have long been the primary way for users to access information and data across the internet.</p>
+<p>Let us look at the different components of NLWeb, the benefits of NLWeb and an example how our NLWeb works by looking at our travel application.</p>
+<h3 id="components-of-nlweb">Components of NLWeb</h3>
+<ul>
+<li>
+<p><strong>NLWeb Application (Core Service Code)</strong>: The system that processes natural language questions. It connects the different parts of the platform to create responses. You can think of it as the <strong>engine that powers the natural language features</strong> of a website.</p>
+</li>
+<li>
+<p><strong>NLWeb Protocol</strong>: This is a <strong>basic set of rules for natural language interaction</strong> with a website. It sends back responses in JSON format (often using Schema.org). Its purpose is to create a simple foundation for the “AI Web,” in the same way that HTML made it possible to share documents online.</p>
+</li>
+<li>
+<p><strong>MCP Server (Model Context Protocol Endpoint)</strong>: Each NLWeb setup also works as an <strong>MCP server</strong>. This means it can <strong>share tools (like an “ask” method) and data</strong> with other AI systems. In practice, this makes the website’s content and abilities usable by AI agents, allowing the site to become part of the wider “agent ecosystem.”</p>
+</li>
+<li>
+<p><strong>Embedding Models</strong>: These models are used to <strong>convert website content into numerical representations called vectors</strong> (embeddings). These vectors capture meaning in a way computers can compare and search. They are stored in a special database, and users can choose which embedding model they want to use.</p>
+</li>
+<li>
+<p><strong>Vector Database (Retrieval Mechanism)</strong>: This database <strong>stores the embeddings of the website content</strong>. When someone asks a question, NLWeb checks the vector database to quickly find the most relevant information. It gives a fast list of possible answers, ranked by similarity. NLWeb works with different vector storage systems such as Qdrant, Snowflake, Milvus, Azure AI Search, and Elasticsearch.</p>
+</li>
+</ul>
+<h3 id="nlweb-by-example">NLWeb by Example</h3>
+<p><img alt="NLWeb" src="./images/nlweb-diagram.png"></p>
+<p>Consider our travel booking website again, but this time, it's powered by NLWeb.</p>
+<ol>
+<li>
+<p><strong>Data Ingestion</strong>: The travel website's existing product catalogs (e.g., flight listings, hotel descriptions, tour packages) are formatted using Schema.org or loaded via RSS feeds. NLWeb's tools ingest this structured data, create embeddings, and store them in a local or remote vector database.</p>
+</li>
+<li>
+<p><strong>Natural Language Query (Human)</strong>: A user visits the website and, instead of navigating menus, types into a chat interface: "Find me a family-friendly hotel in Honolulu with a pool for next week".</p>
+</li>
+<li>
+<p><strong>NLWeb Processing</strong>: The NLWeb application receives this query. It sends the query to an LLM for understanding and simultaneously searches its vector database for relevant hotel listings.</p>
+</li>
+<li>
+<p><strong>Accurate Results</strong>: The LLM helps to interpret the search results from the database, identify the best matches based on "family-friendly," "pool," and "Honolulu" criteria, and then formats a natural language response. Crucially, the response refers to actual hotels from the website's catalog, avoiding made-up information.</p>
+</li>
+<li>
+<p><strong>AI Agent Interaction</strong>: Because NLWeb serves as an MCP server, an external AI travel agent could also connect to this website's NLWeb instance. The AI agent could then use the <code>ask</code> MCP method to query the website directly: <code>ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")</code>. The NLWeb instance would process this, leveraging its database of restaurant information (if loaded), and return a structured JSON response.</p>
+</li>
+</ol>
+<h3 id="got-more-questions-about-mcpa2anlweb">Got More Questions about MCP/A2A/NLWeb?</h3>
+<p>Join the <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> to meet with other learners, attend office hours and get your AI Agents questions answered.</p>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://aka.ms/mcp-for-beginners">MCP for Beginners</a>  </li>
+<li><a href="https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python">Agent Framework MCP tools</a></li>
+<li><a href="https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x">Migrate to MCP SDK 2.x</a></li>
+<li><a href="https://github.com/nlweb-ai/NLWeb">NLWeb Repo</a></li>
+<li><a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&amp;pivots=programming-language-python">Microsoft Agent Framework</a></li>
+</ul>
+<h2 id="previous-lesson">Previous Lesson</h2>
+<p><a href="../10-ai-agents-production/README.html">AI Agents in Production</a></p>
+<h2 id="next-lesson">Next Lesson</h2>
+<p><a href="../12-context-engineering/README.html">Context Engineering for AI Agents</a></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>故障排除、风险表及注意事项</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">故障排除、风险表及注意事项</h1>
+<h2 id="400">400错误故障排除</h2>
+<table>
+<thead>
+<tr>
+<th>错误</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>missing_required_parameter: tools[0].name</code></td>
+<td>工具定义使用了旧的聊天完成嵌套格式</td>
+</tr>
+<tr>
+<td><code>unknown_parameter: input[N].tool_calls</code></td>
+<td>多轮工具结果使用了旧的聊天完成格式</td>
+</tr>
+<tr>
+<td><code>invalid_function_parameters: 'required' is required</code></td>
+<td><code>strict: true</code> 的工具缺少 <code>required</code> 数组</td>
+</tr>
+<tr>
+<td><code>invalid_function_parameters: 'additionalProperties' is required</code></td>
+<td><code>strict: true</code> 的工具缺少 <code>additionalProperties: false</code></td>
+</tr>
+<tr>
+<td><code>invalid input[N].id: Expected an ID that begins with 'fc'</code></td>
+<td>少样本 function_call ID 前缀错误</td>
+</tr>
+<tr>
+<td><code>missing_required_parameter: text.format.name</code></td>
+<td>为格式字典添加 <code>"name"</code> 键（例如 <code>"name": "Output"</code>）</td>
+</tr>
+<tr>
+<td><code>invalid_type: text.format</code></td>
+<td>确保 <code>text.format</code> 是包含 <code>type</code>、<code>name</code>、<code>strict</code>、<code>schema</code> 键的字典 — 而非字符串</td>
+</tr>
+<tr>
+<td><code>invalid input content type</code></td>
+<td>使用 <code>input_text</code>/<code>output_text</code> 内容类型代替聊天 <code>text</code></td>
+</tr>
+<tr>
+<td><code>invalid input content type</code>（图片）</td>
+<td>图片内容仍使用 <code>"type": "image_url"</code></td>
+</tr>
+<tr>
+<td><code>Expected object, got string</code> 在 <code>image_url</code> 上</td>
+<td><code>image_url</code> 仍是嵌套对象 <code>{"url": "..."}</code></td>
+</tr>
+<tr>
+<td><code>integer below minimum value</code> 针对 <code>max_output_tokens</code></td>
+<td>Azure OpenAI 最小值为 <strong>16</strong>。测试中使用 50+，生产中使用 1000+。</td>
+</tr>
+<tr>
+<td>流式传输时出现 <code>429 Too Many Requests</code></td>
+<td>请求频率限制。将流式传输包裹在 <code>try/except</code>，向前端返回错误 JSON，实现重试/退避。</td>
+</tr>
+<tr>
+<td>内容过滤错误时出现 <code>KeyError: 'innererror'</code></td>
+<td>内容过滤错误体结构在 Responses API 中变更</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_2">迁移风险表</h2>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>可能错误</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空的 <code>output_text</code> / 响应被截断</td>
+<td>对推理模型 <code>max_output_tokens</code> 过低</td>
+<td>设置 <code>max_output_tokens=1000</code> 或更高 — 推理令牌计入限制</td>
+</tr>
+<tr>
+<td><code>400 invalid_type: text.format</code></td>
+<td>传入了 <code>response_format</code> 字符串而非 <code>text.format</code> 字典</td>
+<td>使用 <code>text={"format": {"type": "json_schema", "name": "...", "strict": True, "schema": {...}}}</code></td>
+</tr>
+<tr>
+<td><code>/openai/v1/responses</code> 返回 <code>404 Not Found</code></td>
+<td>错误的 <code>base_url</code> — 缺少 <code>/openai/v1/</code> 后缀</td>
+<td>确保 <code>base_url=f"{endpoint}/openai/v1/"</code>（包括尾部斜杠）</td>
+</tr>
+<tr>
+<td>切换到 <code>OpenAI()</code> 后出现 <code>401 Unauthorized</code></td>
+<td><code>api_key</code> 未设置或令牌提供者传递不正确</td>
+<td>对于 EntraID：<code>api_key=token_provider</code>（可调用）。对 API 密钥：<code>api_key=os.environ["AZURE_OPENAI_API_KEY"]</code></td>
+</tr>
+<tr>
+<td>模型返回 <code>deployment not found</code></td>
+<td><code>model</code> 参数与 Azure 部署名称不符</td>
+<td>使用 <code>model=os.environ["AZURE_OPENAI_DEPLOYMENT"]</code> — 它是部署名称，不是模型名称</td>
+</tr>
+<tr>
+<td><code>json.loads(resp.output_text)</code> 抛出 <code>JSONDecodeError</code></td>
+<td>未强制执行 schema 或模型不支持严格 JSON</td>
+<td>确保 schema 中有 <code>"strict": True</code>，并确认模型支持结构化输出</td>
+</tr>
+<tr>
+<td>流式传输无 <code>delta</code> 事件</td>
+<td>检查了错误的事件类型</td>
+<td>过滤条件应为 <code>event.type == "response.output_text.delta"</code>，而非聊天的 <code>chat.completion.chunk</code></td>
+</tr>
+<tr>
+<td>迁移后图片输入出现 <code>400</code> 错误</td>
+<td>图片内容类型未更新</td>
+<td>将 <code>"type": "image_url"</code> 改为 <code>"type": "input_image"</code>，并将 <code>"image_url": {"url": "..."}</code> 展平为 <code>"image_url": "..."</code>（纯字符串）</td>
+</tr>
+<tr>
+<td>工具调用无限循环</td>
+<td>后续 <code>input</code> 缺少工具结果</td>
+<td>执行完工具后，在下一次请求的 <code>input</code> 中追加 <code>{"type": "function_call_output", "call_id": ..., "output": ...}</code> 项</td>
+</tr>
+<tr>
+<td>GPT-5 或 o 系列出现 <code>temperature</code> 错误</td>
+<td>明确指定了非 1 的 <code>temperature</code> 值</td>
+<td>移除 <code>temperature</code> 或设为 <code>1</code>，适用于 GPT-5 和 o 系列模型（o1、o3-mini、o3、o4-mini）</td>
+</tr>
+<tr>
+<td>o 系列出现 <code>top_p</code> 错误</td>
+<td>不支持 <code>top_p</code></td>
+<td>针对 o 系列模型移除 <code>top_p</code></td>
+</tr>
+<tr>
+<td>不识别 <code>max_completion_tokens</code></td>
+<td>使用了 Azure 特有参数</td>
+<td>用 <code>max_output_tokens</code> 替代。对 o 系列设置为 4096+（推理令牌计入限制）。</td>
+</tr>
+<tr>
+<td>o 系列输出为空或被截断</td>
+<td><code>max_output_tokens</code> 过低</td>
+<td>o 系列内部使用推理令牌。设置 <code>max_output_tokens=4096</code> 或更高，避免 500–1000。</td>
+</tr>
+<tr>
+<td><code>400 integer_below_min_value</code> 针对 <code>max_output_tokens</code></td>
+<td>值低于 16</td>
+<td>Azure OpenAI 强制 <code>max_output_tokens &gt;= 16</code>。烟雾测试用 50+，生产用 1000+。</td>
+</tr>
+<tr>
+<td>流程中出现 <code>429 Too Many Requests</code></td>
+<td>被 Azure OpenAI 限速</td>
+<td>流被无声中断且不报错。始终将 <code>async for event in await coroutine:</code> 包裹在 <code>try/except</code> 中，向前端返回 <code>{"error": str(e)}</code>。</td>
+</tr>
+<tr>
+<td><code>AzureDeveloperCliCredential</code> 报 <code>CredentialUnavailableError</code></td>
+<td>租户错误或未登录</td>
+<td>明确传递 <code>tenant_id=os.getenv("AZURE_TENANT_ID")</code>。本地运行 <code>azd auth login --tenant &lt;tenant-id&gt;</code>。</td>
+</tr>
+<tr>
+<td>使用 GitHub 模型（<code>models.github.ai</code>）时出现 <code>404 Not Found</code></td>
+<td>GitHub 模型不支持 Responses API</td>
+<td>完全移除 GitHub 模型代码路径。使用 Azure OpenAI、OpenAI 或兼容的本地端点（例如支持 Responses 的 Ollama）。</td>
+</tr>
+<tr>
+<td>MAF <code>OpenAIChatCompletionClient</code> 仍使用聊天完成</td>
+<td>1.0.0 及以上版本使用遗留 MAF 客户端</td>
+<td>在 MAF 1.0.0+ 中，<code>OpenAIChatClient</code> 默认使用 Responses API。用 <code>OpenAIChatClient</code> 替换 <code>OpenAIChatCompletionClient</code>。1.0.0 之前版本，升级 <code>agent-framework-openai&gt;=1.0.0</code>。</td>
+</tr>
+<tr>
+<td>LangChain 代理工具调用返回空或失败</td>
+<td><code>ChatOpenAI</code> 未使用 Responses API</td>
+<td>在 <code>ChatOpenAI(...)</code> 中添加 <code>use_responses_api=True</code>。响应消息 <code>.content</code> 改 <code>.text</code>。</td>
+</tr>
+<tr>
+<td>内容过滤错误处理器中出现 <code>KeyError: 'innererror'</code></td>
+<td>Responses API 中错误体结构变更</td>
+<td>重写 <code>error.body["innererror"]["content_filter_result"]["jailbreak"]</code> 为 <code>error.body["content_filters"][0]["content_filter_results"]["jailbreak"]</code>。<code>innererror</code> 包装已去除，内容过滤详情现分布于顶层 <code>content_filters</code> 数组内的复数 <code>content_filter_results</code>。</td>
+</tr>
+<tr>
+<td>直接调用 <code>/openai/deployments/.../chat/completions</code> 返回 404</td>
+<td>旧聊天完成 REST 端点</td>
+<td>重写 URL 为 <code>/openai/v1/responses</code>。请求体改为：<code>messages</code> → <code>input</code>，添加 <code>max_output_tokens</code> + <code>store: false</code>，去除 <code>api-version</code> 查询参数。响应解析改为：<code>choices[0].message.content</code> → <code>output[0].content[0].text</code>（注意：<code>output_text</code> 是 SDK 便利属性，不在原始 REST JSON 中）。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_3">注意事项</h2>
+<ol>
+<li>如果你之前用聊天完成管理会话状态，改用 Responses 时需显式管理你自己的状态。</li>
+<li>建议使用 <code>max_output_tokens</code> 代替遗留的 <code>max_tokens</code>。</li>
+<li>迁移至 <code>gpt-5</code> 时，确保未指定 <code>temperature</code> 或值为 <code>1</code>。</li>
+<li>将聊天的 <code>content[].type: "text"</code> 替换为 Responses 的 <code>content[].type: "input_text"</code>，适用于用户/系统输入。</li>
+<li>对 <code>text.format</code>，提供正确的字典（例如 <code>{"type": "json_schema", "name": "Output", "schema": ..., "strict": True}</code>），而非纯字符串。</li>
+<li>Responses 不支持 <code>seed</code> 参数；从请求中移除它。</li>
+<li><strong>推理</strong>：仅在原代码已使用推理时包含 <code>reasoning</code>。不要对未使用推理的 API 调用添加 <code>reasoning</code> — 许多非推理模型不支持此参数。</li>
+<li><strong><code>max_output_tokens</code> 大小</strong>：针对推理模型（GPT-5-mini、GPT-5、o 系列），使用 <code>max_output_tokens=4096</code> 或更高 — 非 50–1000。模型在生成可见输出前使用推理令牌；限制过低会导致响应被截断或为空。</li>
+<li><strong>o 系列 <code>max_completion_tokens</code></strong>：如果原代码使用了 o 系列特有的 <code>max_completion_tokens</code>，请替换为 <code>max_output_tokens</code>。Responses API 不接受 <code>max_completion_tokens</code>。</li>
+<li><strong>o 系列 <code>reasoning_effort</code></strong>：若原代码使用了 <code>reasoning_effort</code>（low/medium/high），迁移时在 Responses API 调用中用 <code>reasoning={"effort": "&lt;value&gt;"}</code> 表示。</li>
+<li><strong>o 系列流式延迟</strong>：o 系列模型在生成输出前进行内部推理。流式时，首次出现 <code>response.output_text.delta</code> 事件前会有较长延迟。这是正常现象——模型在推理，而非卡死。</li>
+<li><strong><code>_azure_ad_token_provider</code> 已移除</strong>：<code>AsyncOpenAI</code> / <code>OpenAI</code> 不再有 <code>_azure_ad_token_provider</code> 属性。测试或代码访问该属性会报 <code>AttributeError</code>。令牌提供者作为 <code>api_key</code> 传入，且客户端对象不可检查此属性。</li>
+<li><strong>快照/金丝雀文件</strong>：若测试套件使用快照测试，<strong>所有</strong>包含聊天完成流式模式（<code>choices[0]</code>、<code>content_filter_results</code>、<code>function_call</code> 等）的快照文件必须更新为新的 Responses 形态。这点容易遗漏，且会导致快照断言失败。</li>
+<li><strong>Mock monkeypatch 路径</strong>：monkeypatch 目标从 <code>openai.resources.chat.AsyncCompletions.create</code> 改为 <code>openai.resources.responses.AsyncResponses.create</code>（同步为 <code>Responses.create</code>）。使用旧路径不会报错但无效 —— mock 不生效，测试调用真实 API 或失败。</li>
+<li><strong><code>input</code> 非 <code>messages</code></strong>：Mock 函数必须读取 <code>kwargs.get("input")</code>，而非 <code>kwargs.get("messages")</code>。Responses API 使用 <code>input</code> 表示会话历史。</li>
+<li><strong>环境变量命名</strong>：Azure 身份 SDK 使用 <code>AZURE_CLIENT_ID</code>（非 <code>AZURE_OPENAI_CLIENT_ID</code>）作为 <code>ManagedIdentityCredential(client_id=...)</code>。测试、<code>.env</code> 文件、应用设置和 Bicep/基础设施中请做好调整。</li>
+<li><strong><code>max_output_tokens</code> 最小值为 16</strong>：Azure OpenAI 拒绝小于 16 的值，报 <code>400 integer_below_min_value</code>。烟雾测试使用 50，生产使用 1000+。旧的 <code>max_tokens</code> 没有此限制。</li>
+<li><strong><code>AzureDeveloperCliCredential</code> 的 <code>tenant_id</code><strong>：当 Azure OpenAI 资源位于不同租户时，</strong>必须</strong>显式传入 <code>tenant_id</code> — <code>AzureDeveloperCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID"))</code>。否则该凭据会默认错误租户，返回 <code>401</code>。</li>
+<li>
+<p><strong>流式中速率限制表现不同</strong>：聊天完成时，429 通常阻止流开始。Responses API 流式，429 可发生在<strong>流中途</strong> — 异步迭代器抛出异常。务必将流循环包裹在 <code>try/except</code>，向前端返回错误 JSON 行，方便优雅处理。</p>
+</li>
+<li>
+<p><strong>Web 应用必须进行流错误处理</strong>：模式 <code>try: async for event in await coroutine: ... except Exception as e: yield json.dumps({"error": str(e)})</code> 至关重要。若无此处理，SSE/JSONL 流在任何服务器端错误时会静默终止，前端将卡死。</p>
+</li>
+<li><strong>工具定义必须使用扁平格式</strong>：Responses API 期待的是 <code>{"type": "function", "name": ..., "parameters": ...}</code> — 不接受 Chat Completions 嵌套格式 <code>{"type": "function", "function": {"name": ..., "parameters": ...}}</code>。这是函数调用代码迁移中最常见的错误。</li>
+<li><strong><code>pydantic_function_tool()</code> 不兼容</strong>：<code>openai.pydantic_function_tool()</code> 辅助方法仍然生成旧的嵌套格式。不要将其与 <code>responses.create()</code> 一起使用。应手动定义工具架构或扁平化输出。</li>
+<li><strong>工具结果使用 <code>function_call_output</code>，而非 <code>role: tool</code></strong>：执行工具后，应附加 <code>{"type": "function_call_output", "call_id": ..., "output": ...}</code> — 而不是 <code>{"role": "tool", "tool_call_id": ..., "content": ...}</code>。对于助理的工具请求，用 <code>messages.extend(response.output)</code> — 不要手动使用 <code>{"role": "assistant", "tool_calls": [...]}</code> 字典。</li>
+<li><strong><code>strict: true</code> 需要 <code>required</code> + <code>additionalProperties: false</code></strong>：当在工具上使用 <code>strict: true</code> 时，每个属性必须列在 <code>required</code> 数组中，并且 <code>additionalProperties</code> 必须为 <code>false</code>。缺少任意一项都会导致 400 错误。</li>
+<li><strong>函数调用 ID 需特定前缀</strong>：当在 <code>input</code> 中提供少量 <code>function_call</code> 项时，<code>id</code> 字段必须以 <code>fc_</code> 开头，<code>call_id</code> 字段必须以 <code>call_</code> 开头（例如 <code>"id": "fc_example1", "call_id": "call_example1"</code>）。旧的 Chat Completions 使用 <code>call_</code> 作为 <code>id</code> 前缀会被拒绝。</li>
+<li><strong>GitHub Models 不支持 Responses API</strong>：如果应用有 GitHub Models 代码路径（<code>base_url</code> 指向 <code>models.github.ai</code> 或 <code>models.inference.ai.azure.com</code>），请完全移除。没有迁移路径 — 请切换到 Azure OpenAI、OpenAI 或兼容的本地端点。</li>
+<li><strong>内容过滤错误体结构有变</strong>：Chat Completions 错误使用 <code>error.body["innererror"]["content_filter_result"]</code>（单数）。Responses API 错误使用 <code>error.body["content_filters"][0]["content_filter_results"]</code>（复数，并在数组内）。<code>innererror</code> 键已不存在。直接访问 <code>innererror</code> 的代码迁移时会在运行时触发 <code>KeyError</code> — 这很容易被忽视，因为只有当内容过滤真正触发时才会出现。迁移时务必 grep 查找 <code>innererror</code>。</li>
+<li><strong>原始 HTTP 调用需改写 URL + 请求体</strong>：直接调用 Azure OpenAI REST（通过 <code>requests</code>、<code>httpx</code>、<code>aiohttp</code>）且使用 <code>/openai/deployments/{name}/chat/completions?api-version=...</code> 的应用，必须切换至 <code>/openai/v1/responses</code>。请求体使用 <code>input</code> 替代 <code>messages</code>，且需要 <code>max_output_tokens</code> 和 <code>store</code>，并且移除 <code>api-version</code> 查询参数。响应体文本位于 <code>output[0].content[0].text</code> — <strong>不是</strong> <code>output_text</code>，后者是 SDK 的便利属性，不存在于原始 REST JSON 中。</li>
+</ol>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

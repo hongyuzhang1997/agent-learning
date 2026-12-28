@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>智能体冒烟测试</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">智能体冒烟测试</h1>
+<p>此文件夹包含 <strong>冒烟测试目录</strong> 用于本课程中构建的智能体。
+冒烟测试是一种成本低、速度快的检查，用于确认 <strong>已部署的 Microsoft Foundry 托管
+智能体</strong> 可访问、能够响应，并遵循其最基本的提示
+预期。这是第一道关卡——不能替代完整评估
+流程，相关内容请参见 <a href="../10-ai-agents-production/README.html">第10课</a> 和
+<a href="../16-deploying-scalable-agents/README.html">第16课</a>.</p>
+<p>这些目录供 <a href="https://github.com/marketplace/actions/ai-smoke-test">AI Smoke Test</a>
+GitHub Action 通过 <a href="../../../.github/workflows/smoke-test.yml"><code>.github/workflows/smoke-test.yml</code></a>
+工作流使用。</p>
+<h2 id="_2">如何运行</h2>
+<ol>
+<li><strong>部署该课程的智能体</strong> 作为托管智能体部署到 Microsoft Foundry (参见
+   第16课了解部署工作流)。请记下 <strong>智能体名称</strong> 以及你的
+   <strong>Foundry 项目端点</strong>.</li>
+<li>添加以下仓库机密 (设置 → 机密和变量 → Actions):
+   <code>AZURE_CLIENT_ID</code>, <code>AZURE_TENANT_ID</code>, <code>AZURE_SUBSCRIPTION_ID</code>。联合
+   身份仅调用已部署的智能体；请分配 <strong>Foundry Agent Consumer</strong>
+   角色；如果要测试多个智能体，也可以在项目范围内分配。它不
+   需要开发者的 <strong>Foundry User</strong> 角色。参见 <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry">Foundry RBAC</a>.</li>
+<li>从 <strong>Actions 选项卡中</strong> 运行 <strong>Smoke-test hosted agents</strong> 并选择
+   <code>tests_file</code> 该课程对应的，然后提供匹配的 <code>agent_name</code> 和
+   <code>project_endpoint</code>.</li>
+</ol>
+<h2 id="_3">目录 → 课程 → 智能体名称</h2>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>课程</th>
+<th>将智能体部署为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../tests/lesson-01-smoke-tests.json"><code>lesson-01-smoke-tests.json</code></a></td>
+<td><a href="../01-intro-to-ai-agents/README.html">01 – AI 智能体简介</a></td>
+<td><code>TravelAgent</code></td>
+</tr>
+<tr>
+<td><a href="../../../tests/lesson-04-smoke-tests.json"><code>lesson-04-smoke-tests.json</code></a></td>
+<td><a href="../04-tool-use/README.html">04 – 工具使用</a></td>
+<td><code>TravelToolAgent</code></td>
+</tr>
+<tr>
+<td><a href="../../../tests/lesson-05-smoke-tests.json"><code>lesson-05-smoke-tests.json</code></a></td>
+<td><a href="../05-agentic-rag/README.html">05 – 智能体 RAG</a></td>
+<td><code>TravelRAGAgent</code></td>
+</tr>
+<tr>
+<td><a href="../../../tests/lesson-16-smoke-tests.json"><code>lesson-16-smoke-tests.json</code></a></td>
+<td><a href="../16-deploying-scalable-agents/README.html">16 – 部署可扩展的智能体</a></td>
+<td><code>ContosoSupportAgent</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">哪些课程包含冒烟测试？</h2>
+<p>冒烟测试适用于以下课程：你会在这些课程中 <strong>部署一个智能体，</strong> 其文本回复可以
+与已知内容进行断言比对。概念性课程、仅在本地运行的课程，
+或会生成非确定性创意输出的课程会被有意排除：</p>
+<ul>
+<li><strong>第17课 (创建本地 AI 智能体)</strong> 完全在你的工作站上运行，使用
+  Foundry Local，且不会 <strong>向外</strong> 提供 Foundry Responses 端点，因此此
+  操作不适用。请在本地运行笔记本进行验证。</li>
+<li>设计模式和理论课程 (02, 03, 06, 07, 09, 12) 不会提供一个可
+  部署的智能体供冒烟测试。</li>
+</ul>
+<h2 id="_5">目录架构 (快速参考)</h2>
+<p>每个目录都是一个 JSON 文档，包含顶层 <code>tests</code> 数组。每个条目都会 POST
+一个提示，并对回复进行断言：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>打印在日志中的唯一步骤标识符。</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>人类可读的用途说明。</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>发送给智能体的消息。</td>
+</tr>
+<tr>
+<td><code>assertions.status</code></td>
+<td>预期的 HTTP 状态码 (默认值为 200).</td>
+</tr>
+<tr>
+<td><code>assertions.contains_any</code></td>
+<td>回复包含以下任一子字符串即通过。</td>
+</tr>
+<tr>
+<td><code>assertions.contains_all</code></td>
+<td>回复包含所有子字符串即通过。</td>
+</tr>
+<tr>
+<td><code>assertions.contains_none</code></td>
+<td>回复不包含其中任何子字符串即通过。</td>
+</tr>
+<tr>
+<td><code>save_response_id_as</code></td>
+<td>保存回复 ID，供后续多轮步骤使用。</td>
+</tr>
+<tr>
+<td><code>use_previous_response_id</code></td>
+<td>将本轮消息与已保存的回复 ID 链接后发送。</td>
+</tr>
+</tbody>
+</table>
+<p>断言采用不区分大小写的子字符串检查。请参见
+<a href="https://github.com/marketplace/actions/ai-smoke-test">操作文档</a> 了解
+完整架构，包括由 Foundry 管理的对话资源。</p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

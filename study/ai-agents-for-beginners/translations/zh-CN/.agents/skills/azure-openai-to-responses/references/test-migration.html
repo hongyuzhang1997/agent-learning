@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>测试基础设施迁移</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">测试基础设施迁移</h1>
+<p>当将代码库从 Chat Completions 迁移到 Responses API 时，<strong>测试会以可预测的方式失败</strong>。本参考资料涵盖了需要修复的内容。</p>
+<hr>
+<h2 id="python-pytest">模拟流式响应（Python pytest）</h2>
+<h3 id="_2">核心模拟类</h3>
+<pre><code class="language-python">class MockResponseEvent:
+    &quot;&quot;&quot;Simulates a Responses API streaming event.&quot;&quot;&quot;
+    def __init__(self, event_type: str, delta: str | None = None):
+        self.type = event_type
+        self.delta = delta
+
+class AsyncResponseIterator:
+    &quot;&quot;&quot;Async iterator that yields Responses API streaming events from a string answer.&quot;&quot;&quot;
+    def __init__(self, answer: str):
+        self.event_index = 0
+        self.events = []
+        for i, word in enumerate(answer.split(&quot; &quot;)):
+            # 保留空白：除了第一个单词外，在所有单词前加空格
+            if i &gt; 0:
+                word = &quot; &quot; + word
+            self.events.append(MockResponseEvent(&quot;response.output_text.delta&quot;, delta=word))
+        self.events.append(MockResponseEvent(&quot;response.completed&quot;))
+
+    def __aiter__(self):
+        return self
+
+    async def __anext__(self):
+        if self.event_index &lt; len(self.events):
+            event = self.events[self.event_index]
+            self.event_index += 1
+            return event
+        raise StopAsyncIteration
+</code></pre>
+<h3 id="_3">按消息内容路由模拟响应</h3>
+<p>真实应用根据提示提供不同的答案。按 <code>input</code> 路由（不是 <code>messages</code>）：</p>
+<pre><code class="language-python">async def mock_acreate(*args, **kwargs):
+    # 响应 API 使用 'input' 而不是 'messages'
+    last_message = kwargs.get(&quot;input&quot;, [])[-1][&quot;content&quot;]
+    if last_message == &quot;What is the capital of France?&quot;:
+        return AsyncResponseIterator(&quot;The capital of France is Paris.&quot;)
+    elif last_message == &quot;What is the capital of Germany?&quot;:
+        return AsyncResponseIterator(&quot;The capital of Germany is Berlin.&quot;)
+    else:
+        raise ValueError(f&quot;Unexpected message: {last_message}&quot;)
+</code></pre>
+<h3 id="monkeypatch">Monkeypatch 路径</h3>
+<table>
+<thead>
+<tr>
+<th>客户端类型</th>
+<th>Monkeypatch 路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AsyncOpenAI</code></td>
+<td><code>openai.resources.responses.AsyncResponses.create</code></td>
+</tr>
+<tr>
+<td><code>OpenAI</code>（同步）</td>
+<td><code>openai.resources.responses.Responses.create</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>之前</strong>（Chat Completions）：<code>openai.resources.chat.AsyncCompletions.create</code>
+<strong>之后</strong>（Responses）：<code>openai.resources.responses.AsyncResponses.create</code></p>
+</blockquote>
+<h3 id="_4">完整示例夹具</h3>
+<pre><code class="language-python">@pytest.fixture
+def mock_openai_responses(monkeypatch):
+    # ... 这里是 MockResponseEvent 和 AsyncResponseIterator 类 ...
+
+    async def mock_acreate(*args, **kwargs):
+        last_message = kwargs.get(&quot;input&quot;, [])[-1][&quot;content&quot;]
+        if last_message == &quot;What is the capital of France?&quot;:
+            return AsyncResponseIterator(&quot;The capital of France is Paris.&quot;)
+        else:
+            raise ValueError(f&quot;Unexpected message: {last_message}&quot;)
+
+    monkeypatch.setattr(&quot;openai.resources.responses.AsyncResponses.create&quot;, mock_acreate)
+</code></pre>
+<hr>
+<h2 id="1">1. 更新模拟夹具</h2>
+<p>用上面的 <code>MockResponseEvent</code> / <code>AsyncResponseIterator</code> 模式替换基于 <code>ChatCompletionChunk</code> 的模拟。主要变化：</p>
+<table>
+<thead>
+<tr>
+<th>之前（Chat Completions 模拟）</th>
+<th>之后（Responses 模拟）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai.types.chat.ChatCompletionChunk(...)</code></td>
+<td><code>MockResponseEvent(event_type, delta)</code></td>
+</tr>
+<tr>
+<td><code>choices[0].delta.content</code></td>
+<td><code>event.delta</code></td>
+</tr>
+<tr>
+<td>分块中的 <code>finish_reason="stop"</code></td>
+<td><code>event.type == "response.completed"</code></td>
+</tr>
+<tr>
+<td>Azure 特定的 <code>prompt_filter_results</code> 分块</td>
+<td>完全移除</td>
+</tr>
+<tr>
+<td>每个选项的 Azure 特定 <code>content_filter_results</code></td>
+<td>完全移除</td>
+</tr>
+<tr>
+<td>模拟中的 <code>kwargs.get("messages")</code></td>
+<td>模拟中的 <code>kwargs.get("input")</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2">2. 更新快照 / 金色文件</h2>
+<p>如果测试套件使用快照测试（例如 <code>pytest-snapshot</code>、syrupy，或自制的 JSONL 快照），预期输出结构发生变化：</p>
+<p><strong>之前</strong>（Chat Completions 流式 JSONL）：</p>
+<pre><code class="language-jsonl">{&quot;delta&quot;: {&quot;content&quot;: null, &quot;function_call&quot;: null, &quot;refusal&quot;: null, &quot;role&quot;: &quot;assistant&quot;, &quot;tool_calls&quot;: null}, &quot;finish_reason&quot;: null, &quot;index&quot;: 0, &quot;logprobs&quot;: null, &quot;content_filter_results&quot;: {}}
+{&quot;delta&quot;: {&quot;content&quot;: &quot;The&quot;, &quot;function_call&quot;: null, &quot;refusal&quot;: null, &quot;role&quot;: null, &quot;tool_calls&quot;: null}, &quot;finish_reason&quot;: null, &quot;index&quot;: 0, &quot;logprobs&quot;: null, &quot;content_filter_results&quot;: {&quot;hate&quot;: {&quot;filtered&quot;: false, &quot;severity&quot;: &quot;safe&quot;}, ...}}
+{&quot;delta&quot;: {&quot;content&quot;: null, ...}, &quot;finish_reason&quot;: &quot;stop&quot;, &quot;index&quot;: 0, &quot;logprobs&quot;: null, &quot;content_filter_results&quot;: {}}
+</code></pre>
+<p><strong>之后</strong>（Responses API 流式 JSONL）：</p>
+<pre><code class="language-jsonl">{&quot;delta&quot;: {&quot;content&quot;: &quot;The&quot;}}
+{&quot;delta&quot;: {&quot;content&quot;: &quot; capital&quot;}}
+{&quot;delta&quot;: {&quot;content&quot;: null}, &quot;finish_reason&quot;: &quot;stop&quot;}
+</code></pre>
+<p>新的结构大幅简化 —— 无 <code>function_call</code>、<code>refusal</code>、<code>role</code>、<code>tool_calls</code>、<code>index</code>、<code>logprobs</code> 或 <code>content_filter_results</code> 字段。更新或重新生成所有快照文件。</p>
+<blockquote>
+<p><strong>提示</strong>：迁移后使用 <code>--snapshot-update</code>（pytest-snapshot）或 <code>--update-snapshots</code>（syrupy）运行测试以自动重新生成。</p>
+</blockquote>
+<hr>
+<h2 id="3">3. 更新测试断言</h2>
+<p>常见断言失败：</p>
+<table>
+<thead>
+<tr>
+<th>旧断言</th>
+<th>问题</th>
+<th>新断言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client._azure_ad_token_provider is not None</code></td>
+<td><code>AsyncOpenAI</code> 没有 <code>_azure_ad_token_provider</code> 属性</td>
+<td><code>isinstance(client, AsyncOpenAI)</code> 且 <code>"/openai/v1/" in str(client.base_url)</code></td>
+</tr>
+<tr>
+<td><code>client.api_version == "2024-..."</code></td>
+<td><code>OpenAI</code>/<code>AsyncOpenAI</code> 上无 <code>api_version</code></td>
+<td>彻底移除</td>
+</tr>
+<tr>
+<td><code>isinstance(client, AsyncAzureOpenAI)</code></td>
+<td>客户端类型已变更</td>
+<td><code>isinstance(client, AsyncOpenAI)</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4">4. 更新测试夹具中的环境变量</h2>
+<p>测试通常通过 <code>monkeypatch.setenv</code> 设置环境变量。更新如下：</p>
+<table>
+<thead>
+<tr>
+<th>旧环境变量</th>
+<th>新环境变量</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AZURE_OPENAI_CLIENT_ID</code></td>
+<td><code>AZURE_CLIENT_ID</code></td>
+<td>标准 Azure 身份 SDK 约定</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_VERSION</code></td>
+<td>移除</td>
+<td>不需要 <code>api_version</code></td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_API_VERSION</code></td>
+<td>移除</td>
+<td>不需要 <code>api_version</code></td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_ENDPOINT</code></td>
+<td><code>AZURE_OPENAI_ENDPOINT</code></td>
+<td>保留（仍用于 <code>base_url</code>）</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_CHAT_DEPLOYMENT</code></td>
+<td><code>AZURE_OPENAI_CHAT_DEPLOYMENT</code></td>
+<td>保留（<code>model</code> 参数的部署名称）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5">5. 搜索需要迁移的测试代码</h2>
+<pre><code class="language-bash"># 特定于测试的遗留模式
+rg &quot;ChatCompletionChunk&quot; tests/
+rg &quot;AsyncCompletions\.create&quot; tests/
+rg &quot;chat\.completions&quot; tests/
+rg &quot;_azure_ad_token_provider&quot; tests/
+rg &quot;prompt_filter_results&quot; tests/
+rg &quot;content_filter_results&quot; tests/
+rg &quot;AZURE_OPENAI_VERSION|AZURE_OPENAI_API_VERSION&quot; tests/
+rg &quot;AZURE_OPENAI_CLIENT_ID&quot; tests/
+</code></pre>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>规划设计</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr"><img alt="规划设计模式" src="../../../translated_images/zh-CN/lesson-7-thumbnail.f7163ac557bea123.webp"></a></p>
+<blockquote>
+<p><em>(点击上方图片观看本课视频)</em></p>
+</blockquote>
+<h1 id="_1">规划设计</h1>
+<h2 id="_2">简介</h2>
+<p>本课将介绍</p>
+<ul>
+<li>定义清晰的总体目标，并将复杂任务拆解为易于管理的任务。</li>
+<li>利用结构化输出，获得更可靠且机器可读的响应。</li>
+<li>采用事件驱动的方法来处理动态任务和意外输入。</li>
+</ul>
+<h2 id="_3">学习目标</h2>
+<p>完成本课后，你将了解如何：</p>
+<ul>
+<li>为 AI 智能体确定并设定总体目标，确保它清楚地知道需要实现什么。</li>
+<li>将复杂任务分解为易于管理的子任务，并按逻辑顺序组织这些子任务。</li>
+<li>为智能体配备合适的工具（例如搜索工具或数据分析工具），决定何时以及如何使用这些工具，并处理出现的意外情况。</li>
+<li>评估子任务结果、衡量性能，并通过迭代调整操作来改善最终输出。</li>
+</ul>
+<h2 id="_4">定义总体目标并拆解任务</h2>
+<p><img alt="定义目标和任务" src="../../../translated_images/zh-CN/defining-goals-tasks.d70439e19e37c47a.webp"></p>
+<p>大多数现实世界中的任务都过于复杂，无法一步完成。AI 智能体需要一个简洁的目标来指导其规划和操作。例如，来看这个目标：</p>
+<pre><code>"Generate a 3-day travel itinerary."
+</code></pre>
+<p>虽然这个目标表述简单，但仍需进一步完善。目标越明确，智能体（以及任何人类协作者）就越能专注于实现正确的结果，例如制定一份包含航班选项、酒店推荐和活动建议的详尽行程。</p>
+<h3 id="_5">任务分解</h3>
+<p>将大型或复杂的任务拆分为以目标为导向的较小子任务后，就会更易于管理。
+对于旅行行程示例，你可以将目标分解为：</p>
+<ul>
+<li>航班预订</li>
+<li>酒店预订</li>
+<li>租车</li>
+<li>个性化定制</li>
+</ul>
+<p>随后，可以由专门的智能体或流程来处理每个子任务。一个智能体可以专门搜索最优惠的航班，另一个则负责酒店预订，以此类推。然后，由一个协调智能体或“下游”智能体将这些结果汇总成一份连贯的行程，提供给最终用户。</p>
+<p>这种模块化方法还有助于逐步改进。例如，你可以添加专门提供美食推荐或当地活动建议的智能体，并随着时间推移不断完善行程。</p>
+<h3 id="_6">结构化输出</h3>
+<p>大语言模型（LLM）可以生成结构化输出（例如 JSON），方便下游智能体或服务解析和处理。在多智能体场景中，这尤其有用，因为我们可以在收到规划输出后执行这些任务。</p>
+<p>以下 Python 代码片段演示了一个简单的规划智能体如何将目标分解为子任务并生成结构化计划：</p>
+<pre><code class="language-python">from pydantic import BaseModel
+from enum import Enum
+from typing import List, Optional, Union
+import json
+import os
+from typing import Optional
+from pprint import pprint
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+class AgentEnum(str, Enum):
+    FlightBooking = &quot;flight_booking&quot;
+    HotelBooking = &quot;hotel_booking&quot;
+    CarRental = &quot;car_rental&quot;
+    ActivitiesBooking = &quot;activities_booking&quot;
+    DestinationInfo = &quot;destination_info&quot;
+    DefaultAgent = &quot;default_agent&quot;
+    GroupChatManager = &quot;group_chat_manager&quot;
+
+# Travel SubTask Model
+class TravelSubTask(BaseModel):
+    task_details: str
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
+
+class TravelPlan(BaseModel):
+    main_task: str
+    subtasks: List[TravelSubTask]
+    is_greeting: bool
+
+provider = FoundryChatClient(
+    project_endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;],
+    model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+    credential=AzureCliCredential(),
+)
+
+# Define the user message
+system_prompt = &quot;&quot;&quot;You are a planner agent.
+    Your job is to decide which agents to run based on the user's request.
+    Provide your response in JSON format with the following structure:
+{'main_task': 'Plan a family trip from Singapore to Melbourne.',
+ 'subtasks': [{'assigned_agent': 'flight_booking',
+               'task_details': 'Book round-trip flights from Singapore to '
+                               'Melbourne.'}
+    Below are the available agents specialised in different tasks:
+    - FlightBooking: For booking flights and providing flight information
+    - HotelBooking: For booking hotels and providing hotel information
+    - CarRental: For booking cars and providing car rental information
+    - ActivitiesBooking: For booking activities and providing activity information
+    - DestinationInfo: For providing information about destinations
+    - DefaultAgent: For handling general requests&quot;&quot;&quot;
+
+user_message = &quot;Create a travel plan for a family of 2 kids from Singapore to Melbourne&quot;
+
+response = client.create_response(input=user_message, instructions=system_prompt)
+
+response_content = response.output_text
+pprint(json.loads(response_content))
+</code></pre>
+<h3 id="_7">使用多智能体编排的规划智能体</h3>
+<p>在此示例中，语义路由智能体会收到用户请求（例如，“我需要为我的旅行制定酒店计划。”）。</p>
+<p>然后，规划器会：</p>
+<ul>
+<li>接收酒店计划请求：规划器接收用户的消息，并根据系统提示（包括可用智能体的详细信息）生成结构化的旅行计划。</li>
+<li>列出智能体及其工具：智能体注册表中包含智能体列表（例如负责航班、酒店、租车和活动的智能体），以及它们提供的函数或工具。</li>
+<li>将计划路由到相应的智能体：根据子任务的数量，规划器要么将消息直接发送给专用智能体（适用于单任务场景），要么通过群聊管理器进行协调，以实现多智能体协作。</li>
+<li>总结结果：最后，规划器会总结生成的计划，以便清晰呈现。
+以下 Python 代码示例演示了这些步骤：</li>
+</ul>
+<pre><code class="language-python">
+from pydantic import BaseModel
+
+from enum import Enum
+from typing import List, Optional, Union
+
+class AgentEnum(str, Enum):
+    FlightBooking = &quot;flight_booking&quot;
+    HotelBooking = &quot;hotel_booking&quot;
+    CarRental = &quot;car_rental&quot;
+    ActivitiesBooking = &quot;activities_booking&quot;
+    DestinationInfo = &quot;destination_info&quot;
+    DefaultAgent = &quot;default_agent&quot;
+    GroupChatManager = &quot;group_chat_manager&quot;
+
+# Travel SubTask Model
+
+class TravelSubTask(BaseModel):
+    task_details: str
+    assigned_agent: AgentEnum # we want to assign the task to the agent
+
+class TravelPlan(BaseModel):
+    main_task: str
+    subtasks: List[TravelSubTask]
+    is_greeting: bool
+import json
+import os
+from typing import Optional
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+# Create the client
+
+provider = FoundryChatClient(
+    project_endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;],
+    model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+    credential=AzureCliCredential(),
+)
+
+from pprint import pprint
+
+# Define the user message
+
+system_prompt = &quot;&quot;&quot;You are a planner agent.
+    Your job is to decide which agents to run based on the user's request.
+    Below are the available agents specialized in different tasks:
+    - FlightBooking: For booking flights and providing flight information
+    - HotelBooking: For booking hotels and providing hotel information
+    - CarRental: For booking cars and providing car rental information
+    - ActivitiesBooking: For booking activities and providing activity information
+    - DestinationInfo: For providing information about destinations
+    - DefaultAgent: For handling general requests&quot;&quot;&quot;
+
+user_message = &quot;Create a travel plan for a family of 2 kids from Singapore to Melbourne&quot;
+
+response = client.create_response(input=user_message, instructions=system_prompt)
+
+response_content = response.output_text
+
+# Print the response content after loading it as JSON
+
+pprint(json.loads(response_content))
+</code></pre>
+<p>以下是前述代码的输出，你可以使用此结构化输出将任务路由到 <code>assigned_agent</code>，并向最终用户总结旅行计划。</p>
+<pre><code class="language-json">{
+    &quot;is_greeting&quot;: &quot;False&quot;,
+    &quot;main_task&quot;: &quot;Plan a family trip from Singapore to Melbourne.&quot;,
+    &quot;subtasks&quot;: [
+        {
+            &quot;assigned_agent&quot;: &quot;flight_booking&quot;,
+            &quot;task_details&quot;: &quot;Book round-trip flights from Singapore to Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;hotel_booking&quot;,
+            &quot;task_details&quot;: &quot;Find family-friendly hotels in Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;car_rental&quot;,
+            &quot;task_details&quot;: &quot;Arrange a car rental suitable for a family of four in Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;activities_booking&quot;,
+            &quot;task_details&quot;: &quot;List family-friendly activities in Melbourne.&quot;
+        },
+        {
+            &quot;assigned_agent&quot;: &quot;destination_info&quot;,
+            &quot;task_details&quot;: &quot;Provide information about Melbourne as a travel destination.&quot;
+        }
+    ]
+}
+</code></pre>
+<p>完成<a href="../00-course-setup/README.html#verify-your-setup">Foundry 笔记本设置</a>，然后运行<a href="./code_samples/07-python-agent-framework.ipynb">规划笔记本</a>。其中的预订工具为模拟工具；无需旅行服务凭据。</p>
+<h3 id="_8">迭代规划</h3>
+<p>有些任务需要来回交互或重新规划，其中一个子任务的结果会影响下一个子任务。例如，如果智能体在预订航班时发现意外的数据格式，它可能需要先调整策略，再继续预订酒店。</p>
+<p>此外，用户反馈（例如，人类决定更喜欢较早的航班）可能会触发部分重新规划。这种动态迭代的方法可确保最终解决方案符合现实世界的限制条件，并适应不断变化的用户偏好。</p>
+<p>例如：示例代码</p>
+<pre><code class="language-python">import os
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+#.. same as previous code and pass on the user history, current plan
+
+system_prompt = &quot;&quot;&quot;You are a planner agent to optimize the
+    Your job is to decide which agents to run based on the user's request.
+    Below are the available agents specialized in different tasks:
+    - FlightBooking: For booking flights and providing flight information
+    - HotelBooking: For booking hotels and providing hotel information
+    - CarRental: For booking cars and providing car rental information
+    - ActivitiesBooking: For booking activities and providing activity information
+    - DestinationInfo: For providing information about destinations
+    - DefaultAgent: For handling general requests&quot;&quot;&quot;
+
+user_message = &quot;Create a travel plan for a family of 2 kids from Singapore to Melbourne&quot;
+
+response = client.create_response(
+    input=user_message,
+    instructions=system_prompt,
+    context=f&quot;Previous travel plan - {TravelPlan}&quot;,
+)
+# .. re-plan and send the tasks to respective agents
+</code></pre>
+<p>如需了解更全面的规划方法，请查看 Magnetic One 的<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">博客文章</a>，了解如何解决复杂任务。</p>
+<h2 id="_9">总结</h2>
+<p>本文通过一个示例介绍了如何创建一个规划器，使其能够动态选择已定义的可用智能体。规划器的输出会分解任务并分配智能体，以便执行这些任务。我们假定智能体可以访问执行任务所需的函数/工具。除了智能体之外，你还可以加入反思、摘要器和轮询聊天等其他模式，以便进一步定制。</p>
+<h2 id="_10">其他资源</h2>
+<p>Magentic One——一个用于解决复杂任务的通用多智能体系统，在多个具有挑战性的智能体基准测试中取得了令人瞩目的成果。参考：<a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>。在此实现中，编排器会创建针对具体任务的计划，并将这些任务委派给可用智能体。除了规划之外，编排器还采用跟踪机制来监控任务进度，并根据需要重新规划。</p>
+<h3 id="_11">对规划设计模式还有更多疑问？</h3>
+<p>加入 <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a>，结识其他学习者、参加办公时间，并获得 AI 智能体相关问题的解答。</p>
+<h2 id="_12">上一课</h2>
+<p><a href="../06-building-trustworthy-agents/README.html">构建值得信赖的 AI 智能体</a></p>
+<h2 id="_13">下一课</h2>
+<p><a href="../08-multi-agent/README.html">多智能体设计模式</a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

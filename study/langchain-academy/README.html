@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>README</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><img alt="LangChain Academy" src="https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/66e9eba1020525eea7873f96_LCA-big-green%20(2).svg"></p>
+<h2 id="introduction">Introduction</h2>
+<p>Welcome to LangChain Academy, Introduction to LangGraph! 
+This is a growing set of modules focused on foundational concepts within the LangChain ecosystem. 
+Module 0 is basic setup and Modules 1 - 5 focus on building in LangGraph, progressively adding more advanced themes.  Module 6 addresses deploying your agents. 
+In each module folder, you'll see a set of notebooks. A link to the LangChain Academy lesson is at the top of each notebook to guide you through the topic. Each module also has a <code>studio</code> subdirectory, with a set of relevant graphs that we will explore using the LangGraph API and Studio.</p>
+<h2 id="setup">Setup</h2>
+<h3 id="python-version">Python version</h3>
+<p>Make sure you're using Python version 3.11, 3.12, or 3.13.</p>
+<pre><code>python3 --version
+</code></pre>
+<h3 id="clone-repo">Clone repo</h3>
+<pre><code>git clone https://github.com/langchain-ai/langchain-academy.git
+$ cd langchain-academy
+</code></pre>
+<p>Or, if you prefer, you can download a zip file <a href="https://github.com/langchain-ai/langchain-academy/archive/refs/heads/main.zip">here</a>.</p>
+<h3 id="create-an-environment-and-install-dependencies">Create an environment and install dependencies</h3>
+<h4 id="maclinuxwsl">Mac/Linux/WSL</h4>
+<pre><code>$ python3 -m venv lc-academy-env
+$ source lc-academy-env/bin/activate
+$ pip install -r requirements.txt
+</code></pre>
+<h4 id="windows-powershell">Windows Powershell</h4>
+<pre><code>PS&gt; python3 -m venv lc-academy-env
+PS&gt; Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+PS&gt; .\lc-academy-env\Scripts\Activate.ps1
+PS&gt; pip install -r requirements.txt
+</code></pre>
+<h3 id="running-notebooks">Running notebooks</h3>
+<p>If you don't have Jupyter set up, follow the installation instructions <a href="https://jupyter.org/install">here</a>.</p>
+<pre><code>$ jupyter notebook
+</code></pre>
+<h3 id="setting-up-env-variables">Setting up env variables</h3>
+<p>Briefly going over how to set up environment variables. </p>
+<h4 id="maclinuxwsl_1">Mac/Linux/WSL</h4>
+<pre><code>$ export API_ENV_VAR=&quot;your-api-key-here&quot;
+</code></pre>
+<h4 id="windows-powershell_1">Windows Powershell</h4>
+<pre><code>PS&gt; $env:API_ENV_VAR = &quot;your-api-key-here&quot;
+</code></pre>
+<h3 id="set-openai-api-key">Set OpenAI API key</h3>
+<ul>
+<li>If you don't have an OpenAI API key, you can sign up <a href="https://openai.com/index/openai-api/">here</a>.</li>
+<li>Set <code>OPENAI_API_KEY</code> in your environment </li>
+</ul>
+<h3 id="optional-use-langsmith-llm-gateway-for-chat-models">Optional: use LangSmith LLM Gateway for chat models</h3>
+<p>Direct OpenAI access remains the default. If your organization uses
+<a href="https://docs.langchain.com/langsmith/llm-gateway-direct-model-access">LangSmith LLM Gateway</a>,
+you can route the course's <code>ChatOpenAI</code> calls through it instead. Install the
+requirements above, which require <code>langchain-openai&gt;=1.4.1</code> and
+<code>langchain-core&gt;=1.5.3</code>, and configure an OpenAI provider secret and model access
+in your LangSmith workspace.</p>
+<p>Before starting Jupyter, set these variables in the terminal that launches it:</p>
+<pre><code class="language-bash">export LANGSMITH_GATEWAY=&quot;true&quot;
+export LANGSMITH_API_KEY=&quot;lsv2_...&quot;
+</code></pre>
+<p>For PowerShell:</p>
+<pre><code class="language-powershell">$env:LANGSMITH_GATEWAY = &quot;true&quot;
+$env:LANGSMITH_API_KEY = &quot;lsv2_...&quot;
+</code></pre>
+<p>Replace the placeholder with your real LangSmith API key. Optionally set
+<code>LANGSMITH_GATEWAY_API_KEY</code> to a separate gateway key; otherwise chat calls use
+<code>LANGSMITH_API_KEY</code>. The notebook setup cells prompt for the selected credential,
+not an OpenAI key in gateway mode. You do not need to copy a LangSmith key into
+<code>OPENAI_API_KEY</code>. Keep a real provider key for any separate direct-provider use.</p>
+<p><code>LANGSMITH_GATEWAY</code> accepts <code>true</code>, <code>1</code>, or <code>yes</code>, or a regional gateway root URL
+such as <code>https://eu.gateway.smith.langchain.com</code>. The integration adds <code>/openai/v1</code>.
+Unset it or use <code>false</code>, <code>0</code>, <code>no</code>, or an empty string to restore direct access.
+Remove <code>OPENAI_API_BASE</code> and <code>OPENAI_BASE_URL</code> overrides first to avoid conflicting
+endpoint settings. <code>OPENAI_API_BASE</code> takes precedence over the flag.
+Restart the kernel and recreate model instances after changing routing. A root
+<code>.env</code> is not loaded automatically by these notebooks; use the launching shell or
+set the variables in a notebook cell before constructing the model.</p>
+<p>For local Studio, configure the optional gateway entries in each module's
+<code>studio/.env</code> instead of supplying an OpenAI key. Module 4 uses the root
+requirements; the other Studio and deployment requirements include the same
+integration minimum. The copy commands below are a direct-provider example and
+do not populate gateway settings. Remote deployments in Module 6 need their own
+runtime environment settings; exporting a local flag does not configure the server.</p>
+<p>This setup affects chat model calls, not Tavily search, embeddings, remote API
+access, or other services. Keep their credentials where required. LangSmith
+tracing is independent of gateway routing: disabling tracing does not disable
+Gateway, and <code>LANGSMITH_ENDPOINT</code> selects the LangSmith API, not the gateway URL.</p>
+<h3 id="sign-up-and-set-langsmith-api">Sign up and Set LangSmith API</h3>
+<ul>
+<li>Sign up for LangSmith <a href="https://docs.langchain.com/langsmith/create-account-api-key#create-an-account-and-api-key">here</a>, find out more about LangSmith and how to use it within your workflow <a href="https://www.langchain.com/langsmith">here</a>. </li>
+<li>Set <code>LANGSMITH_API_KEY</code>, <code>LANGSMITH_TRACING_V2="true"</code> <code>LANGSMITH_PROJECT="langchain-academy"</code>in your environment </li>
+<li>If you are on the EU instance also set <code>LANGSMITH_ENDPOINT</code>="https://eu.api.smith.langchain.com" as well.</li>
+</ul>
+<h3 id="set-up-tavily-api-for-web-search">Set up Tavily API for web search</h3>
+<ul>
+<li>Tavily Search API is a search engine optimized for LLMs and RAG, aimed at efficient, 
+quick, and persistent search results. </li>
+<li>
+<p>You can sign up for an API key <a href="https://tavily.com/">here</a>. 
+It's easy to sign up and offers a very generous free tier. Some lessons (in Module 4) will use Tavily. </p>
+</li>
+<li>
+<p>Set <code>TAVILY_API_KEY</code> in your environment.</p>
+</li>
+</ul>
+<h3 id="set-up-studio">Set up Studio</h3>
+<ul>
+<li>Studio is a custom IDE for viewing and testing agents.</li>
+<li>Studio can be run locally and opened in your browser on Mac, Windows, and Linux.</li>
+<li>See documentation <a href="https://docs.langchain.com/langsmith/studio#local-development-server">here</a> on the local Studio development server. </li>
+<li>Graphs for LangGraph Studio are in the <code>module-x/studio/</code> folders for module 1-5.</li>
+<li>To start the local development server, make sure your virtual environment is active and run the following command in your terminal in the <code>/studio</code> directory in each module:</li>
+</ul>
+<pre><code>langgraph dev
+</code></pre>
+<p>You should see the following output:</p>
+<pre><code>- 🚀 API: http://127.0.0.1:2024
+- 🎨 Studio UI: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
+- 📚 API Docs: http://127.0.0.1:2024/docs
+</code></pre>
+<p>Open your browser and navigate to the Studio UI: <code>https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024</code>.</p>
+<ul>
+<li>To use Studio, you will need to create a .env file with the relevant API keys</li>
+<li>Run this from the command line to create these files for module 1 to 5, as an example:</li>
+</ul>
+<pre><code>for i in {1..5}; do
+  cp module-$i/studio/.env.example module-$i/studio/.env
+  echo &quot;OPENAI_API_KEY=\&quot;$OPENAI_API_KEY\&quot;&quot; &gt; module-$i/studio/.env
+done
+echo &quot;TAVILY_API_KEY=\&quot;$TAVILY_API_KEY\&quot;&quot; &gt;&gt; module-4/studio/.env
+</code></pre>
+</article>
+</body>
+</html>

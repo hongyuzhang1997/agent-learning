@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>BFCL评估报告</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="bfcl">BFCL评估报告</h1>
+<p><strong>生成时间</strong>: 2025-10-11 01:03:43</p>
+<h2 id="_1">📊 评估概览</h2>
+<ul>
+<li><strong>智能体</strong>: TestAgent</li>
+<li><strong>评估类别</strong>: simple_python</li>
+<li><strong>总体准确率</strong>: 100.00%</li>
+<li><strong>正确样本数</strong>: 5/5</li>
+</ul>
+<h2 id="_2">📈 详细指标</h2>
+<h3 id="_3">分类准确率</h3>
+<ul>
+<li><strong>simple_python</strong>: 100.00% (5/5)</li>
+</ul>
+<h2 id="_4">📝 样本详情</h2>
+<table>
+<thead>
+<tr>
+<th>样本ID</th>
+<th>问题</th>
+<th>预测结果</th>
+<th>正确答案</th>
+<th>是否正确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>simple_python_0</td>
+<td>Find the area of a triangle with a base of 10 units and heig...</td>
+<td>[{'name': 'calculate_triangle_area', 'ar...</td>
+<td>[{'calculate_triangle_area': {'base': [1...</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>simple_python_1</td>
+<td>Calculate the factorial of 5 using math functions.</td>
+<td>[{'name': 'math.factorial', 'arguments':...</td>
+<td>[{'math.factorial': {'number': [5]}}]</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>simple_python_2</td>
+<td>Calculate the hypotenuse of a right triangle given the lengt...</td>
+<td>[{'name': 'math.hypot', 'arguments': {'x...</td>
+<td>[{'math.hypot': {'x': [4], 'y': [5], 'z'...</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>simple_python_3</td>
+<td>Find the roots of a quadratic equation with coefficients a=1...</td>
+<td>[{'name': 'algebra.quadratic_roots', 'ar...</td>
+<td>[{'algebra.quadratic_roots': {'a': [1], ...</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>simple_python_4</td>
+<td>Solve a quadratic equation where a=2, b=6, and c=5</td>
+<td>[{'name': 'solve_quadratic_equation', 'a...</td>
+<td>[{'solve_quadratic_equation': {'a': [2],...</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">📊 准确率可视化</h2>
+<pre><code>准确率: ██████████████████████████████████████████████████ 100.00%
+</code></pre>
+<h2 id="_6">💡 建议</h2>
+<ul>
+<li>✅ 表现优秀！智能体在工具调用方面表现出色。</li>
+</ul>
+</article>
+</body>
+</html>

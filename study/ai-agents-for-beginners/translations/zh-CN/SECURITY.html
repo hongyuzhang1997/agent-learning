@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>安全</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">安全</h1>
+<p>微软非常重视我们软件产品和服务的安全性，这包括通过我们的 GitHub 组织管理的所有源代码仓库，这些组织包括 <a href="https://github.com/Microsoft">Microsoft</a>、<a href="https://github.com/Azure">Azure</a>、<a href="https://github.com/dotnet">DotNet</a>、<a href="https://github.com/aspnet">AspNet</a> 和 <a href="https://github.com/xamarin">Xamarin</a>。</p>
+<p>如果您认为在任何微软拥有的仓库中发现了符合 <a href="https://aka.ms/security.md/definition">Microsoft 对安全漏洞定义</a> 的安全漏洞，请按照以下说明向我们报告。</p>
+<h2 id="_2">报告安全问题</h2>
+<p><strong>请不要通过公开的 GitHub issue 报告安全漏洞。</strong></p>
+<p>请改为通过微软安全响应中心 (MSRC) 在 <a href="https://aka.ms/security.md/msrc/create-report">https://msrc.microsoft.com/create-report</a> 报告。</p>
+<p>如果您希望无需登录即可提交，请发送邮件至 <a href="mailto:secure@microsoft.com">secure@microsoft.com</a>。如果可能，请使用我们的 PGP 密钥加密您的邮件；您可以从 <a href="https://aka.ms/security.md/msrc/pgp">Microsoft 安全响应中心 PGP 密钥页面</a> 下载该密钥。</p>
+<p>您应在 24 小时内收到回复。如果因某种原因未收到回复，请通过邮件跟进以确保我们已收到您的原始信息。更多信息请访问 <a href="https://www.microsoft.com/msrc">microsoft.com/msrc</a>。</p>
+<p>请尽可能提供以下信息，以帮助我们更好地了解问题的性质和范围：</p>
+<ul>
+<li>问题类型（例如缓冲区溢出、SQL 注入、跨站脚本等）</li>
+<li>与问题表现相关的源文件完整路径</li>
+<li>受影响源代码的位置（标签/分支/提交或直接 URL）</li>
+<li>复现问题所需的任何特殊配置</li>
+<li>复现问题的详细步骤</li>
+<li>概念验证或利用代码（如果可能）</li>
+<li>问题的影响，包括攻击者可能如何利用该问题</li>
+</ul>
+<p>这些信息将帮助我们更快地处理您的报告。</p>
+<p>如果您是为漏洞赏金计划报告，提供更完整的报告有助于获得更高的赏金奖励。有关我们活跃计划的详细信息，请访问我们的 <a href="https://aka.ms/security.md/msrc/bounty">Microsoft 漏洞赏金计划</a> 页面。</p>
+<h2 id="_3">首选语言</h2>
+<p>我们希望所有沟通均使用英语。</p>
+<h2 id="_4">政策</h2>
+<p>微软遵循 <a href="https://aka.ms/security.md/cvd">协调漏洞披露</a> 原则。</p>
+<p><strong>免责声明</strong>：<br>
+本文件使用 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 进行翻译。虽然我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。对于因使用本翻译而产生的任何误解或误释，我们不承担任何责任。</p>
+</article>
+</body>
+</html>

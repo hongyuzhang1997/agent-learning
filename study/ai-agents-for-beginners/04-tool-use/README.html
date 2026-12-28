@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Tool Use Design Pattern</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn"><img alt="How to Design Good AI Agents" src="./images/lesson-4-thumbnail.png"></a></p>
+<blockquote>
+<p><em>(Click the image above to view video of this lesson)</em></p>
+</blockquote>
+<h1 id="tool-use-design-pattern">Tool Use Design Pattern</h1>
+<p>Tools are interesting because they allow AI agents to have a broader range of capabilities. Instead of the agent having a limited set of actions it can perform, by adding a tool, the agent can now perform a wide range of actions. In this chapter, we will look at the Tool Use Design Pattern, which describes how AI agents can use specific tools to achieve their goals.</p>
+<h2 id="introduction">Introduction</h2>
+<p>In this lesson, we're looking to answer the following questions:</p>
+<ul>
+<li>What is the tool use design pattern?</li>
+<li>What are the use cases it can be applied to?</li>
+<li>What are the elements/building blocks needed to implement the design pattern?</li>
+<li>What are the special considerations for using the Tool Use Design Pattern to build trustworthy AI agents?</li>
+</ul>
+<h2 id="learning-goals">Learning Goals</h2>
+<p>After completing this lesson, you will be able to:</p>
+<ul>
+<li>Define the Tool Use Design Pattern and its purpose.</li>
+<li>Identify use cases where the Tool Use Design Pattern is applicable.</li>
+<li>Understand the key elements needed to implement the design pattern.</li>
+<li>Recognize considerations for ensuring trustworthiness in AI agents using this design pattern.</li>
+</ul>
+<h2 id="what-is-the-tool-use-design-pattern">What is the Tool Use Design Pattern?</h2>
+<p>The <strong>Tool Use Design Pattern</strong> focuses on giving LLMs the ability to interact with external tools to achieve specific goals. Tools are code that can be executed by an agent to perform actions. A tool can be a simple function such as a calculator, or an API call to a third-party service such as stock price lookup or weather forecast. In the context of AI agents, tools are designed to be executed by agents in response to <strong>model-generated function calls</strong>.</p>
+<h2 id="what-are-the-use-cases-it-can-be-applied-to">What are the use cases it can be applied to?</h2>
+<p>AI Agents can leverage tools to complete complex tasks, retrieve information, or make decisions. The tool use design pattern is often used in scenarios requiring dynamic interaction with external systems, such as databases, web services, or code interpreters. This ability is useful for a number of different use cases including:</p>
+<ul>
+<li><strong>Dynamic Information Retrieval:</strong> Agents can query external APIs or databases to fetch up-to-date data (e.g., querying a SQLite database for data analysis, fetching stock prices or weather information).</li>
+<li><strong>Code Execution and Interpretation:</strong> Agents can execute code or scripts to solve mathematical problems, generate reports, or perform simulations.</li>
+<li><strong>Workflow Automation:</strong> Automating repetitive or multi-step workflows by integrating tools like task schedulers, email services, or data pipelines.</li>
+<li><strong>Customer Support:</strong> Agents can interact with CRM systems, ticketing platforms, or knowledge bases to resolve user queries.</li>
+<li><strong>Content Generation and Editing:</strong> Agents can leverage tools like grammar checkers, text summarizers, or content safety evaluators to assist with content creation tasks.</li>
+</ul>
+<h2 id="what-are-the-elementsbuilding-blocks-needed-to-implement-the-tool-use-design-pattern">What are the elements/building blocks needed to implement the tool use design pattern?</h2>
+<p>These building blocks allow the AI agent to perform a wide range of tasks. Let's look at the key elements needed to implement the Tool Use Design Pattern:</p>
+<ul>
+<li>
+<p><strong>Function/Tool Schemas</strong>: Detailed definitions of available tools, including function name, purpose, required parameters, and expected outputs. These schemas enable the LLM to understand what tools are available and how to construct valid requests.</p>
+</li>
+<li>
+<p><strong>Function Execution Logic</strong>: Governs how and when tools are invoked based on the user’s intent and conversation context. This may include planner modules, routing mechanisms, or conditional flows that determine tool usage dynamically.</p>
+</li>
+<li>
+<p><strong>Message Handling System</strong>: Components that manage the conversational flow between user inputs, LLM responses, tool calls, and tool outputs.</p>
+</li>
+<li>
+<p><strong>Tool Integration Framework</strong>: Infrastructure that connects the agent to various tools, whether they are simple functions or complex external services.</p>
+</li>
+<li>
+<p><strong>Error Handling &amp; Validation</strong>: Mechanisms to handle failures in tool execution, validate parameters, and manage unexpected responses.</p>
+</li>
+<li>
+<p><strong>State Management</strong>: Tracks conversation context, previous tool interactions, and persistent data to ensure consistency across multi-turn interactions.</p>
+</li>
+</ul>
+<p>Next, let's look at Function/Tool Calling in more detail.</p>
+<h3 id="functiontool-calling">Function/Tool Calling</h3>
+<p>Function calling is the primary way we enable Large Language Models (LLMs) to interact with tools. You will often see 'Function' and 'Tool' used interchangeably because 'functions' (blocks of reusable code) are the 'tools' agents use to carry out tasks. In order for a function's code to be invoked, an LLM must compare the users request against the functions description. To do this a schema containing the descriptions of all the available functions is sent to the LLM. The LLM then selects the most appropriate function for the task and returns its name and arguments. The selected function is invoked, it's response is sent back to the LLM, which uses the information to respond to the users request.</p>
+<p>For developers to implement function calling for agents, you will need:</p>
+<ol>
+<li>An LLM model that supports function calling</li>
+<li>A schema containing function descriptions</li>
+<li>The code for each function described</li>
+</ol>
+<p>Let's use the example of getting the current time in a city to illustrate:</p>
+<ol>
+<li>
+<p><strong>Initialize an LLM that supports function calling:</strong></p>
+<p>Not all models support function calling, so it's important to check that the LLM you are using does.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> supports function calling. We can start by initiating the OpenAI client against the Azure OpenAI <strong>Responses API</strong> (the stable <code>/openai/v1/</code> endpoint — no <code>api_version</code> needed). </p>
+<p>```python</p>
+<h1 id="initialize-the-openai-client-for-azure-openai-responses-api-v1-endpoint">Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)</h1>
+<p>client = OpenAI(
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+    api_key=os.environ["AZURE_OPENAI_API_KEY"],
+)
+deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+```</p>
+</li>
+<li>
+<p><strong>Create a Function Schema</strong>:</p>
+<p>Next we will define a JSON schema that contains the function name, description of what the function does, and the names and descriptions of the function parameters.
+We will then take this schema and pass it to the client created previously, along with the users request to find the time in San Francisco. What's important to note is that a <strong>tool call</strong> is what is returned, <strong>not</strong> the final answer to the question. As mentioned earlier, the LLM returns the name of the function it selected for the task, and the arguments that will be passed to it.</p>
+<p>```python</p>
+<h1 id="function-description-for-the-model-to-read-responses-api-flat-tool-format">Function description for the model to read (Responses API flat tool format)</h1>
+<p>tools = [
+    {
+        "type": "function",
+        "name": "get_current_time",
+        "description": "Get the current time in a given location",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "location": {
+                    "type": "string",
+                    "description": "The city name, e.g. San Francisco",
+                },
+            },
+            "required": ["location"],
+        },
+    }
+]
+```</p>
+<p>```python</p>
+<h1 id="initial-user-message">Initial user message</h1>
+<p>messages = [{"role": "user", "content": "What's the current time in San Francisco"}]</p>
+<h1 id="first-api-call-ask-the-model-to-use-the-function">First API call: Ask the model to use the function</h1>
+<p>response = client.responses.create(
+    model=deployment_name,
+    input=messages,
+    tools=tools,
+    tool_choice="auto",
+    store=False,
+)</p>
+<h1 id="the-responses-api-returns-tool-calls-as-function_call-items-in-responseoutput">The Responses API returns tool calls as function_call items in response.output.</h1>
+<h1 id="append-them-to-the-conversation-so-the-model-has-full-context-on-the-next-turn">Append them to the conversation so the model has full context on the next turn.</h1>
+<p>messages += response.output</p>
+<p>print("Model's response:")
+print(response.output)</p>
+<p>```</p>
+<p><code>bash
+Model's response:
+[ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]</code></p>
+</li>
+<li>
+<p><strong>The function code required to carry out the task:</strong></p>
+<p>Now that the LLM has chosen which function needs to be run the code that carries out the task needs to be implemented and executed.
+We can implement the code to get the current time in Python. We will also need to write the code to extract the name and arguments from the response_message to get the final result.</p>
+<p>```python
+  def get_current_time(location):
+    """Get the current time for a given location"""
+    print(f"get_current_time called with location: {location}")<br>
+    location_lower = location.lower()</p>
+<pre><code>for key, timezone in TIMEZONE_DATA.items():
+    if key in location_lower:
+        print(f"Timezone found for {key}")  
+        current_time = datetime.now(ZoneInfo(timezone)).strftime("%I:%M %p")
+        return json.dumps({
+            "location": location,
+            "current_time": current_time
+        })
+
+print(f"No timezone data found for {location_lower}")  
+return json.dumps({"location": location, "current_time": "unknown"})
+</code></pre>
+<p>```</p>
+<p>```python</p>
+<h1 id="handle-function-calls">Handle function calls</h1>
+<p>tool_calls = [item for item in response.output if item.type == "function_call"]
+if tool_calls:
+    for tool_call in tool_calls:
+        if tool_call.name == "get_current_time":</p>
+<pre><code>        function_args = json.loads(tool_call.arguments)
+
+        time_response = get_current_time(
+            location=function_args.get("location")
+        )
+
+        # Return the tool result as a function_call_output item
+        messages.append({
+            "type": "function_call_output",
+            "call_id": tool_call.call_id,
+            "output": time_response,
+        })
+</code></pre>
+<p>else:
+    print("No tool calls were made by the model.")</p>
+<h1 id="second-api-call-get-the-final-response-from-the-model">Second API call: Get the final response from the model</h1>
+<p>final_response = client.responses.create(
+    model=deployment_name,
+    input=messages,
+    tools=tools,
+    store=False,
+)</p>
+<p>return final_response.output_text
+ ```</p>
+<p><code>bash
+  get_current_time called with location: San Francisco
+  Timezone found for san francisco
+  The current time in San Francisco is 09:24 AM.</code></p>
+</li>
+</ol>
+<p>Function Calling is at the heart of most, if not all agent tool use design, however implementing it from scratch can sometimes be challenging.
+As we learned in <a href="../02-explore-agentic-frameworks/">Lesson 2</a> agentic frameworks provide us with pre-built building blocks to implement tool use.</p>
+<h2 id="tool-use-examples-with-agentic-frameworks">Tool Use Examples with Agentic Frameworks</h2>
+<p>Here are some examples of how you can implement the Tool Use Design Pattern using different agentic frameworks:</p>
+<h3 id="microsoft-agent-framework">Microsoft Agent Framework</h3>
+<p><a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> is an open-source AI framework for building AI agents. It simplifies the process of using function calling by allowing you to define tools as Python functions with the <code>@tool</code> decorator. The framework handles the back-and-forth communication between the model and your code. It also provides access to pre-built tools like File Search and Code Interpreter through <code>FoundryChatClient</code>.</p>
+<p>The following diagram illustrates the process of function calling with the Microsoft Agent Framework:</p>
+<p><img alt="function calling" src="./images/functioncalling-diagram.png"></p>
+<p>In the Microsoft Agent Framework, tools are defined as decorated functions. We can convert the <code>get_current_time</code> function we saw earlier into a tool by using the <code>@tool</code> decorator. The framework will automatically serialize the function and its parameters, creating the schema to send to the LLM.</p>
+<pre><code class="language-python">import os
+from agent_framework import tool
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+@tool(approval_mode=&quot;never_require&quot;)
+def get_current_time(location: str) -&gt; str:
+    &quot;&quot;&quot;Get the current time for a given location&quot;&quot;&quot;
+    ...
+
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;],
+    model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+    credential=AzureCliCredential(),
+)
+
+# Create an agent and run with the tool
+agent = provider.as_agent(name=&quot;TimeAgent&quot;, instructions=&quot;Use available tools to answer questions.&quot;, tools=get_current_time)
+response = await agent.run(&quot;What time is it?&quot;)
+</code></pre>
+<h4 id="tools-from-an-mcp-server">Tools from an MCP server</h4>
+<p>Tools do not have to be functions in your own code. A server that speaks the Model Context Protocol (MCP, covered in <a href="../11-agentic-protocols/README.html">Lesson 11</a>) publishes its tools together with their schemas, and the framework can load them the same way it serializes a decorated function. <code>MCPStreamableHTTPTool</code> connects to such a server over HTTP, reads the tool schemas, and offers them to the model next to any local tools.</p>
+<p>The example below uses the web search server hosted by <a href="https://keenable.ai" target="_blank">Keenable</a>. It is free to use without an account or API key (requests are rate limited per IP), so the only credentials you need are the ones for your model. As with any remote tool, the queries the model writes are sent to that server.</p>
+<pre><code class="language-python">from agent_framework import MCPStreamableHTTPTool
+
+web_search = MCPStreamableHTTPTool(
+    name=&quot;Keenable web search&quot;,
+    url=&quot;https://api.keenable.ai/mcp&quot;,
+)
+
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name=&quot;ResearchAgent&quot;,
+        instructions=&quot;Use available tools to answer questions.&quot;,
+        tools=[web_search],
+    )
+    response = await agent.run(&quot;What is new in the latest Python release?&quot;)
+    print(response.text)
+</code></pre>
+<p>The server publishes two tools, <code>search_web_pages</code> and <code>fetch_page_content</code>. When a question needs current information, the model calls <code>search_web_pages</code>, gets back titles, URLs and text snippets, and writes its answer from them, the same loop as in the <code>get_current_time</code> example above.</p>
+<h3 id="microsoft-foundry-agent-service">Microsoft Foundry Agent Service</h3>
+<p><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview">Microsoft Foundry Agent Service</a> is a managed service, not a second agent framework. Where a tool runs matters: Foundry executes hosted tools such as Code Interpreter, whereas your application must execute a custom function call and return its result. A conversation can store the history across turns; the classic thread/run API is not needed.</p>
+<p>Imagine a sales analyst at Contoso. A local function could retrieve authorised sales figures. A hosted tool could then analyse those figures without running model-generated code on the analyst's workstation.</p>
+<p><img alt="Agentic Service In Action" src="./images/agent-service-in-action.jpg"></p>
+<p>The following example isolates the analysis step using synthetic figures. It calls the project's Responses API directly, without creating a persistent agent. <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter">Code Interpreter</a> requires a supported model and region and can incur a separate container charge. It is <strong>not</strong> required for the lesson notebook.</p>
+<pre><code class="language-python">import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv(&quot;AZURE_TENANT_ID&quot;) or &quot;&quot;)
+with AIProjectClient(endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+            tools=[{&quot;type&quot;: &quot;code_interpreter&quot;, &quot;container&quot;: {&quot;type&quot;: &quot;auto&quot;}}],
+            input=&quot;Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.&quot;,
+        )
+        print(response.output_text)
+</code></pre>
+<h2 id="what-are-the-special-considerations-for-using-the-tool-use-design-pattern-to-build-trustworthy-ai-agents">What are the special considerations for using the Tool Use Design Pattern to build trustworthy AI agents?</h2>
+<p>A common concern with SQL dynamically generated by LLMs is security, particularly the risk of SQL injection or malicious actions, such as dropping or tampering with the database. While these concerns are valid, they can be effectively mitigated by properly configuring database access permissions. For most databases this involves configuring the database as read-only. For database services like PostgreSQL or Azure SQL, the app should be assigned a read-only (SELECT) role.</p>
+<p>Running the app in a secure environment further enhances protection. In enterprise scenarios, data is typically extracted and transformed from operational systems into a read-only database or data warehouse with a user-friendly schema. This approach ensures that the data is secure, optimized for performance and accessibility, and that the app has restricted, read-only access.</p>
+<h2 id="sample-codes">Sample Codes</h2>
+<p>Complete the <a href="../00-course-setup/README.md#verify-your-setup">Foundry notebook setup</a>. The Python notebook uses local tool functions; it does not need a remote tool server or model API key.</p>
+<ul>
+<li>Python: <a href="./code_samples/04-python-agent-framework.ipynb">Agent Framework</a></li>
+<li>.NET: <a href="code_samples/04-dotnet-agent-framework.html">Agent Framework</a></li>
+</ul>
+<h2 id="got-more-questions-about-the-tool-use-design-patterns">Got More Questions about the Tool Use Design Patterns?</h2>
+<p>Join the <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> to meet with other learners, attend office hours and get your AI Agents questions answered.</p>
+<h2 id="additional-resources">Additional Resources</h2>
+<ul>
+<li><a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a></li>
+<li><a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a></li>
+<li><a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework overview</a></li>
+</ul>
+<h2 id="smoke-testing-this-agent-optional">Smoke-Testing This Agent (Optional)</h2>
+<p>After you learn to deploy agents in <a href="../16-deploying-scalable-agents/README.md">Lesson 16</a>, you can smoke-test this lesson's <code>TravelToolAgent</code> (does it still call its tools and answer?) with <a href="../tests/lesson-04-smoke-tests.json"><code>tests/lesson-04-smoke-tests.json</code></a>. See <a href="../tests/README.html"><code>tests/README.md</code></a> for how to run it.</p>
+<h2 id="previous-lesson">Previous Lesson</h2>
+<p><a href="../03-agentic-design-patterns/README.md">Understanding Agentic Design Patterns</a></p>
+<h2 id="next-lesson">Next Lesson</h2>
+<p><a href="../05-agentic-rag/README.html">Agentic RAG</a></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Memory for AI Agents</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="memory-for-ai-agents">Memory for AI Agents</h1>
+<p><a href="https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk"><img alt="Agent Memory" src="./images/lesson-13-thumbnail.png"></a></p>
+<p>When discussing the unique benefits of creating AI Agents, two things are mainly discussed: the ability to call tools to complete tasks and the ability to improve over time. Memory is at the foundation of creating self-improving agent that can create better experiences for our users.</p>
+<p>In this lesson, we will look at what memory is for AI Agents and how we can manage it and use it for the benefit of our applications.</p>
+<h2 id="introduction">Introduction</h2>
+<p>This lesson will cover:</p>
+<p>• <strong>Understanding AI Agent Memory</strong>: What memory is and why it's essential for agents.</p>
+<p>• <strong>Implementing and Storing Memory</strong>: Practical methods for adding memory capabilities to your AI agents, focusing on short-term and long-term memory.</p>
+<p>• <strong>Making AI Agents Self-Improving</strong>: How memory enables agents to learn from past interactions and improve over time.</p>
+<h2 id="available-implementations">Available Implementations</h2>
+<p>This lesson includes two comprehensive notebook tutorials:</p>
+<p>• <strong><a href="./13-agent-memory.ipynb">13-agent-memory.ipynb</a></strong>: Implements memory using Mem0 and Azure AI Search with Microsoft Agent Framework</p>
+<p>• <strong><a href="./13-agent-memory-cognee.ipynb">13-agent-memory-cognee.ipynb</a></strong>: Implements structured memory using Cognee, automatically building knowledge graph backed by embeddings, visualizing graph, and intelligent retrieval</p>
+<h2 id="learning-goals">Learning Goals</h2>
+<p>After completing this lesson, you will know how to:</p>
+<p>• <strong>Differentiate between various types of AI agent memory</strong>, including working, short-term, and long-term memory, as well as specialized forms like persona and episodic memory.</p>
+<p>• <strong>Implement and manage short-term and long-term memory for AI agents</strong> using Microsoft Agent Framework, leveraging tools like Mem0, Cognee, Whiteboard memory, and integrating with Azure AI Search.</p>
+<p>• <strong>Understand the principles behind self-improving AI agents</strong> and how robust memory management systems contribute to continuous learning and adaptation.</p>
+<h2 id="understanding-ai-agent-memory">Understanding AI Agent Memory</h2>
+<p>At its core, <strong>memory for AI agents refers to the mechanisms that allow them to retain and recall information</strong>. This information can be specific details about a conversation, user preferences, past actions, or even learned patterns.</p>
+<p>Without memory, AI applications are often stateless, meaning each interaction starts from scratch. This leads to a repetitive and frustrating user experience where the agent "forgets" previous context or preferences.</p>
+<h3 id="why-is-memory-important">Why is Memory Important?</h3>
+<p>an agent's intelligence is deeply tied to its ability to recall and utilize past information. Memory allows agents to be:</p>
+<p>• <strong>Reflective</strong>: Learning from past actions and outcomes.</p>
+<p>• <strong>Interactive</strong>: Maintaining context over an ongoing conversation.</p>
+<p>• <strong>Proactive and Reactive</strong>: Anticipating needs or responding appropriately based on historical data.</p>
+<p>• <strong>Autonomous</strong>: Operating more independently by drawing on stored knowledge.</p>
+<p>The goal of implementing memory is to make agents more <strong>reliable and capable</strong>.</p>
+<h3 id="types-of-memory">Types of Memory</h3>
+<h4 id="working-memory">Working Memory</h4>
+<p>Think of this as a piece of scratch paper an agent uses during a single, ongoing task or thought process. It holds immediate information needed to compute the next step.</p>
+<p>For AI agents, working memory often captures the most relevant information from a conversation, even if the full chat history is long or truncated. It focuses on extracting key elements like requirements, proposals, decisions, and actions.</p>
+<p><strong>Working Memory Example</strong></p>
+<p>In a travel booking agent, working memory might capture the user's current request, such as "I want to book a trip to Paris". This specific requirement is held in the agent's immediate context to guide the current interaction.</p>
+<h4 id="short-term-memory">Short Term Memory</h4>
+<p>This type of memory retains information for the duration of a single conversation or session. It's the context of the current chat, allowing the agent to refer back to previous turns in the dialogue.</p>
+<p>In the <a href="https://github.com/microsoft/agent-framework">Microsoft Agent Framework</a> Python SDK samples, this maps to <code>AgentSession</code>, created with <code>agent.create_session()</code>. The session is the framework's built-in short-term memory: it keeps conversation context available while that same session is reused, but that context is not persisted when the session ends or the application restarts. Use long-term memory for facts and preferences that need to survive across sessions, typically through a database, vector index, or another persistent store.</p>
+<p><strong>Short Term Memory Example</strong></p>
+<p>If a user asks, "How much would a flight to Paris cost?" and then follows up with "What about accommodation there?", short-term memory ensures the agent knows "there" refers to "Paris" within the same conversation.</p>
+<h4 id="long-term-memory">Long Term Memory</h4>
+<p>This is information that persists across multiple conversations or sessions. It allows agents to remember user preferences, historical interactions, or general knowledge over extended periods. This is important for personalization.</p>
+<p><strong>Long Term Memory Example</strong></p>
+<p>A long-term memory might store that "Ben enjoys skiing and outdoor activities, likes coffee with a mountain view, and wants to avoid advanced ski slopes due to a past injury". This information, learned from previous interactions, influences recommendations in future travel planning sessions, making them highly personalized.</p>
+<h4 id="persona-memory">Persona Memory</h4>
+<p>This specialized memory type helps an agent develop a consistent "personality" or "persona". It allows the agent to remember details about itself or its intended role, making interactions more fluid and focused.</p>
+<p><strong>Persona Memory Example</strong>
+If the travel agent is designed to be an "expert ski planner," persona memory might reinforce this role, influencing its responses to align with an expert's tone and knowledge.</p>
+<h4 id="workflowepisodic-memory">Workflow/Episodic Memory</h4>
+<p>This memory stores the sequence of steps an agent takes during a complex task, including successes and failures. It's like remembering specific "episodes" or past experiences to learn from them.</p>
+<p><strong>Episodic Memory Example</strong></p>
+<p>If the agent attempted to book a specific flight but it failed due to unavailability, episodic memory could record this failure, allowing the agent to try alternative flights or inform the user about the issue in a more informed way during a subsequent attempt.</p>
+<h4 id="entity-memory">Entity Memory</h4>
+<p>This involves extracting and remembering specific entities (like people, places, or things) and events from conversations. It allows the agent to build a structured understanding of key elements discussed.</p>
+<p><strong>Entity Memory Example</strong></p>
+<p>From a conversation about a past trip, the agent might extract "Paris," "Eiffel Tower," and "dinner at Le Chat Noir restaurant" as entities. In a future interaction, the agent could recall "Le Chat Noir" and offer to make a new reservation there.</p>
+<h4 id="structured-rag-retrieval-augmented-generation">Structured RAG (Retrieval Augmented Generation)</h4>
+<p>While RAG is a broader technique, "Structured RAG" is highlighted as a powerful memory technology. It extracts dense, structured information from various sources (conversations, emails, images) and uses it to enhance precision, recall, and speed in responses. Unlike classic RAG that relies solely on semantic similarity, Structured RAG works with the inherent structure of information.</p>
+<p><strong>Structured RAG Example</strong></p>
+<p>Instead of just matching keywords, Structured RAG could parse flight details (destination, date, time, airline) from an email and store them in a structured way. This allows precise queries like "What flight did I book to Paris on Tuesday?"</p>
+<h2 id="implementing-and-storing-memory">Implementing and Storing Memory</h2>
+<p>Implementing memory for AI agents involves a systematic process of <strong>memory management</strong>, which includes generating, storing, retrieving, integrating, updating, and even "forgetting" (or deleting) information. Retrieval is a particularly crucial aspect.</p>
+<h3 id="specialized-memory-tools">Specialized Memory Tools</h3>
+<h4 id="mem0">Mem0</h4>
+<p>One way to store and manage agent memory is using specialized tools like Mem0. Mem0 works as a persistent memory layer, allowing agents to recall relevant interactions, store user preferences and factual context, and learn from successes and failures over time. The idea here is that stateless agents turn into stateful ones.</p>
+<p>It works through a <strong>two-phase memory pipeline: extraction and update</strong>. First, messages added to an agent's thread are sent to the Mem0 service, which uses a Large Language Model (LLM) to summarize conversation history and extract new memories. Subsequently, an LLM-driven update phase determines whether to add, modify, or delete these memories, storing them in a hybrid data store that can include vector, graph, and key-value databases. This system also supports various memory types and can incorporate graph memory for managing relationships between entities.</p>
+<h4 id="cognee">Cognee</h4>
+<p>Another powerful approach is using <strong>Cognee</strong>, an open-source semantic memory for AI agents that transforms structured and unstructured data into queryable knowledge graphs backed by embeddings. Cognee provides a <strong>dual-store architecture</strong> combining vector similarity search with graph relationships, enabling agents to understand not just what information is similar, but how concepts relate to each other.</p>
+<p>It excels at <strong>hybrid retrieval</strong> that blends vector similarity, graph structure, and LLM reasoning - from raw chunk lookup to graph-aware question answering. The system maintains <strong>living memory</strong> that evolves and grows while remaining queryable as one connected graph, supporting both short-term session context and long-term persistent memory.</p>
+<p>The Cognee notebook tutorial (<a href="./13-agent-memory-cognee.ipynb">13-agent-memory-cognee.ipynb</a>) demonstrates building this unified memory layer, with practical examples of ingesting diverse data sources, visualizing the knowledge graph, and querying with different search strategies tailored to specific agent needs.</p>
+<h3 id="storing-memory-with-rag">Storing Memory with RAG</h3>
+<p>Beyond specialized memory tools like Mem0, you can leverage robust search services like <strong>Azure AI Search as a backend for storing and retrieving memories</strong>, especially for structured RAG.</p>
+<p>This allows you to ground your agent's responses with your own data, ensuring more relevant and accurate answers. Azure AI Search can be used to store user-specific travel memories, product catalogs, or any other domain-specific knowledge.</p>
+<p>Azure AI Search supports capabilities like <strong>Structured RAG</strong>, which excels at extracting and retrieving dense, structured information from large datasets like conversation histories, emails, or even images. This provides "superhuman precision and recall" compared to traditional text chunking and embedding approaches.</p>
+<h2 id="making-ai-agents-self-improve">Making AI Agents Self-Improve</h2>
+<p>A common pattern for self-improving agents involves introducing a <strong>"knowledge agent"</strong>. This separate agent observes the main conversation between the user and the primary agent. Its role is to:</p>
+<ol>
+<li>
+<p><strong>Identify valuable information</strong>: Determine if any part of the conversation is worth saving as general knowledge or a specific user preference.</p>
+</li>
+<li>
+<p><strong>Extract and summarize</strong>: Distill the essential learning or preference from the conversation.</p>
+</li>
+<li>
+<p><strong>Store in a knowledge base</strong>: Persist this extracted information, often in a vector database, so it can be retrieved later.</p>
+</li>
+<li>
+<p><strong>Augment future queries</strong>: When the user initiates a new query, the knowledge agent retrieves relevant stored information and appends it to the user's prompt, providing crucial context to the primary agent (similar to RAG).</p>
+</li>
+</ol>
+<h3 id="optimizations-for-memory">Optimizations for Memory</h3>
+<p>• <strong>Latency Management</strong>: To avoid slowing down user interactions, a cheaper, faster model can be used initially to quickly check if information is valuable to store or retrieve, only invoking the more complex extraction/retrieval process when necessary.</p>
+<p>• <strong>Knowledge Base Maintenance</strong>: For a growing knowledge base, less frequently used information can be moved to "cold storage" to manage costs.</p>
+<h2 id="got-more-questions-about-agent-memory">Got More Questions About Agent Memory?</h2>
+<p>Join the <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> to meet with other learners, attend office hours and get your AI Agents questions answered.</p>
+<h2 id="previous-lesson">Previous Lesson</h2>
+<p><a href="../12-context-engineering/README.html">Context Engineering for AI Agents</a></p>
+<h2 id="next-lesson">Next Lesson</h2>
+<p><a href="../14-microsoft-agent-framework/README.md">Exploring Microsoft Agent Framework</a></p>
+</article>
+</body>
+</html>

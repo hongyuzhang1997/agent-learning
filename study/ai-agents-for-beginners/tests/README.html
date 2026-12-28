@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Agent Smoke Tests</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="agent-smoke-tests">Agent Smoke Tests</h1>
+<h2 id="notebook-runner-regression-checks">Notebook runner regression checks</h2>
+<p>Run <code>python -m unittest discover -s tests -p test_validate_notebooks.py</code> with
+PowerShell (<code>pwsh</code>) on PATH. These offline checks use a stub interpreter and
+temporary notebooks; they do not execute notebook cells, use Azure credentials,
+or require course dependencies. They verify that execution requires explicit
+trust and selection, while <code>-List</code> never starts Python. Live notebook execution
+is separate and requires reviewing the runner and selected notebooks first; see
+the <a href="../.agents/skills/testing-course-samples/SKILL.md">validation guide</a>.</p>
+<h2 id="hosted-agent-smoke-tests">Hosted agent smoke tests</h2>
+<p>This folder holds <strong>smoke-test catalogs</strong> for the agents you build in the course.
+A smoke test is a cheap, fast check that a <strong>deployed Microsoft Foundry hosted
+agent</strong> is reachable, responding, and following its most basic prompt
+expectations. It is a first gate — not a replacement for the full evaluation
+pipeline you learn in <a href="../10-ai-agents-production/README.html">Lesson 10</a> and
+<a href="../16-deploying-scalable-agents/README.md">Lesson 16</a>.</p>
+<p>The catalogs are consumed by the <a href="https://github.com/marketplace/actions/ai-smoke-test">AI Smoke Test</a>
+GitHub Action via the <a href="../.github/workflows/smoke-test.yml"><code>.github/workflows/smoke-test.yml</code></a>
+workflow.</p>
+<h2 id="how-to-run">How to run</h2>
+<ol>
+<li><strong>Deploy the lesson's agent</strong> to Microsoft Foundry as a hosted agent (see
+   Lesson 16 for the deployment workflow). Note the <strong>agent name</strong> and your
+   <strong>Foundry project endpoint</strong>.</li>
+<li>Add these repository secrets (Settings → Secrets and variables → Actions):
+   <code>AZURE_CLIENT_ID</code>, <code>AZURE_TENANT_ID</code>, <code>AZURE_SUBSCRIPTION_ID</code>. The federated
+   identity only invokes the deployed agent; assign <strong>Foundry Agent Consumer</strong>
+   at agent scope, or at project scope if it tests several agents. It does not
+   need the developer's <strong>Foundry User</strong> role. See <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry">Foundry RBAC</a>.</li>
+<li>From the <strong>Actions</strong> tab, run <strong>Smoke-test hosted agents</strong> and choose the
+   <code>tests_file</code> for the lesson, then supply the matching <code>agent_name</code> and
+   <code>project_endpoint</code>.</li>
+</ol>
+<h2 id="catalog-lesson-agent-name">Catalog → lesson → agent name</h2>
+<table>
+<thead>
+<tr>
+<th>Catalog</th>
+<th>Lesson</th>
+<th>Deploy agent as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./lesson-01-smoke-tests.json"><code>lesson-01-smoke-tests.json</code></a></td>
+<td><a href="../01-intro-to-ai-agents/README.md">01 – Intro to AI Agents</a></td>
+<td><code>TravelAgent</code></td>
+</tr>
+<tr>
+<td><a href="./lesson-04-smoke-tests.json"><code>lesson-04-smoke-tests.json</code></a></td>
+<td><a href="../04-tool-use/README.html">04 – Tool Use</a></td>
+<td><code>TravelToolAgent</code></td>
+</tr>
+<tr>
+<td><a href="./lesson-05-smoke-tests.json"><code>lesson-05-smoke-tests.json</code></a></td>
+<td><a href="../05-agentic-rag/README.html">05 – Agentic RAG</a></td>
+<td><code>TravelRAGAgent</code></td>
+</tr>
+<tr>
+<td><a href="./lesson-16-smoke-tests.json"><code>lesson-16-smoke-tests.json</code></a></td>
+<td><a href="../16-deploying-scalable-agents/README.md">16 – Deploying Scalable Agents</a></td>
+<td><code>ContosoSupportAgent</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="which-lessons-have-smoke-tests">Which lessons have smoke tests?</h2>
+<p>Smoke tests apply to lessons where you <strong>deploy an agent</strong> whose text replies can
+be asserted against known content. Lessons that are conceptual, run only locally,
+or produce non-deterministic creative output are intentionally excluded:</p>
+<ul>
+<li><strong>Lesson 17 (Creating Local AI Agents)</strong> runs entirely on your workstation with
+  Foundry Local and does <strong>not</strong> expose a Foundry Responses endpoint, so this
+  action does not apply. Validate it by running the notebook locally.</li>
+<li>Design-pattern and theory lessons (02, 03, 06, 07, 09, 12) do not ship a single
+  deployable agent to smoke-test.</li>
+</ul>
+<h2 id="catalog-schema-quick-reference">Catalog schema (quick reference)</h2>
+<p>Each catalog is a JSON document with a top-level <code>tests</code> array. Each entry POSTs
+one prompt and asserts on the reply:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Unique step identifier printed in the log.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Human-readable purpose.</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>The message sent to the agent.</td>
+</tr>
+<tr>
+<td><code>assertions.status</code></td>
+<td>Expected HTTP status (default 200).</td>
+</tr>
+<tr>
+<td><code>assertions.contains_any</code></td>
+<td>Pass if the reply contains any of these substrings.</td>
+</tr>
+<tr>
+<td><code>assertions.contains_all</code></td>
+<td>Pass if the reply contains every substring.</td>
+</tr>
+<tr>
+<td><code>assertions.contains_none</code></td>
+<td>Pass if the reply contains none of these substrings.</td>
+</tr>
+<tr>
+<td><code>save_response_id_as</code></td>
+<td>Store the reply id for a later multi-turn step.</td>
+</tr>
+<tr>
+<td><code>use_previous_response_id</code></td>
+<td>Send this turn chained to a saved reply id.</td>
+</tr>
+</tbody>
+</table>
+<p>Assertions are case-insensitive substring checks. See the
+<a href="https://github.com/marketplace/actions/ai-smoke-test">action documentation</a> for
+the full schema, including Foundry-managed conversation resources.</p>
+</article>
+</body>
+</html>

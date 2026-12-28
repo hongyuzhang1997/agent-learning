@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>AI Agents for Beginners - Study Guide</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="ai-agents-for-beginners-study-guide">AI Agents for Beginners - Study Guide</h1>
+<p>Use this guide as a practical companion while you move through the course. It is
+not meant to replace the lessons. It helps you decide where to start, what to
+look for in each lesson, and how to connect the ideas into a small working agent
+demo.</p>
+<p>If this is your first time here, start simple:</p>
+<ol>
+<li>Read the <a href="./00-course-setup/README.md">Course Setup</a>.</li>
+<li>Complete Lessons 01-06 in order.</li>
+<li>Keep one small demo idea in mind as you learn.</li>
+<li>After each lesson, ask: "What can my agent do now that it could not do
+   before?"</li>
+</ol>
+<h2 id="a-simple-demo-to-keep-in-mind">A Simple Demo To Keep In Mind</h2>
+<p>A good way to learn agents is to follow one demo idea through the course.</p>
+<p>Example demo: <strong>a course helper agent</strong>.</p>
+<p>The user asks:</p>
+<blockquote>
+<p>"I want to learn how agents use tools. Find the right lessons, summarize what
+I should read first, and give me a short practice task."</p>
+</blockquote>
+<p>A regular chatbot can answer from what it already knows. An agent can do more:</p>
+<ol>
+<li><strong>Read or search course files</strong> to find the right lessons.</li>
+<li><strong>Use tools</strong> to retrieve lesson links, examples, or supporting material.</li>
+<li><strong>Plan</strong> a short learning path instead of giving one long answer.</li>
+<li><strong>Use context</strong> from the current conversation to stay focused on the learner's
+   goal.</li>
+<li><strong>Remember useful preferences</strong> if the application supports memory.</li>
+<li><strong>Show traces, citations, or logs</strong> so the user can understand what happened.</li>
+<li><strong>Apply guardrails</strong> before taking risky actions or using sensitive data.</li>
+</ol>
+<p>As you study each lesson, come back to this demo and ask: what new capability
+would this lesson add?</p>
+<h2 id="what-you-are-building-toward">What You Are Building Toward</h2>
+<p>By the end of the course, you should be able to explain and build agent systems
+that combine these parts:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Plain-language meaning</th>
+<th>In the demo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>The reasoning engine that interprets the user's request</td>
+<td>Understands that the learner wants lessons about tool use</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Functions, APIs, files, browsers, or services the agent can use</td>
+<td>Searches the repo or retrieves lesson content</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>Documents or data used to ground the answer</td>
+<td>Course README files and lesson material</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Information included in the next model call</td>
+<td>The user's goal and the tool results</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Information saved for later use</td>
+<td>The learner prefers hands-on Python examples</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Breaking a larger goal into smaller steps</td>
+<td>Find lessons, summarize them, suggest practice</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Routing work across tools, steps, or agents</td>
+<td>A planner calls a search tool, then a summarizer</td>
+</tr>
+<tr>
+<td>Trust</td>
+<td>Safety, security, evaluation, and observability</td>
+<td>Logs tool calls and asks before high-impact actions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="models-providers-and-sign-in">Models, Providers, and Sign-In</h2>
+<p>Most cloud Python examples use the <strong>Microsoft Agent Framework (MAF)</strong> with
+<code>FoundryChatClient</code> and a model deployment in a <strong>Microsoft Foundry</strong> project.
+The agent code and tools run in your application or notebook kernel; calling
+<code>as_agent()</code> does not create a saved Foundry agent. A few lessons call Azure
+OpenAI directly through the Responses API, while Lesson 17 runs locally with
+Foundry Local. Follow each lesson's prerequisites and the <a href="./00-course-setup/README.md">Course Setup</a>.</p>
+<p>For Foundry, sign in with <code>az login</code> in the same environment as your Jupyter
+kernel. A personal Microsoft account with an Azure subscription is supported;
+you do not need a work or school account or a new tenant. The Foundry project
+must be in the selected tenant and subscription, and the signed-in user needs
+the <strong>Foundry User</strong> role (formerly <strong>Azure AI User</strong>) or equivalent data-plane
+permissions on the project. Course Setup explains tenant selection, optional
+<code>AZURE_TENANT_ID</code>, role assignment, and setup verification.</p>
+<p>The course pins its core SDK dependencies in <a href="./requirements.txt"><code>requirements.txt</code></a>.
+Some lessons have separate prerequisites. For example, Lesson 11's workflow
+demonstrates in-process collaboration and does not require the A2A SDK; install
+the separately pinned <a href="./11-agentic-protocols/code_samples/requirements-a2a.txt">optional A2A requirements</a>
+only when connecting to a remote A2A agent.</p>
+<p>Choose a provider based on the lesson and your environment:</p>
+<ul>
+<li><strong>Microsoft Foundry</strong> — the primary cloud path for agent-framework notebooks.</li>
+<li><strong>Azure OpenAI</strong> — used directly by specific samples; its endpoint and deployment
+  settings are separate from the Foundry project settings.</li>
+<li><strong>Foundry Local</strong> — runs models on-device through an OpenAI-compatible API,
+  without a cloud project. See <a href="./00-course-setup/README.md">Course Setup</a>.</li>
+<li><strong>MiniMax</strong> — an optional OpenAI-compatible provider for selected samples.</li>
+</ul>
+<p>The course samples no longer use GitHub Models, which retired in July 2026 and
+does not support the Responses API. Historical release notes may still mention
+the migration.</p>
+<p>To compare <strong>Foundry prompt agents</strong>, <strong>hosted agents</strong>, and the optional
+<strong>Microsoft Copilot harness</strong> runtime, start with <a href="02-explore-agentic-frameworks/README.html#microsoft-agent-types-at-a-glance">Lesson 02's agent types
+overview</a>.
+The harness is a runtime choice for a prompt agent, not a separate agent type;
+it remains a preview and is not recommended for production workloads.</p>
+<h2 id="choose-your-learning-path">Choose Your Learning Path</h2>
+<p>You can take the full course in order, or jump to a path based on what you want
+to build.</p>
+<table>
+<thead>
+<tr>
+<th>If your goal is to...</th>
+<th>Start with</th>
+<th>Then study</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understand what agents are</td>
+<td>01, 02, 03</td>
+<td>04, 05, 06</td>
+</tr>
+<tr>
+<td>Build an agent that uses tools</td>
+<td>04</td>
+<td>05, 07, 14</td>
+</tr>
+<tr>
+<td>Build a RAG-based agent</td>
+<td>05</td>
+<td>04, 06, 12</td>
+</tr>
+<tr>
+<td>Design multi-step workflows</td>
+<td>07</td>
+<td>08, 09, 14</td>
+</tr>
+<tr>
+<td>Understand multi-agent systems</td>
+<td>08</td>
+<td>07, 09, 11</td>
+</tr>
+<tr>
+<td>Prepare agents for production</td>
+<td>06, 10</td>
+<td>12, 13, 16, 18</td>
+</tr>
+<tr>
+<td>Deploy and scale agents on Foundry</td>
+<td>10, 16</td>
+<td>06, 13, 18</td>
+</tr>
+<tr>
+<td>Build local / offline-first agents</td>
+<td>17</td>
+<td>04, 05, 11</td>
+</tr>
+<tr>
+<td>Explore protocols and browser automation</td>
+<td>11, 15</td>
+<td>10, 18</td>
+</tr>
+</tbody>
+</table>
+<p>Tip: if you are new to agents, do not skip Lessons 01-06. They give you the
+vocabulary you will need for the rest of the course.</p>
+<h2 id="lesson-by-lesson-guide">Lesson-by-Lesson Guide</h2>
+<table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>What you learn</th>
+<th>Try this after the lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./01-intro-to-ai-agents/README.md">01 - Intro to AI Agents</a></td>
+<td>What makes an agent different from a basic chatbot.</td>
+<td>Explain your demo idea as an agent, not just a chat app.</td>
+</tr>
+<tr>
+<td><a href="02-explore-agentic-frameworks/README.html">02 - Agentic Frameworks</a></td>
+<td>How frameworks help with models, tools, state, workflows, and the differences between Microsoft agent types.</td>
+<td>Choose whether your demo needs an in-process agent, a saved prompt agent, the preview harness runtime, or a hosted agent.</td>
+</tr>
+<tr>
+<td><a href="./03-agentic-design-patterns/README.md">03 - Agentic Design Patterns</a></td>
+<td>Common patterns for designing agent behavior.</td>
+<td>Sketch the user journey before writing code.</td>
+</tr>
+<tr>
+<td><a href="04-tool-use/README.html">04 - Tool Use</a></td>
+<td>How agents call tools to get data or take action.</td>
+<td>Define one tool your demo agent would need.</td>
+</tr>
+<tr>
+<td><a href="05-agentic-rag/README.html">05 - Agentic RAG</a></td>
+<td>How retrieval grounds agent answers in documents or data.</td>
+<td>Decide what knowledge source your demo should search.</td>
+</tr>
+<tr>
+<td><a href="./06-building-trustworthy-agents/README.md">06 - Trustworthy Agents</a></td>
+<td>How to add guardrails, oversight, and safer behavior.</td>
+<td>Add one rule for when the agent should ask the user first.</td>
+</tr>
+<tr>
+<td><a href="07-planning-design/README.html">07 - Planning Design</a></td>
+<td>How agents break larger goals into smaller steps.</td>
+<td>Write a three-step plan for your demo request.</td>
+</tr>
+<tr>
+<td><a href="08-multi-agent/README.html">08 - Multi-Agent Design</a></td>
+<td>How sequential dependencies and concurrent fan-out/fan-in workflows coordinate specialized agents.</td>
+<td>Decide whether agents can work independently or whether one must receive another's output.</td>
+</tr>
+<tr>
+<td><a href="./09-metacognition/README.md">09 - Metacognition</a></td>
+<td>How agents can review and improve their own output.</td>
+<td>Add a final self-check before the agent responds.</td>
+</tr>
+<tr>
+<td><a href="10-ai-agents-production/README.html">10 - AI Agents in Production</a></td>
+<td>What changes when an agent moves from demo to production.</td>
+<td>List what you would monitor: quality, cost, latency, failures.</td>
+</tr>
+<tr>
+<td><a href="11-agentic-protocols/README.html">11 - Agentic Protocols</a></td>
+<td>How MCP, A2A, and NLWeb connect agents to tools, data, and other agents. The MCP examples use the current 2.x Python SDK; the notebook's workflow is in-process, and remote A2A dependencies are optional.</td>
+<td>Identify where a standard protocol could simplify integration, and distinguish local collaboration from remote A2A communication.</td>
+</tr>
+<tr>
+<td><a href="12-context-engineering/README.html">12 - Context Engineering</a></td>
+<td>How to select, trim, isolate, and manage context.</td>
+<td>Decide what belongs in the prompt and what should stay out.</td>
+</tr>
+<tr>
+<td><a href="13-agent-memory/README.html">13 - Agent Memory</a></td>
+<td>How agents can save useful information across interactions.</td>
+<td>Choose one safe preference your demo could remember.</td>
+</tr>
+<tr>
+<td><a href="./14-microsoft-agent-framework/README.md">14 - Microsoft Agent Framework</a></td>
+<td>Framework-specific building blocks for agents and workflows, plus hosting LangChain/LangGraph agents on Microsoft Foundry.</td>
+<td>Map your demo steps to framework concepts.</td>
+</tr>
+<tr>
+<td><a href="./15-browser-use/README.md">15 - Computer Use Agents</a></td>
+<td>How agents can interact with browser or UI surfaces, including real-world examples like Microsoft Project Opal.</td>
+<td>Pick one browser task that should still require user confirmation.</td>
+</tr>
+<tr>
+<td><a href="./16-deploying-scalable-agents/README.md">16 - Deploying Scalable Agents</a></td>
+<td>How to take an agent from prototype to a scalable, observable production deployment on Microsoft Foundry (hosted agents, model routing, caching, evaluation gates, smoke tests).</td>
+<td>List the production concerns your demo still needs: hosting, routing, cost, evaluation.</td>
+</tr>
+<tr>
+<td><a href="./17-creating-local-ai-agents/README.md">17 - Creating Local AI Agents</a></td>
+<td>How to build local-first agents that run entirely on your machine with Foundry Local and Qwen (local tools, local RAG, local MCP).</td>
+<td>Decide which parts of your demo should stay private and run locally.</td>
+</tr>
+<tr>
+<td><a href="18-securing-ai-agents/README.html">18 - Securing AI Agents</a></td>
+<td>How to make agent actions more auditable and tamper-evident.</td>
+<td>Decide what actions in your demo should be logged or receipted.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="validating-deployed-agents-with-smoke-tests">Validating Deployed Agents with Smoke Tests</h2>
+<p>When you deploy an agent (Lesson 16), a <strong>smoke test</strong> is the cheapest first
+check that the deployment actually answers. This repo ships ready-to-run
+catalogs under <a href="tests/README.html">tests/</a> for the deployable agents in Lessons
+01, 04, 05, and 16, wired to the
+<a href="https://github.com/marketplace/actions/ai-smoke-test">AI Smoke Test</a> GitHub
+Action. Run them from the <strong>Actions</strong> tab after deploying the lesson's agent.
+Smoke tests are a first gate — offline and online evaluation (Lessons 10 and 16)
+tell you how <em>good</em> the agent is.</p>
+<h2 id="key-ideas-in-beginner-friendly-terms">Key Ideas In Beginner-Friendly Terms</h2>
+<h3 id="tools">Tools</h3>
+<p>A tool is something the agent can call to do work outside the model. A good tool
+has a clear name, a narrow job, typed inputs, predictable output, and a safe way
+to fail.</p>
+<p>For the course helper demo, a tool might be:</p>
+<ul>
+<li><code>search_lessons(query)</code></li>
+<li><code>read_lesson(path)</code></li>
+<li><code>create_practice_task(topic)</code></li>
+</ul>
+<h3 id="rag-and-knowledge">RAG and Knowledge</h3>
+<p>RAG helps the agent answer from source material instead of guessing. In this
+course, that source material could be lesson READMEs, code samples, or external
+resources linked from the lessons.</p>
+<p>Use RAG when the answer should be grounded in documents, data, or current
+project files.</p>
+<h3 id="planning">Planning</h3>
+<p>Planning is useful when the request has more than one step. Keep plans short and
+visible enough for a developer or user to inspect.</p>
+<p>For the demo, a plan might be:</p>
+<ol>
+<li>Find lessons related to tool use.</li>
+<li>Summarize the most relevant lessons.</li>
+<li>Recommend one practice task.</li>
+</ol>
+<h3 id="context">Context</h3>
+<p>Context is what the model sees right now. Too little context can make the agent
+miss important details. Too much context can make the agent slower, more costly,
+or easier to confuse.</p>
+<p>Good context engineering means choosing the right information for the next model
+call.</p>
+<h3 id="memory">Memory</h3>
+<p>Memory is information saved for later. Do not save everything. Save information
+only when it is useful, safe, and easy to update or delete.</p>
+<p>For example, remembering "the learner prefers Python examples" may be useful.
+Remembering sensitive personal data usually is not.</p>
+<h3 id="evaluation-and-observability">Evaluation and Observability</h3>
+<p>Evaluation asks: did the agent do the right thing?</p>
+<p>Observability asks: can we see how it happened?</p>
+<p>For production agents, keep track of model calls, tool calls, retrieved context,
+latency, cost, failures, and user feedback.</p>
+<h3 id="trust-and-security">Trust and Security</h3>
+<p>Trustworthy agents need more than a helpful prompt. Use least-privilege tools,
+human approval for high-impact actions, data redaction where needed, and logs or
+receipts for actions that must be audited.</p>
+<h2 id="a-15-minute-review-routine">A 15-Minute Review Routine</h2>
+<p>Use this routine after each lesson:</p>
+<ol>
+<li><strong>Summarize the lesson in one sentence.</strong></li>
+<li><strong>Name the new agent capability.</strong> For example: tool use, retrieval,
+   planning, memory, observability, or security.</li>
+<li><strong>Add it to the course helper demo.</strong> What changes in the demo now?</li>
+<li><strong>Find the risk.</strong> What could go wrong if this capability is misused?</li>
+<li><strong>Write one test question.</strong> How would you check that the agent behaves well?</li>
+</ol>
+<h2 id="quick-self-check">Quick Self-Check</h2>
+<p>Before moving on, try answering these questions:</p>
+<ol>
+<li>What can an agent do that a regular chatbot cannot do by itself?</li>
+<li>What tool would your agent need first, and why?</li>
+<li>What knowledge source should ground the agent's answer?</li>
+<li>What context should be included in the next model call?</li>
+<li>What should the agent remember, and what should it avoid storing?</li>
+<li>When should the agent ask for human approval?</li>
+<li>What logs, traces, or receipts would help you debug or audit the agent later?</li>
+</ol>
+<h2 id="suggested-capstone-exercise">Suggested Capstone Exercise</h2>
+<p>At the end of the course, build a small agent that helps a learner navigate this
+repository.</p>
+<p>Minimum version:</p>
+<ul>
+<li>Accept a topic from the user.</li>
+<li>Find the most relevant lessons.</li>
+<li>Summarize what to read first.</li>
+<li>Suggest one hands-on practice task.</li>
+<li>Show which lesson files or links were used.</li>
+</ul>
+<p>Stretch version:</p>
+<ul>
+<li>Remember the learner's preferred programming language.</li>
+<li>Use a simple plan before answering.</li>
+<li>Add a self-check step before the final response.</li>
+<li>Log tool calls and retrieved sources.</li>
+<li>Ask for confirmation before opening browser or UI automation tasks.</li>
+</ul>
+<p>This gives you a small but realistic way to practice tools, RAG, planning,
+context, memory, observability, and trust in one project.</p>
+</article>
+</body>
+</html>

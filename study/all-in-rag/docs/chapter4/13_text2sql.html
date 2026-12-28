@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>第三节 文本到SQL</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="sql">第三节 文本到SQL</h1>
+<p>继上一节探讨了如何为元数据和图数据构建查询后，本节将聚焦于结构化数据领域中一个常见的应用。在数据世界中，除了向量数据库能够处理的非结构化数据，关系型数据库（如 MySQL, PostgreSQL, SQLite）同样是存储和管理结构化数据的重点。<strong>文本到SQL（Text-to-SQL）</strong><sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> 正是为了打破人与结构化数据之间的语言障碍而生。它利用大语言模型（LLM）将用户的自然语言问题，直接翻译成可以在数据库上执行的SQL查询语句。</p>
+<p><img alt="" src="./images/4_3_1.webp"></p>
+<h2 id="_1">一、业务挑战</h2>
+<ul>
+<li><strong>“幻觉”问题</strong>：LLM 可能会“想象”出数据库中不存在的表或字段，导致生成的SQL语句无效。</li>
+<li><strong>对数据库结构理解不足</strong>：LLM 需要准确理解表的结构、字段的含义以及表与表之间的关联关系，才能生成正确的 <code>JOIN</code> 和 <code>WHERE</code> 子句。</li>
+<li><strong>处理用户输入的模糊性</strong>：用户的提问可能存在拼写错误或不规范的表达（例如，“上个月的销售冠军是谁？”），模型需要具备一定的容错和推理能力。</li>
+</ul>
+<h2 id="_2">二、优化策略</h2>
+<ol>
+<li>
+<p><strong>提供精确的数据库模式</strong>：这是最基础也是最关键的一步。我们需要向LLM提供数据库中相关表的 <code>CREATE TABLE</code> 语句。这就像是给了LLM一张地图，让它了解数据库的结构，包括表名、列名、数据类型和外键关系。</p>
+</li>
+<li>
+<p><strong>提供少量高质量的示例</strong>：在提示（Prompt）中加入一些“问题-SQL”的示例对，可以极大地提升LLM生成查询的准确性。这相当于给了LLM几个范例，让它学习如何根据相似的问题构建查询。</p>
+</li>
+<li>
+<p><strong>利用RAG增强上下文</strong>：这是更进一步的策略。我们可以像RAGFlow一样，为数据库构建一个专门的“知识库”<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>，其中不仅包含表的DDL（数据定义语言），还可以包含：</p>
+<ul>
+<li><strong>表和字段的详细描述</strong>：用自然语言解释每个表是做什么的，每个字段代表什么业务含义。</li>
+<li><strong>同义词和业务术语</strong>：例如，将用户的“花费”映射到数据库的 <code>cost</code> 字段。</li>
+<li><strong>复杂的查询示例</strong>：提供一些包含 <code>JOIN</code>、<code>GROUP BY</code> 或子查询的复杂问答对。
+当用户提问时，系统首先从这个知识库中检索最相关的信息（如相关的表结构、字段描述、相似的Q&amp;A），然后将这些信息和用户的问题一起组合成一个内容更丰富的提示，交给LLM生成最终的SQL查询。这种方式极大地降低了“幻觉”的风险，提高了查询的准确度。</li>
+</ul>
+</li>
+<li>
+<p><strong>错误修正与反思 (Error Correction and Reflection)</strong>：在生成SQL后，系统会尝试执行它。如果数据库返回错误，可以将错误信息反馈给LLM，让它“反思”并修正SQL语句，然后重试。这个迭代过程可以显著提高查询的成功率。</p>
+</li>
+</ol>
+<h2 id="text2sql">三、实现一个简单的Text2SQL框架</h2>
+<p>本节基于RAGFlow方案实现了一个简单的Text2SQL框架。该框架使用Milvus向量数据库作为知识库，BGE-M3模型进行语义检索，DeepSeek作为大语言模型，专门针对SQLite数据库进行了优化。</p>
+<p><img alt="Text2SQL框架工作流程" src="./images/4_3_2.webp"></p>
+<h3 id="31-knowledge_basepy">3.1 知识库模块 (<code>knowledge_base.py</code>)</h3>
+<p>知识库模块是整个框架的核心，负责存储和检索SQL相关的知识信息。</p>
+<pre><code class="language-python">class SimpleKnowledgeBase:
+    &quot;&quot;&quot;知识库&quot;&quot;&quot;
+
+    def __init__(self, milvus_uri: str = &quot;http://localhost:19530&quot;):
+        self.milvus_uri = milvus_uri
+        self.client = MilvusClient(uri=milvus_uri)
+        self.embedding_function = BGEM3EmbeddingFunction(use_fp16=False, device=&quot;cpu&quot;)
+        self.collection_name = &quot;text2sql_kb&quot;
+        self._setup_collection()
+</code></pre>
+<p><strong>设计思想：</strong></p>
+<ol>
+<li>
+<p><strong>统一知识管理</strong>：将DDL定义、Q-SQL示例和表描述三种类型的知识统一存储在一个Milvus集合中，通过 <code>type</code> 字段区分。</p>
+</li>
+<li>
+<p><strong>语义检索能力</strong>：使用BGE-M3模型进行向量化，支持中英文混合的语义相似度搜索。</p>
+</li>
+</ol>
+<pre><code class="language-python">def _setup_collection(self):
+    &quot;&quot;&quot;设置集合&quot;&quot;&quot;
+    # 定义字段
+    fields = [
+        FieldSchema(name=&quot;pk&quot;, dtype=DataType.VARCHAR, is_primary=True, auto_id=True, max_length=100),
+        FieldSchema(name=&quot;content&quot;, dtype=DataType.VARCHAR, max_length=4096),
+        FieldSchema(name=&quot;type&quot;, dtype=DataType.VARCHAR, max_length=32),  # ddl, qsql, description
+        FieldSchema(name=&quot;dense_vector&quot;, dtype=DataType.FLOAT_VECTOR, dim=self.embedding_function.dim[&quot;dense&quot;])
+    ]
+</code></pre>
+<p><strong>数据加载策略：</strong></p>
+<pre><code class="language-python">def load_data(self):
+    &quot;&quot;&quot;加载所有知识库数据&quot;&quot;&quot;
+    # 加载DDL数据 - 表结构定义
+    # 加载Q-&gt;SQL数据 - 问答示例
+    # 加载描述数据 - 表和字段的业务描述
+</code></pre>
+<p>框架支持三种类型的知识：
+- <strong>DDL知识</strong><sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>：表的结构定义，包括字段类型、约束等
+- <strong>Q-SQL知识</strong><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>：历史问答对，为新问题提供参考模式
+- <strong>描述知识</strong><sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>：表和字段的业务含义，帮助理解数据语义</p>
+<p><strong>检索机制：</strong></p>
+<pre><code class="language-python">def search(self, query: str, top_k: int = 5) -&gt; List[Dict[str, Any]]:
+    &quot;&quot;&quot;搜索相关内容&quot;&quot;&quot;
+    query_embeddings = self.embedding_function([query])
+
+    search_results = self.client.search(
+        collection_name=self.collection_name,
+        data=query_embeddings[&quot;dense&quot;],
+        anns_field=&quot;dense_vector&quot;,
+        search_params={&quot;metric_type&quot;: &quot;IP&quot;},  # 内积相似度
+        limit=top_k,
+        output_fields=[&quot;content&quot;, &quot;type&quot;]
+    )
+</code></pre>
+<h3 id="32-sql-sql_generatorpy">3.2 SQL生成模块 (<code>sql_generator.py</code>)</h3>
+<p>SQL生成模块负责将自然语言问题转换为SQL查询语句，并具备错误修复能力。</p>
+<pre><code class="language-python">class SimpleSQLGenerator:
+    &quot;&quot;&quot;简化的SQL生成器&quot;&quot;&quot;
+
+    def __init__(self, api_key: str = None):
+        self.llm = ChatDeepSeek(
+            model=&quot;deepseek-chat&quot;,
+            temperature=0,  # 确保结果的确定性
+            api_key=api_key or os.getenv(&quot;DEEPSEEK_API_KEY&quot;)
+        )
+</code></pre>
+<p><strong>SQL生成策略：</strong></p>
+<pre><code class="language-python">def generate_sql(self, user_query: str, knowledge_results: List[Dict[str, Any]]) -&gt; str:
+    &quot;&quot;&quot;生成SQL语句&quot;&quot;&quot;
+    # 构建上下文
+    context = self._build_context(knowledge_results)
+
+    # 构建提示
+    prompt = f&quot;&quot;&quot;你是一个SQL专家。请根据以下信息将用户问题转换为SQL查询语句。
+
+数据库信息：
+{context}
+
+用户问题：{user_query}
+
+要求：
+1. 只返回SQL语句，不要包含任何解释
+2. 确保SQL语法正确
+3. 使用上下文中提供的表名和字段名
+4. 如果需要JOIN，请根据表结构进行合理关联
+
+SQL语句：&quot;&quot;&quot;
+</code></pre>
+<p><strong>关键设计原则：</strong></p>
+<ol>
+<li><strong>上下文驱动</strong>：通过知识库检索结果构建丰富的上下文信息</li>
+<li><strong>结构化提示</strong>：明确的任务要求和格式约束</li>
+<li><strong>确定性输出</strong>：设置temperature=0确保相同输入产生相同输出</li>
+</ol>
+<p><strong>错误修复机制：</strong></p>
+<pre><code class="language-python">def fix_sql(self, original_sql: str, error_message: str, knowledge_results: List[Dict[str, Any]]) -&gt; str:
+    &quot;&quot;&quot;修复SQL语句&quot;&quot;&quot;
+    context = self._build_context(knowledge_results)
+
+    prompt = f&quot;&quot;&quot;请修复以下SQL语句的错误。
+
+数据库信息：
+{context}
+
+原始SQL：
+{original_sql}
+
+错误信息：
+{error_message}
+
+请返回修复后的SQL语句（只返回SQL，不要解释）：&quot;&quot;&quot;
+</code></pre>
+<p><strong>上下文构建策略：</strong></p>
+<pre><code class="language-python">def _build_context(self, knowledge_results: List[Dict[str, Any]]) -&gt; str:
+    &quot;&quot;&quot;构建上下文信息&quot;&quot;&quot;
+    context = &quot;&quot;
+
+    # 按类型分组
+    ddl_info = []        # 表结构信息
+    qsql_examples = []   # 查询示例
+    descriptions = []    # 表描述信息
+
+    for result in knowledge_results:
+        if result[&quot;type&quot;] == &quot;ddl&quot;:
+            ddl_info.append(result[&quot;content&quot;])
+        elif result[&quot;type&quot;] == &quot;qsql&quot;:
+            qsql_examples.append(result[&quot;content&quot;])
+        elif result[&quot;type&quot;] == &quot;description&quot;:
+            descriptions.append(result[&quot;content&quot;])
+
+    # 分层次组织信息：结构 → 描述 → 示例
+    if ddl_info:
+        context += &quot;=== 表结构信息 ===\n&quot;
+        context += &quot;\n&quot;.join(ddl_info) + &quot;\n\n&quot;
+
+    if descriptions:
+        context += &quot;=== 表和字段描述 ===\n&quot;
+        context += &quot;\n&quot;.join(descriptions) + &quot;\n\n&quot;
+
+    if qsql_examples:
+        context += &quot;=== 查询示例 ===\n&quot;
+        context += &quot;\n&quot;.join(qsql_examples) + &quot;\n\n&quot;
+
+    return context
+</code></pre>
+<h3 id="33-text2sql_agentpy">3.3 代理模块 (<code>text2sql_agent.py</code>)</h3>
+<p>代理模块是整个框架的控制中心，协调知识库检索、SQL生成和执行的完整流程。</p>
+<pre><code class="language-python">class SimpleText2SQLAgent:
+    &quot;&quot;&quot;Text2SQL代理&quot;&quot;&quot;
+
+    def __init__(self, milvus_uri: str = &quot;http://localhost:19530&quot;, api_key: str = None):
+        self.knowledge_base = SimpleKnowledgeBase(milvus_uri)
+        self.sql_generator = SimpleSQLGenerator(api_key)
+
+        # 配置参数
+        self.max_retry_count = 3      # 最大重试次数
+        self.top_k_retrieval = 5      # 检索数量
+        self.max_result_rows = 100    # 结果行数限制
+</code></pre>
+<p><strong>主要查询流程：</strong></p>
+<pre><code class="language-python">def query(self, user_question: str) -&gt; Dict[str, Any]:
+    &quot;&quot;&quot;执行Text2SQL查询&quot;&quot;&quot;
+    # 1. 从知识库检索相关信息
+    knowledge_results = self.knowledge_base.search(user_question, self.top_k_retrieval)
+
+    # 2. 生成SQL语句
+    sql = self.sql_generator.generate_sql(user_question, knowledge_results)
+
+    # 3. 执行SQL（带重试机制）
+    retry_count = 0
+    while retry_count &lt; self.max_retry_count:
+        success, result = self._execute_sql(sql)
+
+        if success:
+            return {&quot;success&quot;: True, &quot;sql&quot;: sql, &quot;results&quot;: result}
+        else:
+            # 尝试修复SQL
+            sql = self.sql_generator.fix_sql(sql, result, knowledge_results)
+            retry_count += 1
+</code></pre>
+<p><strong>安全执行策略：</strong></p>
+<pre><code class="language-python">def _execute_sql(self, sql: str) -&gt; Tuple[bool, Any]:
+    &quot;&quot;&quot;执行SQL语句&quot;&quot;&quot;
+    # 添加LIMIT限制，防止大量数据返回
+    if sql.strip().upper().startswith('SELECT') and 'LIMIT' not in sql.upper():
+        sql = f&quot;{sql.rstrip(';')} LIMIT {self.max_result_rows}&quot;
+
+    # 结构化结果返回
+    if sql.strip().upper().startswith('SELECT'):
+        columns = [desc[0] for desc in cursor.description]
+        rows = cursor.fetchall()
+
+        results = []
+        for row in rows:
+            result_row = {}
+            for i, value in enumerate(row):
+                result_row[columns[i]] = value
+            results.append(result_row)
+
+        return True, {&quot;columns&quot;: columns, &quot;rows&quot;: results, &quot;count&quot;: len(results)}
+</code></pre>
+<h3 id="34">3.4 完整流程模拟</h3>
+<p>以查询"年龄大于30的用户有哪些"为例，演示框架三个核心模块的完整协作过程：</p>
+<h4 id="341">3.4.1 模拟数据</h4>
+<p>假设数据库中的users表包含以下用户数据：</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>姓名</th>
+<th>邮箱</th>
+<th>年龄</th>
+<th>城市</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>张三</td>
+<td>zhangsan@email.com</td>
+<td>25</td>
+<td>北京</td>
+</tr>
+<tr>
+<td>2</td>
+<td>李四</td>
+<td>lisi@email.com</td>
+<td>32</td>
+<td>上海</td>
+</tr>
+<tr>
+<td>3</td>
+<td>王五</td>
+<td>wangwu@email.com</td>
+<td>28</td>
+<td>广州</td>
+</tr>
+<tr>
+<td>4</td>
+<td>赵六</td>
+<td>zhaoliu@email.com</td>
+<td>35</td>
+<td>深圳</td>
+</tr>
+<tr>
+<td>5</td>
+<td>陈七</td>
+<td>chenqi@email.com</td>
+<td>29</td>
+<td>杭州</td>
+</tr>
+</tbody>
+</table>
+<h4 id="342-step-1">3.4.2 Step 1: 知识库检索</h4>
+<p><strong>用户输入</strong>："年龄大于30的用户有哪些"</p>
+<p><strong>检索过程</strong>：
+1. BGE-M3模型将查询文本转换为768维向量
+2. Milvus在知识库中进行语义相似度搜索
+3. 返回最相关的5条知识，按相似度排序</p>
+<p><strong>检索结果</strong>：</p>
+<p><strong>DDL知识</strong> (相似度: 0.85)
+- 表名：users
+- 结构：包含id、name、email、age、city字段
+- 约束：id为主键，email唯一</p>
+<p><strong>Q-SQL示例</strong> (相似度: 0.82)<br>
+- 问题："查询年龄超过25岁的用户"
+- SQL：<code>SELECT * FROM users WHERE age &gt; 25</code></p>
+<blockquote>
+<p>这是检索到的相似示例，最终SQL会基于用户实际问题调整为age &gt; 30</p>
+</blockquote>
+<p><strong>表描述</strong> (相似度: 0.78)
+- age字段：用户年龄，整数类型
+- name字段：用户姓名，文本类型</p>
+<h4 id="343-step-2-sql">3.4.3 Step 2: SQL生成</h4>
+<p><strong>上下文构建</strong>：
+系统将检索到的知识整理成结构化的上下文信息：</p>
+<p><strong>表结构信息</strong>
+- 表名：users
+- DDL定义：完整的CREATE TABLE语句
+- 字段约束：主键、唯一性等</p>
+<p><strong>表和字段描述</strong><br>
+- age字段：用户年龄，INTEGER类型
+- name字段：用户姓名，TEXT类型</p>
+<p><strong>查询示例</strong>
+- 相似问题：查询年龄超过25岁的用户
+- 参考SQL：<code>SELECT * FROM users WHERE age &gt; 25</code></p>
+<p><strong>SQL生成过程</strong>：
+1. DeepSeek分析用户问题的意图：查询满足年龄条件的用户
+2. 识别关键信息：年龄字段（age）、比较操作（大于）、阈值（<strong>30</strong>）
+3. 参考示例模式：从<code>WHERE age &gt; 25</code>学习到<code>WHERE age &gt; 数值</code>的模式
+4. 模式应用：将用户的实际数值30替换示例中的25
+5. 生成目标SQL：<code>SELECT * FROM users WHERE age &gt; 30</code></p>
+<h4 id="344-step-3-sql">3.4.4 Step 3: SQL执行与结果处理</h4>
+<p><strong>安全处理</strong>：
+- 原始SQL：<code>SELECT * FROM users WHERE age &gt; 30</code>
+- 自动添加限制：<code>SELECT * FROM users WHERE age &gt; 30 LIMIT 100</code></p>
+<p><strong>数据库执行</strong>：
+SQLite引擎逐行检查users表中的数据：</p>
+<table>
+<thead>
+<tr>
+<th>用户</th>
+<th>年龄检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>张三</td>
+<td>25 &gt; 30?</td>
+<td>❌ 不符合</td>
+</tr>
+<tr>
+<td>李四</td>
+<td>32 &gt; 30?</td>
+<td>✅ 符合</td>
+</tr>
+<tr>
+<td>王五</td>
+<td>28 &gt; 30?</td>
+<td>❌ 不符合</td>
+</tr>
+<tr>
+<td>赵六</td>
+<td>35 &gt; 30?</td>
+<td>✅ 符合</td>
+</tr>
+<tr>
+<td>陈七</td>
+<td>29 &gt; 30?</td>
+<td>❌ 不符合</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结果处理</strong>：
+- 筛选出2条符合条件的记录
+- 转换为结构化JSON格式
+- 包含字段名称和数据类型信息</p>
+<p><strong>最终输出</strong>：</p>
+<pre><code class="language-json">{
+    &quot;success&quot;: true,
+    &quot;error&quot;: null,
+    &quot;sql&quot;: &quot;SELECT * FROM users WHERE age &gt; 30 LIMIT 100&quot;,
+    &quot;results&quot;: {
+        &quot;columns&quot;: [&quot;id&quot;, &quot;name&quot;, &quot;email&quot;, &quot;age&quot;, &quot;city&quot;],
+        &quot;rows&quot;: [
+            {&quot;id&quot;: 2, &quot;name&quot;: &quot;李四&quot;, &quot;email&quot;: &quot;lisi@email.com&quot;, &quot;age&quot;: 32, &quot;city&quot;: &quot;上海&quot;},
+            {&quot;id&quot;: 4, &quot;name&quot;: &quot;赵六&quot;, &quot;email&quot;: &quot;zhaoliu@email.com&quot;, &quot;age&quot;: 35, &quot;city&quot;: &quot;深圳&quot;}
+        ],
+        &quot;count&quot;: 2
+    },
+    &quot;retry_count&quot;: 0
+}
+</code></pre>
+<p>通过这个<strong>语义理解 → 结构化查询 → 数据过滤 → 结果输出</strong>的完整流程，框架成功将用户的自然语言问题转换为精确的数据库查询结果。</p>
+<h3 id="35">3.5 代码运行</h3>
+<p>如果你想测试这个Text2SQL框架，可以通过以下方式进行：</p>
+<p><strong>快速体验</strong>：运行演示程序</p>
+<pre><code class="language-bash">python code/C4/03_text2sql_demo.py
+</code></pre>
+<blockquote>
+<p>完整演示代码：<a href="https://github.com/datawhalechina/all-in-rag/blob/main/code/C4/03_text2sql_demo.py">03_text2sql_demo.py</a></p>
+</blockquote>
+<p><strong>核心代码获取</strong>：三个核心模块的完整实现
+- <code>knowledge_base.py</code> - 知识库模块
+- <code>sql_generator.py</code> - SQL生成模块<br>
+- <code>text2sql_agent.py</code> - 代理协调模块</p>
+<blockquote>
+<p>源码地址：<a href="https://github.com/datawhalechina/all-in-rag/tree/main/code/C4/text2sql">code/C4/text2sql/</a></p>
+</blockquote>
+<p><strong>数据资源</strong>：框架使用的JSON知识数据
+- <code>ddl_examples.json</code> - DDL结构示例
+- <code>qsql_examples.json</code> - 问题-SQL对示例
+- <code>db_descriptions.json</code> - 表和字段描述</p>
+<blockquote>
+<p>数据文件：<a href="https://github.com/datawhalechina/all-in-rag/tree/main/code/C4/text2sql/data">code/C4/text2sql/data/</a></p>
+</blockquote>
+<h3 id="36">3.6 为什么不直接使用封装好的框架？</h3>
+<blockquote>
+<p>因为淋过雨，所以想为你撑把伞🤪</p>
+</blockquote>
+<p>市面上确实有很多成熟的Text2SQL框架，但这些高度封装的工具往往存在<strong>黑盒问题</strong>——当查询结果不符合预期时，很难定位是检索环节、SQL生成环节还是执行环节出了问题。正如上一节LangChain示例中遇到的查询异常，我们很难深入到框架内部进行精确调试和优化。这一点在索引优化那节中也提到过。</p>
+<h2 id="_3">参考文献</h2>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p><a href="https://python.langchain.com/docs/tutorials/sql_qa/"><em>LangChain Docs: Text to SQL</em></a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://ragflow.io/blog/implementing-text2sql-with-ragflow"><em>RAGFlow Blog: Implementing Text2SQL with RAGFlow</em></a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>DDL（Data Definition Language）是数据定义语言，用于定义数据库结构，如CREATE TABLE语句。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Q-SQL示例是指"问题-SQL"对，即自然语言问题与对应SQL查询的配对示例，用于少样本学习。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>表描述是对数据库表和字段的业务语义说明，帮助模型理解数据的实际含义和用途。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</article>
+</body>
+</html>

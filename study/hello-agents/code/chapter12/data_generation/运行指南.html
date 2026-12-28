@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>AIME数据生成与评估完整运行指南</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="aime">AIME数据生成与评估完整运行指南</h1>
+<p>本文档提供完整的运行步骤，从数据生成到评估报告生成。</p>
+<h2 id="_1">前置准备</h2>
+<h3 id="1">1. 环境配置</h3>
+<p>确保已安装所有依赖：</p>
+<pre><code class="language-bash"># 安装评估系统依赖
+pip install hello-agents[evaluation]
+
+# 或手动安装
+pip install datasets huggingface_hub pandas tqdm gradio
+</code></pre>
+<h3 id="2">2. 环境变量配置</h3>
+<p>在 <code>.env</code> 文件中配置：</p>
+<pre><code class="language-bash"># LLM API密钥（二选一）
+DASHSCOPE_API_KEY=your_dashscope_key  # 阿里云DashScope
+OPENAI_API_KEY=your_openai_key        # OpenAI
+
+# HuggingFace Token（用于下载数据集）
+HF_TOKEN=your_hf_token
+</code></pre>
+<h2 id="_2">完整运行步骤</h2>
+<h3 id="1_1">步骤1：运行完整评估流程</h3>
+<p>这是<strong>一键运行</strong>的方式，会自动完成生成、评估、报告生成：</p>
+<pre><code class="language-bash">cd docs/chapter12/HelloAgents
+python data_generation/run_complete_evaluation.py 30 3.0
+</code></pre>
+<p><strong>参数说明</strong>：
+- <code>30</code> - 生成30道题目
+- <code>3.0</code> - 每次生成间隔3秒（推荐2-3秒）</p>
+<p><strong>说明</strong>：
+- 使用AIME 2025年真题作为评估参考
+- 数据集来源：math-ai/aime25（JSONL格式）</p>
+<p><strong>预计耗时</strong>：
+- 生成30道题：约15-30分钟（取决于API速度）
+- LLM Judge评估：约10-15分钟
+- Win Rate评估：约5-10分钟
+- <strong>总计</strong>：约30-55分钟</p>
+<p><strong>输出文件</strong>：</p>
+<pre><code>data_generation/
+├── generated_data/
+│   └── aime_generated_YYYYMMDD_HHMMSS.json  # 生成的题目
+└── evaluation_results/
+    └── YYYYMMDD_HHMMSS/
+        ├── llm_judge/
+        │   ├── llm_judge_result_YYYYMMDD_HHMMSS.jsonl
+        │   └── llm_judge_report_YYYYMMDD_HHMMSS.md
+        ├── win_rate/
+        │   ├── win_rate_result_YYYYMMDD_HHMMSS.jsonl
+        │   └── win_rate_report_YYYYMMDD_HHMMSS.md
+        └── comprehensive_report.md  # 综合报告
+</code></pre>
+<h3 id="2_1">步骤2：查看评估报告</h3>
+<h4 id="21">2.1 查看综合报告</h4>
+<pre><code class="language-bash"># 找到最新的评估结果目录
+cd data_generation/evaluation_results
+ls -lt  # 查看最新的目录
+
+# 查看综合报告
+cat YYYYMMDD_HHMMSS/comprehensive_report.md
+</code></pre>
+<p><strong>综合报告包含</strong>：
+- 基本信息（生成时间、题目数量等）
+- 数据生成统计（主题分布、答案分析）
+- LLM Judge评估结果（总体评分、各维度评分）
+- Win Rate评估结果（胜率统计、对比分析）
+- 综合结论和改进建议</p>
+<h4 id="22">2.2 查看详细报告</h4>
+<p><strong>LLM Judge详细报告</strong>：</p>
+<pre><code class="language-bash">cat YYYYMMDD_HHMMSS/llm_judge/llm_judge_report_YYYYMMDD_HHMMSS.md
+</code></pre>
+<p><strong>Win Rate详细报告</strong>：</p>
+<pre><code class="language-bash">cat YYYYMMDD_HHMMSS/win_rate/win_rate_report_YYYYMMDD_HHMMSS.md
+</code></pre>
+<h3 id="3">步骤3：人工验证（可选）</h3>
+<p>如果需要进行人工验证，运行：</p>
+<pre><code class="language-bash">python data_generation/human_verification_ui.py data_generation/generated_data/aime_generated_YYYYMMDD_HHMMSS.json
+</code></pre>
+<p><strong>操作步骤</strong>：
+1. 浏览器自动打开 <code>http://127.0.0.1:7860</code>
+2. 阅读题目、答案、解答
+3. 从4个维度评分（1-5分）
+4. 选择验证状态（approved/rejected/needs_revision）
+5. 添加评论（可选）
+6. 点击"提交验证"
+7. 查看下一题</p>
+<p><strong>验证结果保存</strong>：</p>
+<pre><code>data_generation/generated_data/aime_generated_YYYYMMDD_HHMMSS_verifications.json
+</code></pre>
+<h2 id="_3">分步运行（高级）</h2>
+<p>如果需要分步运行，可以按以下步骤：</p>
+<h3 id="1_2">步骤1：仅生成数据</h3>
+<pre><code class="language-python">from data_generation.aime_generator import AIMEGenerator
+
+generator = AIMEGenerator(delay_seconds=3.0)
+generated_data_path = generator.generate_and_save(num_problems=30)
+print(f&quot;生成数据保存在: {generated_data_path}&quot;)
+</code></pre>
+<h3 id="2llm-judge">步骤2：仅运行LLM Judge评估</h3>
+<pre><code class="language-python">from hello_agents import HelloAgentsLLM
+from hello_agents.tools import LLMJudgeTool
+
+llm = HelloAgentsLLM()
+llm_judge_tool = LLMJudgeTool(llm=llm)
+
+result = llm_judge_tool.run({
+    &quot;generated_data_path&quot;: &quot;data_generation/generated_data/aime_generated_XXXXXX.json&quot;,
+    &quot;reference_year&quot;: 2025,
+    &quot;max_samples&quot;: 30,
+    &quot;output_dir&quot;: &quot;data_generation/evaluation_results/llm_judge&quot;
+})
+</code></pre>
+<h3 id="3win-rate">步骤3：仅运行Win Rate评估</h3>
+<pre><code class="language-python">from hello_agents import HelloAgentsLLM
+from hello_agents.tools import WinRateTool
+
+llm = HelloAgentsLLM()
+win_rate_tool = WinRateTool(llm=llm)
+
+result = win_rate_tool.run({
+    &quot;generated_data_path&quot;: &quot;data_generation/generated_data/aime_generated_XXXXXX.json&quot;,
+    &quot;reference_year&quot;: 2025,
+    &quot;num_comparisons&quot;: 20,
+    &quot;output_dir&quot;: &quot;data_generation/evaluation_results/win_rate&quot;
+})
+</code></pre>
+<h2 id="_4">常见问题</h2>
+<h3 id="1-api">1. API速率限制</h3>
+<p><strong>问题</strong>：</p>
+<pre><code>INFO:openai._base_client:Retrying request to /chat/completions in 0.451826 seconds
+</code></pre>
+<p><strong>解决</strong>：
+- 增加延迟时间：<code>python data_generation/run_complete_evaluation.py 30 5.0</code>
+- 使用检查点恢复：中断后重新运行相同命令会自动恢复</p>
+<h3 id="2-huggingface">2. HuggingFace下载慢</h3>
+<p><strong>问题</strong>：下载AIME数据集很慢</p>
+<p><strong>解决</strong>：</p>
+<pre><code class="language-bash"># 使用镜像源
+export HF_ENDPOINT=https://hf-mirror.com
+
+# 或手动下载后使用本地路径
+</code></pre>
+<h3 id="3_1">3. 生成题目重复</h3>
+<p><strong>问题</strong>：生成的题目有重复</p>
+<p><strong>解决</strong>：
+- 已使用900+道真题作为参考样例
+- 每次生成都随机选择不同的参考
+- 提示词强调"生成完全不同的题目"</p>
+<h3 id="4">4. 评估失败</h3>
+<p><strong>问题</strong>：LLM Judge或Win Rate评估失败</p>
+<p><strong>解决</strong>：
+- 检查API密钥是否正确
+- 检查生成的数据文件是否存在
+- 检查数据文件格式是否正确</p>
+<h2 id="_5">质量标准</h2>
+<h3 id="_6">优秀标准</h3>
+<ul>
+<li>LLM Judge平均分 ≥ 4.5/5.0</li>
+<li>Win Rate ≥ 48%（接近50%）</li>
+<li>通过率 ≥ 90%</li>
+<li>人工验证通过率 ≥ 95%</li>
+</ul>
+<h3 id="_7">良好标准</h3>
+<ul>
+<li>LLM Judge平均分 ≥ 4.0/5.0</li>
+<li>Win Rate ≥ 45%</li>
+<li>通过率 ≥ 80%</li>
+<li>人工验证通过率 ≥ 90%</li>
+</ul>
+<h3 id="_8">需要改进</h3>
+<ul>
+<li>LLM Judge平均分 &lt; 4.0/5.0</li>
+<li>Win Rate &lt; 45%</li>
+<li>通过率 &lt; 80%</li>
+<li>人工验证通过率 &lt; 90%</li>
+</ul>
+<h2 id="_9">下一步</h2>
+<p>根据评估结果：</p>
+<ol>
+<li>
+<p><strong>如果质量优秀</strong>：
+   - 可以使用生成的数据
+   - 考虑生成更多数据
+   - 保留评估报告作为质量证明</p>
+</li>
+<li>
+<p><strong>如果质量良好</strong>：
+   - 进行人工验证
+   - 筛选高质量数据
+   - 调整生成提示词</p>
+</li>
+<li>
+<p><strong>如果需要改进</strong>：
+   - 分析低分题目的共同问题
+   - 调整生成提示词
+   - 重新生成并评估</p>
+</li>
+</ol>
+<h2 id="_10">示例输出</h2>
+<h3 id="_11">综合报告示例</h3>
+<pre><code class="language-markdown"># AIME数据生成与评估综合报告
+
+## 1. 基本信息
+
+- **生成时间**: 2025-01-10 12:00:00
+- **生成题目数量**: 30
+- **参考AIME年份**: 2025
+
+## 2. 数据生成统计
+
+### 主题分布
+
+| 主题 | 数量 | 占比 |
+|------|------|------|
+| 代数 | 10 | 33.3% |
+| 几何 | 8 | 26.7% |
+| 数论 | 7 | 23.3% |
+| 组合 | 3 | 10.0% |
+| 概率 | 2 | 6.7% |
+
+## 3. LLM Judge评估结果
+
+- **平均总分**: 4.2/5.0
+- **通过率**: 85.0%
+- **优秀率**: 40.0%
+
+## 4. Win Rate评估结果
+
+- **Win Rate**: 45.0%
+- **评级**: 良好
+
+## 5. 综合结论
+
+✅ 生成数据质量**良好**，接近AIME真题水平。
+</code></pre>
+<h2 id="_12">总结</h2>
+<p>完整流程：
+1. 运行 <code>python data_generation/run_complete_evaluation.py 30 3.0</code>
+2. 等待30-55分钟
+3. 查看综合报告 <code>data_generation/evaluation_results/XXXXXX/comprehensive_report.md</code>
+4. （可选）运行人工验证
+5. 根据评估结果决定下一步</p>
+<p><strong>说明</strong>：
+- 所有评估都使用AIME 2025年真题作为参考
+- 数据集来源：math-ai/aime25（JSONL格式）</p>
+<p>祝你使用愉快！</p>
+</article>
+</body>
+</html>

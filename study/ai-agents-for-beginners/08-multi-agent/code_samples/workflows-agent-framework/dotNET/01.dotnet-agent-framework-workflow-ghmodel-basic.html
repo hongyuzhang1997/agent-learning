@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>🔄 Basic Agent Workflows with Microsoft Foundry (Responses API) (.NET)</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="basic-agent-workflows-with-microsoft-foundry-responses-api-net">🔄 Basic Agent Workflows with Microsoft Foundry (Responses API) (.NET)</h1>
+<h2 id="workflow-orchestration-tutorial">📋 Workflow Orchestration Tutorial</h2>
+<p>This notebook demonstrates how to build sophisticated <strong>agent workflows</strong> using the Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API). You'll learn to create multi-step business processes where AI agents collaborate to accomplish complex tasks through structured orchestration patterns.</p>
+<h2 id="learning-objectives">🎯 Learning Objectives</h2>
+<h3 id="workflow-architecture-fundamentals">🏗️ <strong>Workflow Architecture Fundamentals</strong></h3>
+<ul>
+<li><strong>Workflow Builder</strong>: Design and orchestrate complex multi-step AI processes</li>
+<li><strong>Agent Coordination</strong>: Coordinate multiple specialized agents within workflows</li>
+<li><strong>Microsoft Foundry (Responses API)</strong>: Leverage the Microsoft Foundry Responses API in workflows</li>
+<li><strong>Visual Workflow Design</strong>: Create and visualize workflow structures for better understanding</li>
+</ul>
+<h3 id="process-orchestration-patterns">🔄 <strong>Process Orchestration Patterns</strong></h3>
+<ul>
+<li><strong>Sequential Processing</strong>: Chain multiple agent tasks in logical order</li>
+<li><strong>State Management</strong>: Maintain context and data flow across workflow stages</li>
+<li><strong>Error Handling</strong>: Implement robust error recovery and workflow resilience</li>
+<li><strong>Performance Optimization</strong>: Design efficient workflows for enterprise-scale operations</li>
+</ul>
+<h3 id="enterprise-workflow-applications">🏢 <strong>Enterprise Workflow Applications</strong></h3>
+<ul>
+<li><strong>Business Process Automation</strong>: Automate complex organizational workflows</li>
+<li><strong>Content Production Pipeline</strong>: Editorial workflows with review and approval stages</li>
+<li><strong>Customer Service Automation</strong>: Multi-step customer inquiry resolution</li>
+<li><strong>Data Processing Workflows</strong>: ETL workflows with AI-powered transformation</li>
+</ul>
+<h2 id="prerequisites-setup">⚙️ Prerequisites &amp; Setup</h2>
+<p>Use the .NET 10 SDK for the file-based app, or open the notebook with a compatible C# (.NET Interactive) kernel. Run from the <code>dotNET</code> sample directory and sign in with <code>az login</code>.</p>
+<p>The agents in this sample run in process. They call the project Responses API for model inference; they are not registered agent versions in Foundry. The pinned SDK packages mark some Responses and tool types experimental; the examples opt in to those diagnostics explicitly.</p>
+<h3 id="required-nuget-packages">📦 <strong>Required NuGet Packages</strong></h3>
+<p>This workflow demonstration uses several key .NET packages:</p>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;Azure.AI.Projects&quot; Version=&quot;3.0.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Azure.Identity&quot; Version=&quot;1.21.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Extensions.AI.OpenAI&quot; Version=&quot;10.11.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Agents.AI.Workflows&quot; Version=&quot;1.28.0&quot; /&gt;
+&lt;PackageReference Include=&quot;DotNetEnv&quot; Version=&quot;3.2.0&quot; /&gt;
+</code></pre>
+<h3 id="microsoft-foundry-configuration">🔑 <strong>Microsoft Foundry Configuration</strong></h3>
+<p><strong>Environment Setup (.env file):</strong></p>
+<pre><code class="language-env">AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+</code></pre>
+<p><strong>Microsoft Foundry Access:</strong>
+1. Create a Microsoft Foundry project
+2. Deploy a model (for example, <code>gpt-5-mini</code>) and note the deployment name
+3. Sign in with <code>az login</code> and configure environment variables as shown above</p>
+<h3 id="workflow-architecture-overview">🏗️ <strong>Workflow Architecture Overview</strong></h3>
+<pre><code class="language-mermaid">graph TD
+    A[Workflow Builder] --&gt; B[Agent Registry]
+    B --&gt; C[Workflow Execution Engine]
+    C --&gt; D[Agent 1: Content Generator]
+    C --&gt; E[Agent 2: Content Reviewer] 
+    D --&gt; F[Workflow Results]
+    E --&gt; F
+    G[Microsoft Foundry (Responses API)] --&gt; D
+    G --&gt; E
+</code></pre>
+<p><strong>Key Components:</strong>
+- <strong>WorkflowBuilder</strong>: Main orchestration engine for designing workflows
+- <strong>AIAgent</strong>: Individual specialized agents with specific capabilities
+- <strong>Microsoft Foundry Client</strong>: Microsoft Foundry Responses API integration
+- <strong>Execution Context</strong>: Manages state and data flow between workflow stages</p>
+<h2 id="enterprise-workflow-design-patterns">🎨 <strong>Enterprise Workflow Design Patterns</strong></h2>
+<h3 id="content-production-workflow">📝 <strong>Content Production Workflow</strong></h3>
+<pre><code>User Request → Content Generation → Quality Review → Final Output
+</code></pre>
+<h3 id="document-processing-pipeline">🔍 <strong>Document Processing Pipeline</strong></h3>
+<pre><code>Document Input → Analysis → Extraction → Validation → Structured Output
+</code></pre>
+<h3 id="business-intelligence-workflow">💼 <strong>Business Intelligence Workflow</strong></h3>
+<pre><code>Data Collection → Processing → Analysis → Report Generation → Distribution
+</code></pre>
+<h3 id="customer-service-automation">🤝 <strong>Customer Service Automation</strong></h3>
+<pre><code>Customer Inquiry → Classification → Processing → Response Generation → Follow-up
+</code></pre>
+<h2 id="enterprise-benefits">🏢 <strong>Enterprise Benefits</strong></h2>
+<h3 id="reliability-scalability">🎯 <strong>Reliability &amp; Scalability</strong></h3>
+<ul>
+<li><strong>Deterministic Execution</strong>: Consistent, repeatable workflow outcomes</li>
+<li><strong>Error Recovery</strong>: Graceful handling of failures at any workflow stage</li>
+<li><strong>Performance Monitoring</strong>: Track execution metrics and optimization opportunities</li>
+<li><strong>Resource Management</strong>: Efficient allocation and utilization of AI model resources</li>
+</ul>
+<h3 id="security-compliance">🔒 <strong>Security &amp; Compliance</strong></h3>
+<ul>
+<li><strong>Secure Authentication</strong>: Microsoft Entra ID authentication via <code>az login</code> (AzureCliCredential)</li>
+<li><strong>Audit Trails</strong>: Complete logging of workflow execution and decision points</li>
+<li><strong>Access Control</strong>: Granular permissions for workflow execution and monitoring</li>
+<li><strong>Data Privacy</strong>: Secure handling of sensitive information throughout workflows</li>
+</ul>
+<h3 id="observability-management">📊 <strong>Observability &amp; Management</strong></h3>
+<ul>
+<li><strong>Visual Workflow Design</strong>: Clear representation of process flows and dependencies</li>
+<li><strong>Execution Monitoring</strong>: Real-time tracking of workflow progress and performance</li>
+<li><strong>Error Reporting</strong>: Detailed error analysis and debugging capabilities</li>
+<li><strong>Performance Analytics</strong>: Metrics for optimization and capacity planning</li>
+</ul>
+<p>Let's build your first enterprise-ready AI workflow! 🚀</p>
+<h2 id="running-the-code">💻 Running the Code</h2>
+<p><a href="./01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb">Notebook edition</a> · <a href="./01.dotnet-agent-framework-workflow-ghmodel-basic.cs">File-based app</a></p>
+<p>The complete implementation is available in <code>01.dotnet-agent-framework-workflow-ghmodel-basic.cs</code>. This file demonstrates:</p>
+<ol>
+<li><strong>Environment Configuration</strong> - Loading Microsoft Foundry configuration from <code>.env</code> file</li>
+<li><strong>Microsoft Foundry Client Setup</strong> - Configuring the client to use the Microsoft Foundry Responses API</li>
+<li><strong>Agent Creation</strong> - Defining specialized agents (Front Desk and Concierge)</li>
+<li><strong>Workflow Builder</strong> - Creating a multi-agent workflow with sequential processing</li>
+<li><strong>Workflow Execution</strong> - Running the workflow with streaming results</li>
+</ol>
+<h3 id="running-the-example">🚀 Running the Example</h3>
+<pre><code class="language-bash"># Make the script executable (Unix/Linux/macOS)
+chmod +x 01.dotnet-agent-framework-workflow-ghmodel-basic.cs
+
+# Run the workflow
+./01.dotnet-agent-framework-workflow-ghmodel-basic.cs
+</code></pre>
+<p>Or on Windows:</p>
+<pre><code class="language-powershell">dotnet run 01.dotnet-agent-framework-workflow-ghmodel-basic.cs
+</code></pre>
+<h3 id="expected-output">📝 Expected Output</h3>
+<p>The workflow will:
+1. Accept your travel destination request ("I would like to go to Paris")
+2. The Front Desk agent provides an initial recommendation
+3. The Concierge agent reviews and refines the recommendation
+4. Final output displays the complete conversation stream</p>
+<h3 id="customization">🔧 Customization</h3>
+<p>You can customize the workflow by:
+- Modifying agent instructions to change their behavior
+- Adding more agents to create complex multi-step workflows
+- Changing the user message to test different scenarios
+- Adjusting the workflow edges to create different execution patterns</p>
+</article>
+</body>
+</html>

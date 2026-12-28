@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>多智能体设计模式</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa"><img alt="多智能体设计" src="../../../translated_images/zh-CN/lesson-8-thumbnail.278a3e4a59137d62.webp"></a></p>
+<blockquote>
+<p><em>(点击上方图片观看本课视频)</em></p>
+</blockquote>
+<h1 id="_1">多智能体设计模式</h1>
+<p>一旦开始着手一个涉及多个智能体的项目，就需要考虑多智能体设计模式。不过，何时切换到多智能体，以及这样做有哪些优势，可能并非一目了然。</p>
+<h2 id="_2">简介</h2>
+<p><a href="./code_samples/08-python-agent-framework.ipynb">多智能体笔记本</a>为所有智能体使用一个 Foundry 部署。请完成<a href="../00-course-setup/README.html#verify-your-setup">课程设置</a>；此笔记本不需要 Bing 连接。</p>
+<p>在本课中，我们将尝试回答以下问题：</p>
+<ul>
+<li>多智能体适用于哪些场景？</li>
+<li>与让一个智能体执行多项任务相比，使用多个智能体有哪些优势？</li>
+<li>实现多智能体设计模式的构建模块有哪些？</li>
+<li>如何了解多个智能体之间是如何交互的？</li>
+</ul>
+<h2 id="_3">学习目标</h2>
+<p>学完本课后，你应该能够：</p>
+<ul>
+<li>识别适用多智能体的场景</li>
+<li>了解使用多个智能体相较于单个智能体的优势。</li>
+<li>理解实现多智能体设计模式的构建模块。</li>
+</ul>
+<p>更大的图景是什么？</p>
+<p><em>多智能体是一种设计模式，允许多个智能体协同工作以实现共同目标</em>。</p>
+<p>这种模式广泛应用于机器人技术、自主系统和分布式计算等各个领域。</p>
+<h2 id="_4">适用多智能体的场景</h2>
+<p>那么，哪些场景适合使用多智能体？答案是，有许多场景都适合采用多个智能体，尤其是以下情况：</p>
+<ul>
+<li><strong>大型工作负载</strong>：大型工作负载可以拆分成较小的任务，并分配给不同的智能体，从而实现并行处理并更快完成。例如大型数据处理任务。</li>
+<li><strong>复杂任务</strong>：与大型工作负载类似，复杂任务也可以拆分为较小的子任务，并分配给不同的智能体，每个智能体专门负责任务的某个方面。自动驾驶汽车就是一个很好的例子，不同的智能体分别管理导航、障碍物检测以及与其他车辆的通信。</li>
+<li><strong>多样化的专业知识</strong>：不同的智能体可以拥有不同的专业知识，从而比单个智能体更有效地处理任务的不同方面。在这种情况下，医疗保健就是一个很好的例子，智能体可以负责诊断、治疗方案和患者监测。</li>
+</ul>
+<h2 id="_5">使用多个智能体相较于单个智能体的优势</h2>
+<p>单智能体系统可以很好地处理简单任务，但对于更复杂的任务，使用多个智能体可以带来一些优势：</p>
+<ul>
+<li><strong>专业化</strong>：每个智能体都可以专门处理特定任务。单个智能体缺乏专业化意味着它虽然什么都能做，但面对复杂任务时可能会搞不清楚该做什么。例如，它最终可能会执行一项并非最适合自己的任务。</li>
+<li><strong>可扩展性</strong>：与让单个智能体承担过多负载相比，通过增加更多智能体来扩展系统更加容易。</li>
+<li><strong>容错性</strong>：如果一个智能体发生故障，其他智能体仍可继续运行，从而确保系统可靠性。</li>
+</ul>
+<p>举个例子，为用户预订一次旅行。单智能体系统必须处理旅行预订的所有环节，从查找航班到预订酒店和租车。要让单个智能体完成这些工作，它需要具备处理所有这些任务的工具。这可能会导致系统变得复杂且庞大，难以维护和扩展。另一方面，多智能体系统可以由不同的智能体分别专门负责查找航班、预订酒店和租车。这会使系统更加模块化、更易于维护，也更容易扩展。</p>
+<p>不妨将其与旅行社作比较：一种是由家庭经营的小店，另一种是加盟连锁店。家庭经营的小店会由一个智能体处理旅行预订的所有环节，而加盟连锁店则会由不同的智能体分别处理旅行预订的不同环节。</p>
+<h2 id="_6">实现多智能体设计模式的构建模块</h2>
+<p>在实现多智能体设计模式之前，你需要了解构成该模式的各个构建模块。</p>
+<p>我们再来看一个为用户预订旅行的例子，让这些概念更加具体。在这种情况下，构建模块包括：</p>
+<ul>
+<li><strong>智能体通信</strong>：负责查找航班、预订酒店和租车的智能体需要相互通信，并共享有关用户偏好和限制条件的信息。你需要确定这种通信所使用的协议和方法。具体来说，负责查找航班的智能体需要与负责预订酒店的智能体通信，以确保酒店预订日期与航班日期一致。这意味着智能体需要共享用户的旅行日期信息，也就是说，你需要决定<em>哪些智能体共享信息以及如何共享信息</em>。</li>
+<li><strong>协调机制</strong>：智能体需要协调其行动，以确保满足用户的偏好和限制条件。用户的偏好可能是希望酒店离机场近，而限制条件可能是租车服务仅在机场提供。这意味着负责预订酒店的智能体需要与负责租车的智能体协调，以确保满足用户的偏好和限制条件。这意味着你需要决定<em>智能体如何协调其行动</em>。</li>
+<li><strong>智能体架构</strong>：智能体需要具备内部结构，以便做出决策并从与用户的交互中学习。这意味着负责查找航班的智能体需要具备内部结构，以便决定向用户推荐哪些航班。这意味着你需要决定<em>智能体如何做出决策，以及如何从与用户的交互中学习</em>。智能体学习和改进的例子包括：负责查找航班的智能体可以使用机器学习模型，根据用户过去的偏好向其推荐航班。</li>
+<li><strong>了解多智能体交互</strong>：你需要了解多个智能体之间是如何交互的。这意味着你需要具备跟踪智能体活动和交互的工具与技术。可以使用日志记录和监控工具、可视化工具以及性能指标来实现。</li>
+<li><strong>多智能体模式</strong>：实现多智能体系统有不同的模式，例如集中式、分布式和混合架构。你需要决定哪种模式最适合你的使用场景。</li>
+<li><strong>人在回路中</strong>：在大多数情况下，你需要让人在回路中，并指示智能体何时请求人工干预。例如，用户可能会要求预订智能体未推荐的特定酒店或航班，或者要求在预订航班或酒店前进行确认。</li>
+</ul>
+<h2 id="_7">了解多智能体交互</h2>
+<p>了解多个智能体之间是如何交互的非常重要。这种可见性对于调试、优化以及确保整个系统的有效性至关重要。为此，你需要具备跟踪智能体活动和交互的工具与技术。可以使用日志记录和监控工具、可视化工具以及性能指标来实现。</p>
+<p>例如，在为用户预订旅行时，你可以使用仪表板显示每个智能体的状态、用户的偏好和限制条件，以及智能体之间的交互情况。此仪表板可以显示用户的旅行日期、航班智能体推荐的航班、酒店智能体推荐的酒店，以及租车智能体推荐的租车服务。这样，你就能清楚地了解智能体之间的交互情况，以及用户的偏好和限制条件是否得到满足。</p>
+<p>让我们更详细地看看其中的每个方面。</p>
+<ul>
+<li>
+<p><strong>日志记录和监控工具</strong>：你需要记录智能体执行的每项操作。日志条目可以存储有关执行操作的智能体、所执行的操作、操作执行时间以及操作结果的信息。随后可以使用这些信息进行调试、优化等。</p>
+</li>
+<li>
+<p><strong>可视化工具</strong>：可视化工具可以帮助你以更直观的方式查看智能体之间的交互。例如，你可以使用图表显示智能体之间的信息流。这有助于你识别系统中的瓶颈、低效环节和其他问题。</p>
+</li>
+<li>
+<p><strong>性能指标</strong>：性能指标可以帮助你跟踪多智能体系统的有效性。例如，你可以跟踪完成任务所需的时间、单位时间内完成的任务数量，以及智能体所做推荐的准确性。这些信息可以帮助你找出需要改进的方面并优化系统。</p>
+</li>
+</ul>
+<h2 id="_8">多智能体模式</h2>
+<p>让我们深入了解一些可用于创建多智能体应用的具体模式。以下是一些值得考虑的有趣模式：</p>
+<h3 id="_9">群聊</h3>
+<p>当你想要创建一个允许多个智能体相互通信的群聊应用时，这种模式很有用。此模式的典型使用场景包括团队协作、客户支持和社交网络。</p>
+<p>在这种模式中，每个智能体代表群聊中的一个用户，智能体之间通过消息传递协议交换消息。智能体可以向群聊发送消息、接收群聊消息，并回复其他智能体的消息。</p>
+<p>这种模式可以通过集中式架构实现，即所有消息都经由中央服务器路由；也可以通过分布式架构实现，即消息直接交换。</p>
+<p><img alt="群聊" src="../../../translated_images/zh-CN/multi-agent-group-chat.ec10f4cde556babd.webp"></p>
+<h3 id="_10">任务交接</h3>
+<p>当你想要创建一个允许多个智能体相互交接任务的应用时，这种模式很有用。</p>
+<p>此模式的典型使用场景包括客户支持、任务管理和工作流自动化。</p>
+<p>在这种模式中，每个智能体代表工作流中的一项任务或一个步骤，智能体可以根据预定义规则将任务交接给其他智能体。</p>
+<p><img alt="任务交接" src="../../../translated_images/zh-CN/multi-agent-hand-off.4c5fb00ba6f8750a.webp"></p>
+<h3 id="_11">协同过滤</h3>
+<p>当你想要创建一个允许多个智能体协作，为用户提供推荐的应用时，这种模式很有用。</p>
+<p>多个智能体之所以要协作，是因为每个智能体都可以拥有不同的专业知识，并以不同的方式为推荐过程做出贡献。</p>
+<p>举个例子，用户希望获得在股票市场上购买哪只股票最好的建议。</p>
+<ul>
+<li><strong>行业专家</strong>：一个智能体可以是某个特定行业的专家。</li>
+<li><strong>技术分析</strong>：另一个智能体可以是技术分析专家。</li>
+<li><strong>基本面分析</strong>：还有一个智能体可以是基本面分析专家。通过协作，这些智能体可以为用户提供更全面的建议。</li>
+</ul>
+<p><img alt="推荐" src="../../../translated_images/zh-CN/multi-agent-filtering.d959cb129dc9f608.webp"></p>
+<h2 id="_12">场景：退款流程</h2>
+<p>考虑这样一种场景：客户尝试为某件商品申请退款。这个流程中可能涉及不少智能体，但我们将其划分为专门用于此流程的智能体，以及可以用于其他流程的通用智能体。</p>
+<p><strong>退款流程专用智能体</strong>：</p>
+<p>以下是可能参与退款流程的一些智能体：</p>
+<ul>
+<li><strong>客户智能体</strong>：此智能体代表客户，负责发起退款流程。</li>
+<li><strong>卖家智能体</strong>：此智能体代表卖家，负责处理退款。</li>
+<li><strong>支付智能体</strong>：此智能体代表支付流程，负责退还客户的款项。</li>
+<li><strong>问题解决智能体</strong>：此智能体代表问题解决流程，负责解决退款流程中出现的任何问题。</li>
+<li><strong>合规智能体</strong>：此智能体代表合规流程，负责确保退款流程符合相关法规和政策。</li>
+</ul>
+<p><strong>通用智能体</strong>：</p>
+<p>这些智能体也可以用于业务的其他部分。</p>
+<ul>
+<li><strong>配送智能体</strong>：此智能体代表配送流程，负责将商品寄回给卖家。例如，此智能体既可用于退款流程，也可用于通过购买进行的常规商品配送。</li>
+<li><strong>反馈智能体</strong>：此智能体代表反馈流程，负责收集客户反馈。反馈可以在任何时候收集，而不只是在退款流程中。</li>
+<li><strong>升级处理智能体</strong>：此智能体代表升级处理流程，负责将问题升级至更高级别的支持。任何需要升级处理问题的流程都可以使用此类智能体。</li>
+<li><strong>通知智能体</strong>：此智能体代表通知流程，负责在退款流程的各个阶段向客户发送通知。</li>
+<li><strong>分析智能体</strong>：此智能体代表分析流程，负责分析与退款流程相关的数据。</li>
+<li><strong>审计智能体</strong>：此智能体代表审计流程，负责审计退款流程，以确保其正确执行。</li>
+<li><strong>报告智能体</strong>：此智能体代表报告流程，负责生成有关退款流程的报告。</li>
+<li><strong>知识智能体</strong>：此智能体代表知识管理流程，负责维护与退款流程相关的信息知识库。此智能体可以熟悉退款业务以及业务的其他部分。</li>
+<li><strong>安全智能体</strong>：此智能体代表安全流程，负责确保退款流程的安全性。</li>
+<li><strong>质量智能体</strong>：此智能体代表质量管理流程，负责确保退款流程的质量。</li>
+</ul>
+<p>前面列出了不少智能体，既包括退款流程专用智能体，也包括可用于业务其他部分的通用智能体。希望这能让你了解如何决定在多智能体系统中使用哪些智能体。</p>
+<h2 id="_13">作业</h2>
+<p>为客户支持流程设计一个多智能体系统。确定流程中涉及的智能体、它们的角色和职责，以及它们如何相互协作。请同时考虑客户支持流程专用的智能体，以及可用于业务其他环节的通用智能体。</p>
+<blockquote>
+<p>阅读以下解决方案前先思考一下，你可能需要的智能体比你想象的更多。</p>
+<p>提示：思考客户支持流程的不同阶段，同时考虑任何系统都需要的智能体。</p>
+</blockquote>
+<h2 id="_14">解决方案</h2>
+<p><a href="solution/solution.html">解决方案</a></p>
+<h2 id="_15">知识检测</h2>
+<h3 id="1">问题 1</h3>
+<p>以下哪种场景最适合采用多智能体系统？</p>
+<ul>
+<li>[ ] A1：支持机器人使用一个知识库和一小组工具回答常见问题。</li>
+<li>[ ] A2：退款工作流需要分别设置欺诈、支付和合规角色，每个角色都有自己的工具，并且需要协调它们的结果。</li>
+<li>[ ] A3：每小时都会收到数千次相同的简单分类请求。</li>
+</ul>
+<h3 id="2">问题 2</h3>
+<p>通常在什么情况下单个智能体是更好的选择？</p>
+<ul>
+<li>[ ] A1：任务可以通过一套指令和工具来处理，无需向专家移交。</li>
+<li>[ ] A2：智能体可以访问多个工具。</li>
+<li>[ ] A3：工作流需要具有不同权限和独立审计跟踪的不同角色。</li>
+</ul>
+<p><a href="solution/solution-quiz.html">测验答案</a></p>
+<h2 id="_16">总结</h2>
+<p>在本课中，我们了解了多智能体设计模式，包括适用多智能体的场景、使用多智能体相较于单个智能体的优势、实现多智能体设计模式的构建模块，以及如何了解多个智能体之间的交互情况。</p>
+<h3 id="_17">对多智能体设计模式还有更多疑问？</h3>
+<p>加入 <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a>，与其他学习者交流、参加办公时间活动，并获得关于 AI 智能体问题的解答。</p>
+<h2 id="_18">其他资源</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework 文档</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">智能体设计模式</a></li>
+</ul>
+<h2 id="_19">上一课</h2>
+<p><a href="../07-planning-design/README.html">规划设计</a></p>
+<h2 id="_20">下一课</h2>
+<p><a href="../09-metacognition/README.html">AI 智能体中的元认知</a></p>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

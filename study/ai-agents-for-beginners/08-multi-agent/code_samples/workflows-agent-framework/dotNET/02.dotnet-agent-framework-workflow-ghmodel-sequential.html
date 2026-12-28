@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>⏩ Sequential Agent Workflows with Microsoft Foundry (Responses API) (.NET)</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="sequential-agent-workflows-with-microsoft-foundry-responses-api-net">⏩ Sequential Agent Workflows with Microsoft Foundry (Responses API) (.NET)</h1>
+<h2 id="advanced-sequential-processing-tutorial">📋 Advanced Sequential Processing Tutorial</h2>
+<p>This notebook demonstrates <strong>sequential workflow patterns</strong> using the Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API). You'll learn how to build sophisticated, step-by-step processing pipelines where agents execute in a specific order, with each stage building upon the results of the previous stage.</p>
+<h2 id="learning-objectives">🎯 Learning Objectives</h2>
+<h3 id="sequential-processing-architecture">🔄 <strong>Sequential Processing Architecture</strong></h3>
+<ul>
+<li><strong>Linear Workflow Design</strong>: Create step-by-step processing pipelines with clear dependencies</li>
+<li><strong>State Management</strong>: Maintain context and data flow across sequential workflow stages</li>
+<li><strong>Microsoft Foundry (Responses API)</strong>: Leverage Microsoft Foundry models in multi-stage .NET workflows</li>
+<li><strong>Enterprise Pipeline Patterns</strong>: Build production-ready sequential processing systems</li>
+</ul>
+<h3 id="advanced-sequential-patterns">🏗️ <strong>Advanced Sequential Patterns</strong></h3>
+<ul>
+<li><strong>Stage-Gate Processing</strong>: Implement validation checkpoints between workflow stages</li>
+<li><strong>Context Preservation</strong>: Maintain state and accumulated knowledge across all stages</li>
+<li><strong>Error Propagation</strong>: Handle failures gracefully in sequential processing chains</li>
+<li><strong>Performance Optimization</strong>: Efficient sequential execution with minimal overhead</li>
+</ul>
+<h3 id="enterprise-sequential-applications">🏢 <strong>Enterprise Sequential Applications</strong></h3>
+<ul>
+<li><strong>Document Processing Pipeline</strong>: Multi-stage document analysis, transformation, and validation</li>
+<li><strong>Quality Assurance Workflows</strong>: Sequential review, validation, and approval processes</li>
+<li><strong>Content Production Pipeline</strong>: Research → Writing → Editing → Review → Publishing</li>
+<li><strong>Business Process Automation</strong>: Multi-step business workflows with clear stage dependencies</li>
+</ul>
+<h2 id="prerequisites-setup">⚙️ Prerequisites &amp; Setup</h2>
+<p>Use the .NET 10 SDK for the file-based app, or open the notebook with a compatible C# (.NET Interactive) kernel. Run from the <code>dotNET</code> sample directory and sign in with <code>az login</code>.</p>
+<p>The agents in this sample run in process. They call the project Responses API for model inference; they are not registered agent versions in Foundry. The pinned SDK packages mark some Responses and tool types experimental; the examples opt in to those diagnostics explicitly.</p>
+<h3 id="required-nuget-packages">📦 <strong>Required NuGet Packages</strong></h3>
+<p>Essential packages for .NET sequential workflows:</p>
+<pre><code class="language-xml">&lt;PackageReference Include=&quot;Azure.AI.Projects&quot; Version=&quot;3.0.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Azure.Identity&quot; Version=&quot;1.21.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Extensions.AI.OpenAI&quot; Version=&quot;10.11.0&quot; /&gt;
+&lt;PackageReference Include=&quot;Microsoft.Agents.AI.Workflows&quot; Version=&quot;1.28.0&quot; /&gt;
+&lt;PackageReference Include=&quot;DotNetEnv&quot; Version=&quot;3.2.0&quot; /&gt;
+</code></pre>
+<h3 id="microsoft-foundry-configuration">🔑 <strong>Microsoft Foundry Configuration</strong></h3>
+<p><strong>Environment Setup (.env file):</strong></p>
+<pre><code class="language-env">AZURE_AI_PROJECT_ENDPOINT=&quot;https://&lt;account&gt;.services.ai.azure.com/api/projects/&lt;project&gt;&quot;
+AZURE_AI_MODEL_DEPLOYMENT_NAME=&quot;&lt;deployment&gt;&quot;
+</code></pre>
+<p><strong>Configuration Management:</strong></p>
+<pre><code class="language-csharp">// Load environment variables securely
+Env.NoClobber().TraversePath().Load();
+var projectEndpoint = Environment.GetEnvironmentVariable(&quot;AZURE_AI_PROJECT_ENDPOINT&quot;);
+var deployment = Environment.GetEnvironmentVariable(&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;);
+</code></pre>
+<h3 id="sequential-workflow-architecture">🏗️ <strong>Sequential Workflow Architecture</strong></h3>
+<pre><code class="language-mermaid">graph TD
+    A[Initial Input] --&gt; B[Stage 1: Analysis Agent]
+    B --&gt; C[Checkpoint 1]
+    C --&gt; D[Stage 2: Processing Agent]
+    D --&gt; E[Checkpoint 2]
+    E --&gt; F[Stage 3: Validation Agent]
+    F --&gt; G[Final Output]
+
+    H[State Context] --&gt; B
+    H --&gt; D
+    H --&gt; F
+
+    I[Microsoft Foundry (Responses API)] --&gt; B
+    I --&gt; D
+    I --&gt; F
+</code></pre>
+<p><strong>Key Components:</strong>
+- <strong>Sequential Agents</strong>: Specialized agents for each processing stage
+- <strong>State Context</strong>: Maintains accumulated data and decisions across stages
+- <strong>Checkpoints</strong>: Validation points between stages to ensure quality and consistency
+- <strong>Microsoft Foundry Client</strong>: Consistent AI model access across all workflow stages</p>
+<h2 id="sequential-workflow-design-patterns">🎨 <strong>Sequential Workflow Design Patterns</strong></h2>
+<h3 id="document-processing-pipeline">📝 <strong>Document Processing Pipeline</strong></h3>
+<pre><code>Raw Document → Content Extraction → Analysis → Validation → Structured Output
+</code></pre>
+<h3 id="content-creation-workflow">🎯 <strong>Content Creation Workflow</strong></h3>
+<pre><code>Brief/Requirements → Research → Content Creation → Review → Final Polish
+</code></pre>
+<h3 id="quality-assurance-pipeline">🔍 <strong>Quality Assurance Pipeline</strong></h3>
+<pre><code>Initial Review → Technical Validation → Compliance Check → Final Approval
+</code></pre>
+<h3 id="business-intelligence-workflow">💼 <strong>Business Intelligence Workflow</strong></h3>
+<pre><code>Data Collection → Processing → Analysis → Report Generation → Distribution
+</code></pre>
+<h2 id="enterprise-sequential-benefits">🏢 <strong>Enterprise Sequential Benefits</strong></h2>
+<h3 id="reliability-quality">🎯 <strong>Reliability &amp; Quality</strong></h3>
+<ul>
+<li><strong>Deterministic Processing</strong>: Consistent, repeatable outcomes through structured stages</li>
+<li><strong>Quality Gates</strong>: Validation checkpoints ensure quality at each stage</li>
+<li><strong>Error Isolation</strong>: Problems in one stage don't propagate to subsequent stages</li>
+<li><strong>Audit Trails</strong>: Complete tracking of decisions and transformations at each stage</li>
+</ul>
+<h3 id="scalability-performance">📈 <strong>Scalability &amp; Performance</strong></h3>
+<ul>
+<li><strong>Modular Design</strong>: Each stage can be optimized independently</li>
+<li><strong>Resource Management</strong>: Efficient allocation of AI model resources across stages</li>
+<li><strong>State Optimization</strong>: Minimal state transfer between stages for optimal performance</li>
+<li><strong>Parallel Stage Groups</strong>: Multiple sequential workflows can run in parallel</li>
+</ul>
+<h3 id="security-compliance">🔒 <strong>Security &amp; Compliance</strong></h3>
+<ul>
+<li><strong>Stage-Level Security</strong>: Different security policies for different processing stages</li>
+<li><strong>Data Validation</strong>: Ensure data integrity and compliance at each checkpoint</li>
+<li><strong>Access Control</strong>: Granular permissions for different workflow stages</li>
+<li><strong>Regulatory Compliance</strong>: Meet regulatory requirements through structured processing</li>
+</ul>
+<h3 id="monitoring-analytics">📊 <strong>Monitoring &amp; Analytics</strong></h3>
+<ul>
+<li><strong>Stage-Level Metrics</strong>: Performance monitoring for each workflow stage</li>
+<li><strong>Bottleneck Identification</strong>: Identify and optimize slow stages</li>
+<li><strong>Quality Metrics</strong>: Track quality and success rates at each stage</li>
+<li><strong>Process Optimization</strong>: Continuous improvement based on stage-level analytics</li>
+</ul>
+<p>Let's build robust sequential AI processing pipelines! 🚀</p>
+<h2 id="running-the-code">💻 Running the Code</h2>
+<p><a href="./02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb">Notebook edition</a> · <a href="./02.dotnet-agent-framework-workflow-ghmodel-sequential.cs">File-based app</a></p>
+<p>The complete implementation is available in <code>02.dotnet-agent-framework-workflow-ghmodel-sequential.cs</code>. This file demonstrates a <strong>three-stage furniture analysis workflow</strong>:</p>
+<ol>
+<li><strong>Stage 1 - Sales Agent</strong>: Analyzes furniture images and provides purchase suggestions</li>
+<li><strong>Stage 2 - Price Agent</strong>: Provides detailed pricing breakdowns and budget options</li>
+<li><strong>Stage 3 - Quote Agent</strong>: Generates a professional quote document in Markdown format</li>
+</ol>
+<h3 id="workflow-architecture">🏗️ <strong>Workflow Architecture</strong></h3>
+<pre><code>Image Input → Sales Analysis → Price Estimation → Quote Generation → Final Output
+</code></pre>
+<p>Each agent:
+- Receives the output from the previous stage as context
+- Builds upon previous analysis with specialized expertise
+- Maintains workflow continuity through state management</p>
+<h3 id="running-the-example">🚀 Running the Example</h3>
+<p><strong>Prerequisites:</strong>
+- Use a deployment that accepts image input.
+- Place a furniture image at <code>../imgs/home.png</code> (or update the <code>imgPath</code> variable)
+- Configure your <code>.env</code> file with your Microsoft Foundry endpoint and deployment, then sign in with <code>az login</code></p>
+<pre><code class="language-bash"># Make the script executable (Unix/Linux/macOS)
+chmod +x 02.dotnet-agent-framework-workflow-ghmodel-sequential.cs
+
+# Run the sequential workflow
+./02.dotnet-agent-framework-workflow-ghmodel-sequential.cs
+</code></pre>
+<p>Or on Windows:</p>
+<pre><code class="language-powershell">dotnet run 02.dotnet-agent-framework-workflow-ghmodel-sequential.cs
+</code></pre>
+<h3 id="expected-output">📝 Expected Output</h3>
+<p>The workflow will:
+1. <strong>Sales Agent</strong>: Identify furniture items from the image and provide recommendations
+2. <strong>Price Agent</strong>: Add detailed pricing analysis with budget tiers and shopping recommendations
+3. <strong>Quote Agent</strong>: Generate a formatted quote document with all information synthesized</p>
+<p>The final output will be a comprehensive, professional furniture quote based on image analysis.</p>
+<h3 id="customization-options">🔧 Customization Options</h3>
+<p><strong>Modify Agent Behavior:</strong></p>
+<pre><code class="language-csharp">// Adjust agent instructions to change their focus
+const string SalesAgentInstructions = &quot;Your custom instructions...&quot;;
+</code></pre>
+<p><strong>Change Sequential Flow:</strong></p>
+<pre><code class="language-csharp">// Add or reorder workflow stages
+var workflow = new WorkflowBuilder(salesAgent)
+    .AddEdge(salesAgent, priceAgent)
+    .AddEdge(priceAgent, quoteAgent)
+    .AddEdge(quoteAgent, newAgent)  // Add another stage
+    .Build();
+</code></pre>
+<p><strong>Use Different Input:</strong></p>
+<pre><code class="language-csharp">// Process text instead of images
+ChatMessage userMessage = new ChatMessage(ChatRole.User, [
+    new TextContent(&quot;Analyze pricing for a modern living room set&quot;)
+]);
+</code></pre>
+<h3 id="real-world-applications">🎯 Real-World Applications</h3>
+<p>This sequential pattern is ideal for:
+- <strong>E-commerce</strong>: Product analysis → Pricing → Quote generation
+- <strong>Real Estate</strong>: Property analysis → Valuation → Listing creation
+- <strong>Insurance</strong>: Claim analysis → Assessment → Quote generation
+- <strong>Content Creation</strong>: Research → Writing → Editing → Publishing</p>
+<h3 id="understanding-state-flow">🔍 Understanding State Flow</h3>
+<p>Each agent in the sequence receives:
+- <strong>Original Input</strong>: The initial user message (image + text)
+- <strong>Previous Agent Outputs</strong>: All previous agent responses in the conversation history
+- <strong>Accumulated Context</strong>: Complete state maintained throughout the workflow</p>
+<p>This enables sophisticated multi-stage processing where each agent builds upon comprehensive context from all previous stages.</p>
+</article>
+</body>
+</html>

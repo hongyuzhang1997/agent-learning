@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>12-Factor Agents - Principles for building reliable LLM applications</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="12-factor-agents-principles-for-building-reliable-llm-applications">12-Factor Agents - Principles for building reliable LLM applications</h1>
+<div align="center">
+<a href="https://www.apache.org/licenses/LICENSE-2.0">
+        <img src="https://img.shields.io/badge/Code-Apache%202.0-blue.svg" alt="Code License: Apache 2.0"></a>
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">
+        <img src="https://img.shields.io/badge/Content-CC%20BY--SA%204.0-lightgrey.svg" alt="Content License: CC BY-SA 4.0"></a>
+<a href="https://humanlayer.dev/discord">
+    <img src="https://img.shields.io/badge/chat-discord-5865F2" alt="Discord Server"></a>
+<a href="https://www.youtube.com/watch?v=8kMaTybvDUw">
+    <img src="https://img.shields.io/badge/aidotengineer-conf_talk_(17m)-white" alt="YouTube
+Deep Dive"></a>
+<a href="https://www.youtube.com/watch?v=yxJDyQ8v6P0">
+    <img src="https://img.shields.io/badge/youtube-deep_dive-crimson" alt="YouTube
+Deep Dive"></a>
+
+</div>
+
+<p></p>
+
+<p><em>In the spirit of <a href="https://12factor.net/">12 Factor Apps</a></em>.  <em>The source for this project is public at https://github.com/humanlayer/12-factor-agents, and I welcome your feedback and contributions. Let's figure this out together!</em></p>
+<blockquote>
+<p>[!TIP]
+Missed the AI Engineer World's Fair? <a href="https://www.youtube.com/watch?v=8kMaTybvDUw">Catch the talk here</a></p>
+<p>Looking for Context Engineering? <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md">Jump straight to factor 3</a></p>
+<p>Want to contribute to <code>npx/uvx create-12-factor-agent</code> - check out <a href="https://github.com/humanlayer/12-factor-agents/discussions/61">the discussion thread</a></p>
+</blockquote>
+<p><img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=2acad99a-c2d9-48df-86f5-9ca8061b7bf9" /></p>
+<p><a href="#visual-nav"><img width="907" alt="Screenshot 2025-04-03 at 2 49 07 PM" src="https://github.com/user-attachments/assets/23286ad8-7bef-4902-b371-88ff6a22e998" /></a></p>
+<p>Hi, I'm Dex. I've been <a href="https://youtu.be/8bIHcttkOTE">hacking</a> on <a href="https://theouterloop.substack.com">AI agents</a> for <a href="https://humanlayer.dev">a while</a>. </p>
+<p><strong>I've tried every agent framework out there</strong>, from the plug-and-play crew/langchains to the "minimalist" smolagents of the world to the "production grade" langraph, griptape, etc. </p>
+<p><strong>I've talked to a lot of really strong founders</strong>, in and out of YC, who are all building really impressive things with AI. Most of them are rolling the stack themselves. I don't see a lot of frameworks in production customer-facing agents.</p>
+<p><strong>I've been surprised to find</strong> that most of the products out there billing themselves as "AI Agents" are not all that agentic. A lot of them are mostly deterministic code, with LLM steps sprinkled in at just the right points to make the experience truly magical.</p>
+<p>Agents, at least the good ones, don't follow the <a href="https://www.anthropic.com/engineering/building-effective-agents#agents">"here's your prompt, here's a bag of tools, loop until you hit the goal"</a> pattern. Rather, they are comprised of mostly just software. </p>
+<p>So, I set out to answer:</p>
+<blockquote>
+<h3 id="what-are-the-principles-we-can-use-to-build-llm-powered-software-that-is-actually-good-enough-to-put-in-the-hands-of-production-customers"><strong>What are the principles we can use to build LLM-powered software that is actually good enough to put in the hands of production customers?</strong></h3>
+</blockquote>
+<p>Welcome to 12-factor agents. As every Chicago mayor since Daley has consistently plastered all over the city's major airports, we're glad you're here.</p>
+<p><em>Special thanks to <a href="https://github.com/iantbutler01">@iantbutler01</a>, <a href="https://github.com/tnm">@tnm</a>, <a href="https://www.github.com/hellovai">@hellovai</a>, <a href="https://www.github.com/stantonk">@stantonk</a>, <a href="https://www.github.com/balanceiskey">@balanceiskey</a>, <a href="https://www.github.com/AdjectiveAllison">@AdjectiveAllison</a>, <a href="https://www.github.com/pfbyjy">@pfbyjy</a>, <a href="https://www.github.com/a-churchill">@a-churchill</a>, and the SF MLOps community for early feedback on this guide.</em></p>
+<h2 id="the-short-version-the-12-factors">The Short Version: The 12 Factors</h2>
+<p>Even if LLMs <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-10-small-focused-agents.md#what-if-llms-get-smarter">continue to get exponentially more powerful</a>, there will be core engineering techniques that make LLM-powered software more reliable, more scalable, and easier to maintain.</p>
+<ul>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/brief-history-of-software.md">How We Got Here: A Brief History of Software</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-01-natural-language-to-tool-calls.md">Factor 1: Natural Language to Tool Calls</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-02-own-your-prompts.md">Factor 2: Own your prompts</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md">Factor 3: Own your context window</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-04-tools-are-structured-outputs.md">Factor 4: Tools are just structured outputs</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-05-unify-execution-state.md">Factor 5: Unify execution state and business state</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-06-launch-pause-resume.md">Factor 6: Launch/Pause/Resume with simple APIs</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md">Factor 7: Contact humans with tool calls</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-08-own-your-control-flow.md">Factor 8: Own your control flow</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-09-compact-errors.md">Factor 9: Compact Errors into Context Window</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-10-small-focused-agents.md">Factor 10: Small, Focused Agents</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-11-trigger-from-anywhere.md">Factor 11: Trigger from anywhere, meet users where they are</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-12-stateless-reducer.md">Factor 12: Make your agent a stateless reducer</a></li>
+</ul>
+<h3 id="visual-nav">Visual Nav</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-01-natural-language-to-tool-calls.md"><img alt="factor 1" src="./img/110-natural-language-tool-calls.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-02-own-your-prompts.md"><img alt="factor 2" src="./img/120-own-your-prompts.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md"><img alt="factor 3" src="./img/130-own-your-context-building.png"></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-04-tools-are-structured-outputs.md"><img alt="factor 4" src="./img/140-tools-are-just-structured-outputs.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-05-unify-execution-state.md"><img alt="factor 5" src="./img/150-unify-state.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-06-launch-pause-resume.md"><img alt="factor 6" src="./img/160-pause-resume-with-simple-apis.png"></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md"><img alt="factor 7" src="./img/170-contact-humans-with-tools.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-08-own-your-control-flow.md"><img alt="factor 8" src="./img/180-control-flow.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-09-compact-errors.md"><img alt="factor 9" src="./img/190-factor-9-errors-static.png"></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-10-small-focused-agents.md"><img alt="factor 10" src="./img/1a0-small-focused-agents.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-11-trigger-from-anywhere.md"><img alt="factor 11" src="./img/1b0-trigger-from-anywhere.png"></a></td>
+<td><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-12-stateless-reducer.md"><img alt="factor 12" src="./img/1c0-stateless-reducer.png"></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-we-got-here">How we got here</h2>
+<p>For a deeper dive on my agent journey and what led us here, check out <a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/brief-history-of-software.md">A Brief History of Software</a> - a quick summary here:</p>
+<h3 id="the-promise-of-agents">The promise of agents</h3>
+<p>We're gonna talk a lot about Directed Graphs (DGs) and their Acyclic friends, DAGs. I'll start by pointing out that...well...software is a directed graph. There's a reason we used to represent programs as flow charts.</p>
+<p><img alt="010-software-dag" src="./img/010-software-dag.png"></p>
+<h3 id="from-code-to-dags">From code to DAGs</h3>
+<p>Around 20 years ago, we started to see DAG orchestrators become popular. We're talking classics like <a href="https://airflow.apache.org/">Airflow</a>, <a href="https://www.prefect.io/">Prefect</a>, some predecessors, and some newer ones like (<a href="https://dagster.io/">dagster</a>, <a href="https://www.inngest.com/">inggest</a>, <a href="https://www.windmill.dev/">windmill</a>). These followed the same graph pattern, with the added benefit of observability, modularity, retries, administration, etc.</p>
+<p><img alt="015-dag-orchestrators" src="./img/015-dag-orchestrators.png"></p>
+<h3 id="the-promise-of-agents_1">The promise of agents</h3>
+<p>I'm not the first <a href="https://youtu.be/Dc99-zTMyMg?si=bcT0hIwWij2mR-40&amp;t=73">person to say this</a>, but my biggest takeaway when I started learning about agents, was that you get to throw the DAG away. Instead of software engineers coding each step and edge case, you can give the agent a goal and a set of transitions:</p>
+<p><img alt="025-agent-dag" src="./img/025-agent-dag.png"></p>
+<p>And let the LLM make decisions in real time to figure out the path</p>
+<p><img alt="026-agent-dag-lines" src="./img/026-agent-dag-lines.png"></p>
+<p>The promise here is that you write less software, you just give the LLM the "edges" of the graph and let it figure out the nodes. You can recover from errors, you can write less code, and you may find that LLMs find novel solutions to problems.</p>
+<h3 id="agents-as-loops">Agents as loops</h3>
+<p>As we'll see later, it turns out this doesn't quite work.</p>
+<p>Let's dive one step deeper - with agents you've got this loop consisting of 3 steps:</p>
+<ol>
+<li>LLM determines the next step in the workflow, outputting structured json ("tool calling")</li>
+<li>Deterministic code executes the tool call</li>
+<li>The result is appended to the context window </li>
+<li>Repeat until the next step is determined to be "done"</li>
+</ol>
+<pre><code class="language-python">initial_event = {&quot;message&quot;: &quot;...&quot;}
+context = [initial_event]
+while True:
+  next_step = await llm.determine_next_step(context)
+  context.append(next_step)
+
+  if (next_step.intent === &quot;done&quot;):
+    return next_step.final_answer
+
+  result = await execute_step(next_step)
+  context.append(result)
+</code></pre>
+<p>Our initial context is just the starting event (maybe a user message, maybe a cron fired, maybe a webhook, etc), and we ask the llm to choose the next step (tool) or to determine that we're done.</p>
+<p>Here's a multi-step example:</p>
+<p><a href="https://github.com/user-attachments/assets/3beb0966-fdb1-4c12-a47f-ed4e8240f8fd"><img alt="027-agent-loop-animation" src="./img/027-agent-loop-animation.gif"></a></p>
+<details>
+<summary><a href="./img/027-agent-loop-animation.gif">GIF Version</a></summary>
+
+![027-agent-loop-animation](./img/027-agent-loop-animation.gif)
+
+</details>
+
+<h2 id="why-12-factor-agents">Why 12-factor agents?</h2>
+<p>At the end of the day, this approach just doesn't work as well as we want it to.</p>
+<p>In building HumanLayer, I've talked to at least 100 SaaS builders (mostly technical founders) looking to make their existing product more agentic. The journey usually goes something like:</p>
+<ol>
+<li>Decide you want to build an agent</li>
+<li>Product design, UX mapping, what problems to solve</li>
+<li>Want to move fast, so grab $FRAMEWORK and <em>get to building</em></li>
+<li>Get to 70-80% quality bar </li>
+<li>Realize that 80% isn't good enough for most customer-facing features</li>
+<li>Realize that getting past 80% requires reverse-engineering the framework, prompts, flow, etc.</li>
+<li>Start over from scratch</li>
+</ol>
+<details>
+<summary>Random Disclaimers</summary>
+
+**DISCLAIMER**: I'm not sure the exact right place to say this, but here seems as good as any: **this in BY NO MEANS meant to be a dig on either the many frameworks out there, or the pretty dang smart people who work on them**. They enable incredible things and have accelerated the AI ecosystem. 
+
+I hope that one outcome of this post is that agent framework builders can learn from the journeys of myself and others, and make frameworks even better. 
+
+Especially for builders who want to move fast but need deep control.
+
+**DISCLAIMER 2**: I'm not going to talk about MCP. I'm sure you can see where it fits in.
+
+**DISCLAIMER 3**: I'm using mostly typescript, for [reasons](https://www.linkedin.com/posts/dexterihorthy_llms-typescript-aiagents-activity-7290858296679313408-Lh9e?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA4oHTkByAiD-wZjnGsMBUL_JT6nyyhOh30) but all this stuff works in python or any other language you prefer. 
+
+
+Anyways back to the thing...
+
+</details>
+
+<h3 id="design-patterns-for-great-llm-applications">Design Patterns for great LLM applications</h3>
+<p>After digging through hundreds of AI libriaries and working with dozens of founders, my instinct is this:</p>
+<ol>
+<li>There are some core things that make agents great</li>
+<li>Going all in on a framework and building what is essentially a greenfield rewrite may be counter-productive</li>
+<li>There are some core principles that make agents great, and you will get most/all of them if you pull in a framework</li>
+<li>BUT, the fastest way I've seen for builders to get high-quality AI software in the hands of customers is to take small, modular concepts from agent building, and incorporate them into their existing product</li>
+<li>These modular concepts from agents can be defined and applied by most skilled software engineers, even if they don't have an AI background</li>
+</ol>
+<blockquote>
+<h4 id="the-fastest-way-ive-seen-for-builders-to-get-good-ai-software-in-the-hands-of-customers-is-to-take-small-modular-concepts-from-agent-building-and-incorporate-them-into-their-existing-product">The fastest way I've seen for builders to get good AI software in the hands of customers is to take small, modular concepts from agent building, and incorporate them into their existing product</h4>
+</blockquote>
+<h2 id="the-12-factors-again">The 12 Factors (again)</h2>
+<ul>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/brief-history-of-software.md">How We Got Here: A Brief History of Software</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-01-natural-language-to-tool-calls.md">Factor 1: Natural Language to Tool Calls</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-02-own-your-prompts.md">Factor 2: Own your prompts</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md">Factor 3: Own your context window</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-04-tools-are-structured-outputs.md">Factor 4: Tools are just structured outputs</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-05-unify-execution-state.md">Factor 5: Unify execution state and business state</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-06-launch-pause-resume.md">Factor 6: Launch/Pause/Resume with simple APIs</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md">Factor 7: Contact humans with tool calls</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-08-own-your-control-flow.md">Factor 8: Own your control flow</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-09-compact-errors.md">Factor 9: Compact Errors into Context Window</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-10-small-focused-agents.md">Factor 10: Small, Focused Agents</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-11-trigger-from-anywhere.md">Factor 11: Trigger from anywhere, meet users where they are</a></li>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-12-stateless-reducer.md">Factor 12: Make your agent a stateless reducer</a></li>
+</ul>
+<h2 id="honorable-mentions-other-advice">Honorable Mentions / other advice</h2>
+<ul>
+<li><a href="https://github.com/humanlayer/12-factor-agents/blob/main/content/appendix-13-pre-fetch.md">Factor 13: Pre-fetch all the context you might need</a></li>
+</ul>
+<h2 id="related-resources">Related Resources</h2>
+<ul>
+<li>Contribute to this guide <a href="https://github.com/humanlayer/12-factor-agents">here</a></li>
+<li><a href="https://youtu.be/8bIHcttkOTE">I talked about a lot of this on an episode of the Tool Use podcast</a> in March 2025</li>
+<li>I write about some of this stuff at <a href="https://theouterloop.substack.com">The Outer Loop</a></li>
+<li>I do <a href="https://github.com/hellovai/ai-that-works/tree/main">webinars about Maximizing LLM Performance</a> with <a href="https://github.com/hellovai">@hellovai</a></li>
+<li>We build OSS agents with this methodology under <a href="https://github.com/got-agents/agents">got-agents/agents</a></li>
+<li>We ignored all our own advice and built a <a href="https://github.com/humanlayer/kubechain">framework for running distributed agents in kubernetes</a></li>
+<li>Other links from this guide:</li>
+<li><a href="https://12factor.net">12 Factor Apps</a></li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents#agents">Building Effective Agents (Anthropic)</a></li>
+<li><a href="https://thedataexchange.media/baml-revolution-in-ai-engineering/">Prompts are Functions</a></li>
+<li><a href="https://tomasp.net/blog/2015/library-frameworks/">Library patterns: Why frameworks are evil</a></li>
+<li><a href="https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction">The Wrong Abstraction</a></li>
+<li><a href="https://github.com/dexhorthy/mailcrew">Mailcrew Agent</a></li>
+<li><a href="https://www.youtube.com/watch?v=f_cKnoPC_Oo">Mailcrew Demo Video</a></li>
+<li><a href="https://x.com/chainlit_io/status/1858613325921480922">Chainlit Demo</a></li>
+<li><a href="https://www.linkedin.com/posts/dexterihorthy_llms-typescript-aiagents-activity-7290858296679313408-Lh9e">TypeScript for LLMs</a></li>
+<li><a href="https://www.boundaryml.com/blog/schema-aligned-parsing">Schema Aligned Parsing</a></li>
+<li><a href="https://www.vellum.ai/blog/when-should-i-use-function-calling-structured-outputs-or-json-mode">Function Calling vs Structured Outputs vs JSON Mode</a></li>
+<li><a href="https://github.com/boundaryml/baml">BAML on GitHub</a></li>
+<li><a href="https://docs.llamaindex.ai/en/stable/examples/llm/openai_json_vs_function_calling/">OpenAI JSON vs Function Calling</a></li>
+<li><a href="https://theouterloop.substack.com/p/openais-realtime-api-is-a-step-towards">Outer Loop Agents</a></li>
+<li><a href="https://airflow.apache.org/">Airflow</a></li>
+<li><a href="https://www.prefect.io/">Prefect</a></li>
+<li><a href="https://dagster.io/">Dagster</a></li>
+<li><a href="https://www.inngest.com/">Inngest</a></li>
+<li><a href="https://www.windmill.dev/">Windmill</a></li>
+<li><a href="https://aiagentindex.mit.edu/">The AI Agent Index (MIT)</a></li>
+<li><a href="https://open.substack.com/pub/swyx/p/notebooklm?selection=08e1187c-cfee-4c63-93c9-71216640a5f8">NotebookLM on Finding Model Capability Boundaries</a></li>
+</ul>
+<h2 id="contributors">Contributors</h2>
+<p>Thanks to everyone who has contributed to 12-factor agents!</p>
+<p><a href="https://github.com/dexhorthy"><img src="https://avatars.githubusercontent.com/u/3730605?v=4&s=80" width="80px" alt="dexhorthy" /></a> <a href="https://github.com/Sypherd"><img src="https://avatars.githubusercontent.com/u/50557586?v=4&s=80" width="80px" alt="Sypherd" /></a> <a href="https://github.com/tofaramususa"><img src="https://avatars.githubusercontent.com/u/66259401?v=4&s=80" width="80px" alt="tofaramususa" /></a> <a href="https://github.com/a-churchill"><img src="https://avatars.githubusercontent.com/u/18105223?v=4&s=80" width="80px" alt="a-churchill" /></a> <a href="https://github.com/Elijas"><img src="https://avatars.githubusercontent.com/u/4084885?v=4&s=80" width="80px" alt="Elijas" /></a> <a href="https://github.com/hugolmn"><img src="https://avatars.githubusercontent.com/u/39267118?v=4&s=80" width="80px" alt="hugolmn" /></a> <a href="https://github.com/jeremypeters"><img src="https://avatars.githubusercontent.com/u/1882972?v=4&s=80" width="80px" alt="jeremypeters" /></a></p>
+<p><a href="https://github.com/kndl"><img src="https://avatars.githubusercontent.com/u/380402?v=4&s=80" width="80px" alt="kndl" /></a> <a href="https://github.com/maciejkos"><img src="https://avatars.githubusercontent.com/u/16674643?v=4&s=80" width="80px" alt="maciejkos" /></a> <a href="https://github.com/pfbyjy"><img src="https://avatars.githubusercontent.com/u/85041180?v=4&s=80" width="80px" alt="pfbyjy" /></a> <a href="https://github.com/0xRaduan"><img src="https://avatars.githubusercontent.com/u/36044389?v=4&s=80" width="80px" alt="0xRaduan" /></a> <a href="https://github.com/zyuanlim"><img src="https://avatars.githubusercontent.com/u/7169731?v=4&s=80" width="80px" alt="zyuanlim" /></a> <a href="https://github.com/lombardo-chcg"><img src="https://avatars.githubusercontent.com/u/15862501?v=4&s=80" width="80px" alt="lombardo-chcg" /></a> <a href="https://github.com/sahanatvessel"><img src="https://avatars.githubusercontent.com/u/160066852?v=4&s=80" width="80px" alt="sahanatvessel" /></a></p>
+<h2 id="license">License</h2>
+<p>All content and images are licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License</a></p>
+<p>Code is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a></p>
+</article>
+</body>
+</html>

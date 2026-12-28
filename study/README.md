@@ -5,7 +5,7 @@
 
 **路线一句话**：用 `hello-agents`（中文主教材）打地基 → 用 `langchain-academy`（官方 LangGraph）对齐工作台技术栈 → 第 3 周做 RAG 时查 `all-in-rag` → 第 4 周用 `ai-agents-for-beginners`、`12-factor-agents`、`ai-agent-book` 补概念和面试。仓库里的 `week1/` 和 `workbench/` 是辅助实验场，不另开第二条学习主线。
 
-> 阅读方式：推荐用 VS Code 打开 `study/` 预览本文件（`Ctrl+Shift+V`）；也可以先用浏览器打开 [index.html](index.html) 看路线与进度。
+> 阅读方式：**推荐直接用浏览器打开 [index.html](index.html)（路线页）或 [README.html](README.html)**——所有章节已生成同名 `.html` 页面，图片直接在浏览器里显示，不需要 VS Code；如果看 `.md` 源文件，用 VS Code 的预览（`Ctrl+Shift+V`），不要用记事本。
 
 ## 学习进度
 

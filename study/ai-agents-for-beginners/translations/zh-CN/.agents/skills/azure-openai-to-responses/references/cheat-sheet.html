@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Responses API 备忘单（Python + Azure OpenAI）</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../../../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="responses-api-python-azure-openai">Responses API 备忘单（Python + Azure OpenAI）</h1>
+<blockquote>
+<p>以下所有代码片段均假设 <code>deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]</code> 且 <code>client</code> 已初始化（参见客户端设置）。</p>
+</blockquote>
+<h2 id="_1">基本请求</h2>
+<pre><code class="language-python">resp = client.responses.create(
+    model=deployment,
+    input=&quot;Hello&quot;,
+    max_output_tokens=1000,
+    store=False,
+)
+print(resp.output_text)
+</code></pre>
+<h2 id="entraid">客户端设置 — EntraID（推荐）</h2>
+<pre><code class="language-python">import os
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from openai import OpenAI
+
+token_provider = get_bearer_token_provider(
+    DefaultAzureCredential(),
+    &quot;https://cognitiveservices.azure.com/.default&quot;
+)
+
+client = OpenAI(
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/&quot;,
+    api_key=token_provider,
+)
+</code></pre>
+<h2 id="api">客户端设置 — API 密钥</h2>
+<pre><code class="language-python">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;AZURE_OPENAI_API_KEY&quot;],
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/&quot;,
+)
+</code></pre>
+<h2 id="entraid_1">异步客户端设置 — EntraID</h2>
+<pre><code class="language-python">import os
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from openai import AsyncOpenAI
+
+token_provider = get_bearer_token_provider(
+    DefaultAzureCredential(),
+    &quot;https://cognitiveservices.azure.com/.default&quot;
+)
+
+client = AsyncOpenAI(
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/&quot;,
+    api_key=token_provider,
+)
+</code></pre>
+<h2 id="entraid_2">异步客户端设置 — 带显式租户的 EntraID（多租户）</h2>
+<p>当 Azure OpenAI 资源所属的租户与默认租户不同，需显式传入 <code>tenant_id</code> 给凭据。这在开发/测试场景中很常见，开发者的主租户与资源租户不同。</p>
+<pre><code class="language-python">import os
+from azure.identity.aio import (
+    AzureDeveloperCliCredential,
+    ChainedTokenCredential,
+    ManagedIdentityCredential,
+    get_bearer_token_provider,
+)
+from openai import AsyncOpenAI
+
+# 用于生产环境的托管身份凭据（Azure 容器应用、应用服务等）
+managed_identity_cred = ManagedIdentityCredential(
+    client_id=os.getenv(&quot;AZURE_CLIENT_ID&quot;)  # 用户分配的托管身份
+)
+# 本地开发的 AzureDeveloperCliCredential — 明确的 tenant_id 至关重要
+azd_cred = AzureDeveloperCliCredential(
+    tenant_id=os.getenv(&quot;AZURE_TENANT_ID&quot;),
+    process_timeout=60,
+)
+# 链式认证：先尝试托管身份，失败后回退到 azd CLI
+azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
+
+token_provider = get_bearer_token_provider(
+    azure_credential, &quot;https://cognitiveservices.azure.com/.default&quot;
+)
+
+client = AsyncOpenAI(
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/&quot;,
+    api_key=token_provider,
+)
+</code></pre>
+<h2 id="_2">异步客户端迁移 — 迁移前/迁移后</h2>
+<p>迁移前（已弃用）：</p>
+<pre><code class="language-python">from openai import AsyncAzureOpenAI
+
+client = AsyncAzureOpenAI(
+    api_version=os.environ[&quot;AZURE_OPENAI_API_VERSION&quot;],
+    azure_endpoint=os.environ[&quot;AZURE_OPENAI_ENDPOINT&quot;],
+    azure_ad_token_provider=token_provider,
+)
+
+resp = await client.chat.completions.create(
+    model=&quot;gpt-4.1&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}],
+    max_tokens=500,
+)
+print(resp.choices[0].message.content)
+</code></pre>
+<p>迁移后：</p>
+<pre><code class="language-python">from openai import AsyncOpenAI
+
+deployment = os.environ[&quot;AZURE_OPENAI_DEPLOYMENT&quot;]
+
+client = AsyncOpenAI(
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/&quot;,
+    api_key=token_provider,
+)
+
+resp = await client.responses.create(
+    model=deployment,
+    input=&quot;Hello&quot;,
+    max_output_tokens=1000,
+    store=False,
+)
+print(resp.output_text)
+</code></pre>
+<h2 id="_3">完整同步迁移 — 迁移前/迁移后</h2>
+<p>迁移前（传统 — Azure OpenAI 聊天补全）：</p>
+<pre><code class="language-python">from openai import AzureOpenAI
+import os
+
+client = AzureOpenAI(
+    api_version=os.environ[&quot;AZURE_OPENAI_API_VERSION&quot;],
+    azure_endpoint=os.environ[&quot;AZURE_OPENAI_ENDPOINT&quot;],
+    api_key=os.environ[&quot;AZURE_OPENAI_API_KEY&quot;],
+)
+
+resp = client.chat.completions.create(
+    model=&quot;gpt-4.1&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}],
+    max_tokens=500,
+)
+print(resp.choices[0].message.content)
+</code></pre>
+<p>迁移后（Responses API — Azure OpenAI v1 端点）：</p>
+<pre><code class="language-python">from openai import OpenAI
+import os
+
+deployment = os.environ[&quot;AZURE_OPENAI_DEPLOYMENT&quot;]
+
+client = OpenAI(
+    api_key=os.environ[&quot;AZURE_OPENAI_API_KEY&quot;],
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/&quot;,
+)
+
+resp = client.responses.create(
+    model=deployment,
+    input=&quot;Hello&quot;,
+    max_output_tokens=1000,
+    store=False,
+)
+print(resp.output_text)
+</code></pre>
+<h2 id="_4">流式（同步）</h2>
+<pre><code class="language-python">stream = client.responses.create(
+    model=deployment,
+    input=&quot;Explain streaming in simple terms&quot;,
+    max_output_tokens=1000,
+    stream=True,
+)
+for event in stream:
+    if event.type == &quot;response.output_text.delta&quot;:
+        print(event.delta, end=&quot;&quot;, flush=True)
+    elif event.type == &quot;response.completed&quot;:
+        print()  # 行尾换行
+</code></pre>
+<h2 id="_5">流式（异步）</h2>
+<pre><code class="language-python">stream = await client.responses.create(
+    model=deployment,
+    input=&quot;Explain streaming in simple terms&quot;,
+    max_output_tokens=1000,
+    stream=True,
+)
+async for event in stream:
+    if event.type == &quot;response.output_text.delta&quot;:
+        print(event.delta, end=&quot;&quot;, flush=True)
+    elif event.type == &quot;response.completed&quot;:
+        print()
+</code></pre>
+<h2 id="web">Web 应用流式 — 后端到前端的数据格式</h2>
+<p>当迁移一个向前端流式 SSE/JSONL 的 Web 应用时，<strong>后端序列化格式</strong> 会发生变化。设计新的后端输出要保持前端现有的访问模式，这样前端无需做任何改动。</p>
+<p><strong>迁移前</strong> — 聊天补全后端通常序列化每个 chunk 的 <code>choices[0]</code> 字典：</p>
+<pre><code class="language-python"># 旧的：每块序列化的完整选择字典
+async for chunk in response:
+    if chunk.choices:
+        yield json.dumps(chunk.choices[0].model_dump()) + &quot;\n&quot;
+</code></pre>
+<p>前端读取：<code>response.delta.content</code>（深入访问 choice 对象路径）。</p>
+<p><strong>迁移后</strong> — Responses API 后端发出最小形态，同时保持相同的前端访问路径：</p>
+<pre><code class="language-python"># 新：只发送前端需要的内容
+async for event in await chat_coroutine:
+    if event.type == &quot;response.output_text.delta&quot;:
+        yield json.dumps({&quot;delta&quot;: {&quot;content&quot;: event.delta}}) + &quot;\n&quot;
+    elif event.type == &quot;response.completed&quot;:
+        yield json.dumps({&quot;delta&quot;: {&quot;content&quot;: None}, &quot;finish_reason&quot;: &quot;stop&quot;}) + &quot;\n&quot;
+</code></pre>
+<p>前端仍然读取 <code>response.delta.content</code> — <strong>前端无需更改</strong>。</p>
+<blockquote>
+<p><strong>关键见解</strong>：Responses API 的流式形态（<code>event.type</code> + <code>event.delta</code>）与聊天补全（<code>chunk.choices[0].delta.content</code>）本质不同。但后端到前端的协议由你定义。设计后端输出以匹配前端已有预期。</p>
+</blockquote>
+<h2 id="_6">流式事件顺序</h2>
+<p>当 <code>stream: true</code>，API 会按顺序发送事件：
+1. <code>response.created</code> – 响应对象初始化
+2. <code>response.in_progress</code> – 开始生成
+3. <code>response.output_item.added</code> – 输出项创建
+4. <code>response.content_part.added</code> – 内容部分开始
+5. <code>response.output_text.delta</code> – 文本块（多个，每个含 <code>delta: string</code>）
+6. <code>response.output_text.done</code> – 文本生成完成
+7. <code>response.content_part.done</code> – 内容部分完成
+8. <code>response.output_item.done</code> – 输出项完成
+9. <code>response.completed</code> – 完整响应完成</p>
+<p>对于基本文本流式处理，仅处理 <code>response.output_text.delta</code>（文本块）和 <code>response.completed</code>（结束）。</p>
+<h2 id="web_1">Web 应用中的流式错误处理</h2>
+<p>在 Web 应用流式时，使用 <code>try/except</code> 包装异步迭代，将错误作为 JSON 产出，方便前端优雅显示错误（如限流、临时故障）：</p>
+<pre><code class="language-python">@stream_with_context
+async def response_stream():
+    chat_coroutine = client.responses.create(
+        model=deployment,
+        input=all_messages,
+        max_output_tokens=1000,
+        stream=True,
+        store=False,
+    )
+    try:
+        async for event in await chat_coroutine:
+            if event.type == &quot;response.output_text.delta&quot;:
+                yield json.dumps({&quot;delta&quot;: {&quot;content&quot;: event.delta}}) + &quot;\n&quot;
+            elif event.type == &quot;response.completed&quot;:
+                yield json.dumps({&quot;delta&quot;: {&quot;content&quot;: None}, &quot;finish_reason&quot;: &quot;stop&quot;}) + &quot;\n&quot;
+    except Exception as e:
+        current_app.logger.error(e)
+        yield json.dumps({&quot;error&quot;: str(e)}) + &quot;\n&quot;
+</code></pre>
+<blockquote>
+<p><strong>为什么这很重要</strong>：Azure OpenAI 在速率限制期间会返回 <code>429 Too Many Requests</code>。没有 <code>try/except</code>，流式响应会静默失败。有了它，前端会接收到 <code>{"error": "Too Many Requests"}</code> 并可以显示重试提示。</p>
+</blockquote>
+<h2 id="python-sdk">流式事件类型（Python SDK）</h2>
+<ul>
+<li><code>ResponseTextDeltaEvent</code>：<code>type='response.output_text.delta'</code>，<code>delta: str</code></li>
+<li><code>ResponseCompletedEvent</code>：<code>type='response.completed'</code>，<code>response: Response</code></li>
+</ul>
+<h2 id="_7">会话格式</h2>
+<pre><code class="language-python"># Responses API 支持通过输入数组的对话格式
+response = client.responses.create(
+    model=deployment,
+    input=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are an Azure cloud architect.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Design a scalable web application architecture.&quot;},
+    ],
+    max_output_tokens=1000,
+)
+print(response.output_text)
+</code></pre>
+<h2 id="_8">内容过滤错误处理</h2>
+<p>错误体结构已从 Chat Completions 改变为 Responses API。</p>
+<p>之前（Chat Completions）：</p>
+<pre><code class="language-python">except openai.APIError as error:
+    if error.code == &quot;content_filter&quot;:
+        if error.body[&quot;innererror&quot;][&quot;content_filter_result&quot;][&quot;jailbreak&quot;][&quot;filtered&quot;] is True:
+            print(&quot;Jailbreak detected!&quot;)
+</code></pre>
+<p>之后（Responses API）：</p>
+<pre><code class="language-python">except openai.APIError as error:
+    if error.code == &quot;content_filter&quot;:
+        if error.body[&quot;content_filters&quot;][0][&quot;content_filter_results&quot;][&quot;jailbreak&quot;][&quot;filtered&quot;] is True:
+            print(&quot;Jailbreak detected!&quot;)
+</code></pre>
+<p>关键区别：
+- <code>innererror</code> 包装已<strong>消失</strong> — 内容过滤详细信息现在位于 <code>error.body</code> 的顶层。
+- <code>content_filter_result</code>（单数）→ <code>content_filters</code>（复数数组）包含每个条目中的 <code>content_filter_results</code>（复数）。
+- <code>content_filters</code> 中的每个条目都包括 <code>blocked</code>，<code>source_type</code> 和带有按类别详情的 <code>content_filter_results</code>（<code>jailbreak</code>，<code>hate</code>，<code>sexual</code>，<code>violence</code>，<code>self_harm</code>）。</p>
+<p>完整的 Responses API 内容过滤错误体形态：</p>
+<pre><code class="language-json">{
+  &quot;message&quot;: &quot;The response was filtered...&quot;,
+  &quot;type&quot;: &quot;invalid_request_error&quot;,
+  &quot;param&quot;: &quot;prompt&quot;,
+  &quot;code&quot;: &quot;content_filter&quot;,
+  &quot;content_filters&quot;: [
+    {
+      &quot;blocked&quot;: true,
+      &quot;source_type&quot;: &quot;prompt&quot;,
+      &quot;content_filter_results&quot;: {
+        &quot;jailbreak&quot;: { &quot;detected&quot;: true, &quot;filtered&quot;: true },
+        &quot;hate&quot;: { &quot;filtered&quot;: false, &quot;severity&quot;: &quot;safe&quot; },
+        &quot;sexual&quot;: { &quot;filtered&quot;: false, &quot;severity&quot;: &quot;safe&quot; },
+        &quot;violence&quot;: { &quot;filtered&quot;: false, &quot;severity&quot;: &quot;safe&quot; },
+        &quot;self_harm&quot;: { &quot;filtered&quot;: false, &quot;severity&quot;: &quot;safe&quot; }
+      }
+    }
+  ]
+}
+</code></pre>
+<h2 id="http-requestshttpx">原始 HTTP 迁移（requests/httpx）</h2>
+<p>如果应用直接调用 Azure OpenAI REST 而非使用 SDK：</p>
+<p>之前（Chat Completions）：</p>
+<pre><code class="language-python">endpoint = f&quot;{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview&quot;
+data = {
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: query}],
+    &quot;model&quot;: model_name,
+    &quot;temperature&quot;: 0,
+}
+response = requests.post(endpoint, headers=headers, json=data)
+message = response.json()[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]
+</code></pre>
+<p>之后（Responses API）：</p>
+<pre><code class="language-python">endpoint = f&quot;{azure_endpoint}/openai/v1/responses&quot;
+data = {
+    &quot;model&quot;: deployment,
+    &quot;input&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: query}],
+    &quot;temperature&quot;: 0,
+    &quot;max_output_tokens&quot;: 1000,
+    &quot;store&quot;: False,
+}
+response = requests.post(endpoint, headers=headers, json=data)
+output_text = response.json()[&quot;output&quot;][0][&quot;content&quot;][0][&quot;text&quot;]
+</code></pre>
+<blockquote>
+<p><strong>注意</strong>：<code>output_text</code> 是 Python SDK <code>Response</code> 对象的一个方便属性。原始 REST JSON 响应没有顶层 <code>output_text</code> 字段 — 文本位于 <code>output[0].content[0].text</code>。</p>
+</blockquote>
+<h2 id="_9">多轮会话</h2>
+<pre><code class="language-python"># 使用Responses API构建对话
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a helpful coding assistant.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a Python function to calculate factorial&quot;},
+]
+
+response = client.responses.create(
+    model=deployment,
+    input=messages,
+    max_output_tokens=400,
+)
+
+# 将助手的回复添加到对话中
+messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: response.output_text})
+
+# 继续对话
+messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Now optimize it with memoization&quot;})
+
+response2 = client.responses.create(
+    model=deployment,
+    input=messages,
+    max_output_tokens=400,
+)
+print(response2.output_text)
+</code></pre>
+<p>内容类型的多轮（显式 <code>input_text</code>/<code>output_text</code>）：</p>
+<pre><code class="language-python">messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;: &quot;You are helpful.&quot;}]},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;: &quot;Hi&quot;}]},
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;output_text&quot;, &quot;text&quot;: &quot;Hello!&quot;}]},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;: &quot;Tell me a joke&quot;}]},
+]
+resp = client.responses.create(model=deployment, input=messages, store=False)
+</code></pre>
+<h3 id="previous_response_id">通过 <code>previous_response_id</code> 的多轮（替代方案）</h3>
+<p>你可以不用自己管理会话数组，而是使用 <code>previous_response_id</code> 链接服务器端的响应。API 会存储每条响应并自动在前面加上之前的回合。</p>
+<pre><code class="language-python"># 第一次对话
+response = client.responses.create(
+    model=deployment,
+    input=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a Python function to calculate factorial&quot;}],
+)
+print(response.output_text)
+
+# 后续对话 — 只需传递新的用户消息 + 上一次的响应ID
+response2 = client.responses.create(
+    model=deployment,
+    input=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Now optimize it with memoization&quot;}],
+    previous_response_id=response.id,
+)
+print(response2.output_text)
+</code></pre>
+<p><strong>何时使用哪种方式：</strong></p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input</code> 数组（手动）</td>
+<td>对历史有完整控制；可以剪裁/总结；无需服务器端存储（<code>store=False</code>）</td>
+<td>代码更多；你要管理数组</td>
+</tr>
+<tr>
+<td><code>previous_response_id</code></td>
+<td>代码更简单；自动链接</td>
+<td>需要 <code>store=True</code>（默认）；会话存储在服务器端；无法修改回合间历史</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>迁移提示：</strong> 大多数 Chat Completions 应用已经管理自己的消息数组，转换为 <code>input</code> 数组是更直接的 1:1 迁移。对新代码或不需要操作会话历史的情况，使用 <code>previous_response_id</code>。</p>
+</blockquote>
+<h2 id="o-o1o3-minio3o4-mini">O 系列推理模型（o1、o3-mini、o3、o4-mini）</h2>
+<p>O 系列模型迁移到 Responses API 时有独特的参数限制。</p>
+<h3 id="o">O 系列参数映射</h3>
+<table>
+<thead>
+<tr>
+<th>Chat Completions（o 系列）</th>
+<th>Responses API</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_completion_tokens</code></td>
+<td><code>max_output_tokens</code></td>
+<td>设置高值（4096+）—推理令牌计入限制</td>
+</tr>
+<tr>
+<td><code>reasoning_effort</code></td>
+<td><code>reasoning.effort</code></td>
+<td>若存在，保持不变（low/medium/high）</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td>删除或设置为 <code>1</code></td>
+<td>O系列只接受 <code>1</code></td>
+</tr>
+<tr>
+<td><code>top_p</code></td>
+<td>删除</td>
+<td>O系列不支持</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>删除</td>
+<td>Responses API 不支持</td>
+</tr>
+</tbody>
+</table>
+<h3 id="o_1">O系列之前/之后</h3>
+<p>之前（使用 o 系列的聊天补全）：</p>
+<pre><code class="language-python">resp = client.chat.completions.create(
+    model=&quot;o4-mini&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Solve this step by step: 2x + 5 = 13&quot;}],
+    max_completion_tokens=4096,
+    reasoning_effort=&quot;medium&quot;,
+)
+print(resp.choices[0].message.content)
+</code></pre>
+<p>之后（Responses API）：</p>
+<pre><code class="language-python">resp = client.responses.create(
+    model=deployment,
+    input=&quot;Solve this step by step: 2x + 5 = 13&quot;,
+    max_output_tokens=4096,
+    reasoning={&quot;effort&quot;: &quot;medium&quot;},
+    store=False,
+)
+print(resp.output_text)
+</code></pre>
+<blockquote>
+<p><strong>注意</strong>：O 系列模型在推理时可能会缓冲输出，然后再发出文本增量。流式传输仍然有效，但首个 <code>response.output_text.delta</code> 事件可能会比 GPT 模型延迟更长时间到达。</p>
+</blockquote>
+<h2 id="_10">访问推理令牌</h2>
+<pre><code class="language-python"># 推理模型使用内部推理——你可以看到使用了多少推理标记
+response = client.responses.create(
+    model=deployment,
+    input=&quot;Explain quantum computing in simple terms&quot;,
+    max_output_tokens=1000,
+)
+print(response.output_text)
+print(f&quot;Status: {response.status}&quot;)
+print(f&quot;Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens}&quot;)
+print(f&quot;Output tokens: {response.usage.output_tokens}&quot;)
+</code></pre>
+<blockquote>
+<p><strong>重要</strong>：使用 <code>max_output_tokens=1000</code>（不是 50–200）以适应推理模型的内部推理过程。模型在生成最终输出前会内部使用推理令牌。</p>
+</blockquote>
+<h2 id="json-schema">结构化输出 — JSON Schema</h2>
+<pre><code class="language-python">resp = client.responses.create(
+    model=deployment,
+    input=&quot;What is the capital of France?&quot;,
+    max_output_tokens=500,
+    text={
+        &quot;format&quot;: {
+            &quot;type&quot;: &quot;json_schema&quot;,
+            &quot;name&quot;: &quot;Output&quot;,
+            &quot;strict&quot;: True,
+            &quot;schema&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {&quot;answer&quot;: {&quot;type&quot;: &quot;string&quot;}},
+                &quot;required&quot;: [&quot;answer&quot;],
+                &quot;additionalProperties&quot;: False,
+            },
+        }
+    },
+    store=False,
+)
+import json
+data = json.loads(resp.output_text)
+print(data[&quot;answer&quot;])
+</code></pre>
+<h2 id="_11">工具使用</h2>
+<ul>
+<li>使用 <strong>扁平 Responses API 格式</strong> 在 <code>tools</code> 中定义函数 — 顶层包含 <code>name</code>、<code>description</code> 和 <code>parameters</code>（不嵌套在 <code>function</code> 下）。</li>
+<li>当模型请求调用工具时，在你的应用中执行该工具，并在下一次请求的 <code>input</code> 内以 <code>function_call_output</code> 项包含该工具结果。</li>
+<li>保持模式简洁；执行前验证输入。</li>
+<li>使用 <code>strict: true</code> 时，所有属性必须列在 <code>required</code> 中，且必须设置 <code>additionalProperties: false</code>。</li>
+</ul>
+<blockquote>
+<p><strong>⚠️ <code>pydantic_function_tool()</code> 不兼容</strong>：<code>openai.pydantic_function_tool()</code> 辅助工具仍然生成旧的聊天补全嵌套格式（<code>{"type": "function", "function": {"name": ...}}</code>）。请勿与 <code>responses.create()</code> 一起使用。请手动定义工具模式或编写包装器来扁平化输出。</p>
+</blockquote>
+<h3 id="_12">工具定义格式</h3>
+<p>Responses API 使用 <strong>扁平</strong> 工具格式 — <code>name</code>、<code>description</code>、<code>parameters</code> 是顶层键（不嵌套在 <code>function</code> 下）。</p>
+<p><strong>之前（聊天补全 — 嵌套格式）：</strong></p>
+<pre><code class="language-python">tools = [{&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {&quot;name&quot;: &quot;lookup_weather&quot;, &quot;parameters&quot;: {...}}}]
+</code></pre>
+<p><strong>之后（Responses API — 扁平格式）：</strong></p>
+<pre><code class="language-python">tools = [{&quot;type&quot;: &quot;function&quot;, &quot;name&quot;: &quot;lookup_weather&quot;, &quot;parameters&quot;: {...}}]
+</code></pre>
+<p>完整示例：</p>
+<pre><code class="language-python">tools = [
+    {
+        &quot;type&quot;: &quot;function&quot;,
+        &quot;name&quot;: &quot;lookup_weather&quot;,
+        &quot;description&quot;: &quot;Lookup the weather for a given city name.&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;city_name&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;The city name&quot;},
+            },
+            &quot;required&quot;: [&quot;city_name&quot;],
+            &quot;additionalProperties&quot;: False,
+        },
+    }
+]
+
+response = client.responses.create(
+    model=deployment,
+    input=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a weather chatbot.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What's the weather in Berkeley?&quot;},
+    ],
+    tools=tools,
+    tool_choice=&quot;auto&quot;,
+    store=False,
+)
+</code></pre>
+<p>使用 <code>strict: true</code>（模式强制）：</p>
+<pre><code class="language-python">tools = [
+    {
+        &quot;type&quot;: &quot;function&quot;,
+        &quot;name&quot;: &quot;lookup_weather&quot;,
+        &quot;description&quot;: &quot;Lookup the weather for a given city name.&quot;,
+        &quot;strict&quot;: True,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;city_name&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;The city name&quot;},
+            },
+            &quot;required&quot;: [&quot;city_name&quot;],       # 所有属性必须列出
+            &quot;additionalProperties&quot;: False,   # 严格模式下必需
+        },
+    }
+]
+</code></pre>
+<h3 id="_13">工具调用回传（执行并返回结果）</h3>
+<p>当模型请求调用工具时，使用 <code>response.output</code> 项 + <code>function_call_output</code> — <strong>而非</strong> 聊天补全中的 <code>role: assistant</code> + <code>role: tool</code> 模式。</p>
+<pre><code class="language-python">import json
+
+messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a weather chatbot.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Is it sunny in Berkeley?&quot;},
+]
+
+response = client.responses.create(
+    model=deployment, input=messages, tools=tools, store=False,
+)
+
+tool_calls = [item for item in response.output if item.type == &quot;function_call&quot;]
+if tool_calls:
+    # 将模型的 function_call 项添加到对话中
+    messages.extend(response.output)
+
+    # 执行每个工具并添加结果
+    for tc in tool_calls:
+        result = execute_tool(tc.name, json.loads(tc.arguments))
+        messages.append({
+            &quot;type&quot;: &quot;function_call_output&quot;,
+            &quot;call_id&quot;: tc.call_id,
+            &quot;output&quot;: json.dumps(result),
+        })
+
+    # 使用工具结果获取最终响应
+    response = client.responses.create(
+        model=deployment, input=messages, tools=tools, store=False,
+    )
+    print(response.output_text)
+</code></pre>
+<h3 id="_14">少量示例的工具调用</h3>
+<p>在 <code>input</code> 中提供少量工具调用示例时，使用 <code>function_call</code> 和 <code>function_call_output</code> 项。ID 必须以 <code>fc_</code> 开头。</p>
+<pre><code class="language-python">messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a product search assistant.&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Find climbing gear for outdoors&quot;},
+    {
+        &quot;type&quot;: &quot;function_call&quot;,
+        &quot;id&quot;: &quot;fc_example1&quot;,
+        &quot;call_id&quot;: &quot;call_example1&quot;,
+        &quot;name&quot;: &quot;search_database&quot;,
+        &quot;arguments&quot;: '{&quot;search_query&quot;: &quot;climbing gear outdoor&quot;}',
+    },
+    {
+        &quot;type&quot;: &quot;function_call_output&quot;,
+        &quot;call_id&quot;: &quot;call_example1&quot;,
+        &quot;output&quot;: &quot;Results: ...&quot;,
+    },
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Now find shoes under $50&quot;},
+]
+</code></pre>
+<pre><code class="language-python"># 内置网页搜索示例
+resp = client.responses.create(
+    model=deployment,
+    tools=[{&quot;type&quot;: &quot;web_search_preview&quot;}],
+    input=&quot;What was a positive news story from today?&quot;,
+    store=False,
+)
+print(resp.output_text)
+</code></pre>
+<h2 id="_15">图像输入</h2>
+<p>图像内容项的类型从 <code>image_url</code> 变为 <code>input_image</code>，URL 从嵌套对象变为扁平字符串。</p>
+<h3 id="_16">图像输入 — 之前（聊天补全）</h3>
+<pre><code class="language-python">resp = client.chat.completions.create(
+    model=deployment,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: [
+                {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What's in this image?&quot;},
+                {
+                    &quot;type&quot;: &quot;image_url&quot;,
+                    &quot;image_url&quot;: {&quot;url&quot;: &quot;https://example.com/image.jpg&quot;},
+                },
+            ],
+        }
+    ],
+    max_tokens=500,
+)
+print(resp.choices[0].message.content)
+</code></pre>
+<h3 id="responses-apiurl">图像输入 — 之后（Responses API，URL形式）</h3>
+<pre><code class="language-python">resp = client.responses.create(
+    model=deployment,
+    input=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: [
+                {&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;: &quot;What's in this image?&quot;},
+                {
+                    &quot;type&quot;: &quot;input_image&quot;,
+                    &quot;image_url&quot;: &quot;https://example.com/image.jpg&quot;,
+                },
+            ],
+        }
+    ],
+    max_output_tokens=500,
+    store=False,
+)
+print(resp.output_text)
+</code></pre>
+<h3 id="responses-apibase64">图像输入 — 之后（Responses API，base64形式）</h3>
+<pre><code class="language-python">import base64
+
+def encode_image(image_path):
+    with open(image_path, &quot;rb&quot;) as image_file:
+        return base64.b64encode(image_file.read()).decode(&quot;utf-8&quot;)
+
+base64_image = encode_image(&quot;path_to_your_image.jpg&quot;)
+
+resp = client.responses.create(
+    model=deployment,
+    input=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: [
+                {&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;: &quot;What's in this image?&quot;},
+                {
+                    &quot;type&quot;: &quot;input_image&quot;,
+                    &quot;image_url&quot;: f&quot;data:image/jpeg;base64,{base64_image}&quot;,
+                },
+            ],
+        }
+    ],
+    max_output_tokens=500,
+    store=False,
+)
+print(resp.output_text)
+</code></pre>
+<blockquote>
+<p><strong>关键变化</strong>：（1）<code>"type": "image_url"</code> → <code>"type": "input_image"</code>，（2）<code>"image_url": {"url": "..."}</code>（嵌套对象）→ <code>"image_url": "..."</code>（扁平字符串 — HTTPS URL 或 <code>data:image/...;base64,...</code> 数据 URI），（3）<code>"type": "text"</code> → <code>"type": "input_text"</code>。</p>
+</blockquote>
+<h2 id="microsoft-agent-framework-maf">Microsoft Agent Framework (MAF) 迁移</h2>
+<p><strong>先检查你的 MAF 版本</strong> — 迁移取决于你是使用 MAF 1.0.0+ 还是 1.0.0 以下的 beta/rc 版本。</p>
+<p>检查方法：<code>python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"</code></p>
+<h3 id="maf-100agent-framework-openai-100">MAF 1.0.0+（agent-framework-openai &gt;= 1.0.0）</h3>
+<p>在 MAF 1.0.0+ 中，<code>OpenAIChatClient</code> <strong>已经使用 Responses API</strong> — 无需迁移。</p>
+<p>如果代码库中使用遗留的 <code>OpenAIChatCompletionClient</code>（使用 <code>chat.completions.create</code>），请替换为 <code>OpenAIChatClient</code>：</p>
+<p>之前：</p>
+<pre><code class="language-python">from agent_framework.openai import OpenAIChatCompletionClient
+from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
+
+async_credential = DefaultAzureCredential()
+token_provider = get_bearer_token_provider(async_credential, &quot;https://cognitiveservices.azure.com/.default&quot;)
+
+client = OpenAIChatCompletionClient(
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT']}/openai/v1/&quot;,
+    api_key=token_provider,
+    model=os.environ[&quot;AZURE_OPENAI_CHAT_DEPLOYMENT&quot;],
+)
+</code></pre>
+<p>之后：</p>
+<pre><code class="language-python">from agent_framework.openai import OpenAIChatClient
+from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
+
+async_credential = DefaultAzureCredential()
+token_provider = get_bearer_token_provider(async_credential, &quot;https://cognitiveservices.azure.com/.default&quot;)
+
+client = OpenAIChatClient(
+    base_url=f&quot;{os.environ['AZURE_OPENAI_ENDPOINT']}/openai/v1/&quot;,
+    api_key=token_provider,
+    model=os.environ[&quot;AZURE_OPENAI_CHAT_DEPLOYMENT&quot;],
+)
+</code></pre>
+<h3 id="maf-100-betarc">MAF 1.0.0 以下（beta/rc 版本）</h3>
+<p>在 1.0.0 以下版本的 MAF 中，<code>OpenAIChatClient</code> 使用聊天补全。升级到 <code>agent-framework-openai&gt;=1.0.0</code> 后，<code>OpenAIChatClient</code> 默认使用 Responses API。</p>
+<blockquote>
+<p><strong>注意</strong>：<code>Agent</code>、<code>MCPStreamableHTTPTool</code> 等 MAF API 保持不变 — 仅客户端类的导入和实例化发生改变。</p>
+</blockquote>
+<h2 id="langchain-langchain-openai">LangChain (<code>langchain-openai</code>) 迁移</h2>
+<p>在 <code>ChatOpenAI()</code> 中添加 <code>use_responses_api=True</code>。并且将消息内容访问由 <code>.content</code> 改为 <code>.text</code>。</p>
+<p>之前：</p>
+<pre><code class="language-python">import azure.identity
+from langchain_openai import ChatOpenAI
+from pydantic import SecretStr
+
+token_provider = azure.identity.get_bearer_token_provider(
+    azure.identity.DefaultAzureCredential(),
+    &quot;https://cognitiveservices.azure.com/.default&quot;,
+)
+model = ChatOpenAI(
+    model=os.environ.get(&quot;AZURE_OPENAI_CHAT_DEPLOYMENT&quot;),
+    base_url=os.environ[&quot;AZURE_OPENAI_ENDPOINT&quot;] + &quot;/openai/v1/&quot;,
+    api_key=token_provider,
+)
+
+# ... 代理调用 ...
+result = await agent.ainvoke({&quot;messages&quot;: [HumanMessage(content=query)]})
+print(result['messages'][-1].content)
+</code></pre>
+<p>之后：</p>
+<pre><code class="language-python">import azure.identity
+from langchain_openai import ChatOpenAI
+from pydantic import SecretStr
+
+token_provider = azure.identity.get_bearer_token_provider(
+    azure.identity.DefaultAzureCredential(),
+    &quot;https://cognitiveservices.azure.com/.default&quot;,
+)
+model = ChatOpenAI(
+    model=os.environ.get(&quot;AZURE_OPENAI_CHAT_DEPLOYMENT&quot;),
+    base_url=os.environ[&quot;AZURE_OPENAI_ENDPOINT&quot;] + &quot;/openai/v1/&quot;,
+    api_key=token_provider,
+    use_responses_api=True,
+)
+
+# ... 代理调用 ...
+result = await agent.ainvoke({&quot;messages&quot;: [HumanMessage(content=query)]})
+print(result['messages'][-1].text)
+</code></pre>
+<blockquote>
+<p><strong>关键变化</strong>：（1）构造函数中 <code>use_responses_api=True</code>，（2）响应消息中 <code>.content</code> → <code>.text</code>。</p>
+</blockquote>
+<hr>
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+<p><strong>免责声明</strong>：
+本文件由 AI 翻译服务 <a href="https://github.com/Azure/co-op-translator">Co-op Translator</a> 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。</p>
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
+</article>
+</body>
+</html>

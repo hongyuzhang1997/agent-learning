@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>第一节 数据加载</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">第一节 数据加载</h1>
+<p>虽然本节内容在实际应用中非常重要，但是由于各种文档加载器的迭代更新，以及各类 AI 应用的不同需求，具体选择需要根据实际情况。本节仅作简单引入，但请务必<strong>重视数据加载</strong>环节，<strong>“垃圾进，垃圾出 (Garbage In, Garbage Out)”</strong> ——高质量输入是高质量输出的前提。</p>
+<h2 id="_2">一、文档加载器</h2>
+<h3 id="11">1.1 主要功能</h3>
+<p>RAG 系统中，<strong>数据加载</strong>是整个流水线的第一步，也是不可或缺的一步。文档加载器负责将各种格式的非结构化文档（如PDF、Word、Markdown、HTML等）转换为程序可以处理的结构化数据。数据加载的质量会直接影响后续的索引构建、检索效果和最终的生成质量。</p>
+<p>文档加载器在 RAG 的数据管道中一般需要完成三个核心任务，一是解析不同格式的原始文档，将 PDF、Word、Markdown 等内容提取为可处理的纯文本，二是在解析过程中同时抽取文档来源、页码、作者等关键信息作为元数据，三是把文本和元数据整理成统一的数据结构，方便后续进行切分、向量化和入库，其整体流程与传统数据工程中的抽取、转换、加载相似，目标都是把杂乱的原始文档清洗并对齐为适合检索和建模的标准化语料。</p>
+<h3 id="12-rag">1.2 当前主流RAG文档加载器</h3>
+<div align="center">
+<table border="1" style="margin: 0 auto;">
+  <tr>
+    <th style="text-align: center;">工具名称</th>
+    <th style="text-align: center;">特点</th>
+    <th style="text-align: center;">适用场景</th>
+    <th style="text-align: center;">性能表现</th>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>PyMuPDF4LLM</strong></td>
+    <td style="text-align: center;">PDF→Markdown转换，OCR+表格识别</td>
+    <td style="text-align: center;">科研文献、技术手册</td>
+    <td style="text-align: center;">开源免费，GPU加速</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>TextLoader</strong></td>
+    <td style="text-align: center;">基础文本文件加载</td>
+    <td style="text-align: center;">纯文本处理</td>
+    <td style="text-align: center;">轻量高效</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>DirectoryLoader</strong></td>
+    <td style="text-align: center;">批量目录文件处理</td>
+    <td style="text-align: center;">混合格式文档库</td>
+    <td style="text-align: center;">支持多格式扩展</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>Unstructured</strong></td>
+    <td style="text-align: center;">多格式文档解析</td>
+    <td style="text-align: center;">PDF、Word、HTML等</td>
+    <td style="text-align: center;">统一接口，智能解析</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>FireCrawlLoader</strong></td>
+    <td style="text-align: center;">网页内容抓取</td>
+    <td style="text-align: center;">在线文档、新闻</td>
+    <td style="text-align: center;">实时内容获取</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>LlamaParse</strong></td>
+    <td style="text-align: center;">深度PDF结构解析</td>
+    <td style="text-align: center;">法律合同、学术论文</td>
+    <td style="text-align: center;">解析精度高，商业API</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>Docling</strong></td>
+    <td style="text-align: center;">模块化企业级解析</td>
+    <td style="text-align: center;">企业合同、报告</td>
+    <td style="text-align: center;">IBM生态兼容</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>Marker</strong></td>
+    <td style="text-align: center;">PDF→Markdown，GPU加速</td>
+    <td style="text-align: center;">科研文献、书籍</td>
+    <td style="text-align: center;">专注PDF转换</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><strong>MinerU</strong></td>
+    <td style="text-align: center;">多模态集成解析</td>
+    <td style="text-align: center;">学术文献、财务报表</td>
+    <td style="text-align: center;">集成LayoutLMv3+YOLOv8</td>
+  </tr>
+</table>
+<p><em>表 2-1 当前主流 RAG 文档加载器</em></p>
+</div>
+
+<h2 id="unstructured">二、Unstructured文档处理库</h2>
+<h3 id="21-unstructured">2.1 Unstructured 的核心优势</h3>
+<p><strong>Unstructured</strong> <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>是一个专业的文档处理库，专门设计用于RAG和AI微调场景的非结构化数据预处理。提供了统一的接口来处理多种文档格式，是目前应用较广泛的文档加载解决方案之一。Unstructured 在格式支持和内容解析方面具有明显优势，它一方面支持 PDF、Word、Excel、HTML、Markdown 等多种文档格式，并通过统一的 API 接口避免为不同格式分别编写代码，另一方面可以自动识别标题、段落、表格、列表等文档结构，同时保留相应的元数据信息。</p>
+<div align="center">
+  <img src="./images/2_1_1.png" width="80%" alt="Unstructured 官网界面">
+  <p>图 2-1 Unstructured 官网界面</p>
+</div>
+
+<h3 id="22">2.2 支持的文档元素类型</h3>
+<p>Unstructured 能够识别和分类以下文档元素 <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>：</p>
+<div align="center">
+<table border="1" style="margin: 0 auto;">
+  <tr>
+    <th style="text-align: center;">元素类型</th>
+    <th style="text-align: center;">描述</th>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>Title</code></td>
+    <td style="text-align: center;">文档标题</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>NarrativeText</code></td>
+    <td style="text-align: center;">由多个完整句子组成的正文文本，不包括标题、页眉、页脚和说明文字</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>ListItem</code></td>
+    <td style="text-align: center;">列表项，属于列表的正文文本元素</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>Table</code></td>
+    <td style="text-align: center;">表格</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>Image</code></td>
+    <td style="text-align: center;">图像元数据</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>Formula</code></td>
+    <td style="text-align: center;">公式</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>Address</code></td>
+    <td style="text-align: center;">物理地址</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>EmailAddress</code></td>
+    <td style="text-align: center;">邮箱地址</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>FigureCaption</code></td>
+    <td style="text-align: center;">图片标题/说明文字</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>Header</code></td>
+    <td style="text-align: center;">文档页眉</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>Footer</code></td>
+    <td style="text-align: center;">文档页脚</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>CodeSnippet</code></td>
+    <td style="text-align: center;">代码片段</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>PageBreak</code></td>
+    <td style="text-align: center;">页面分隔符</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>PageNumber</code></td>
+    <td style="text-align: center;">页码</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>UncategorizedText</code></td>
+    <td style="text-align: center;">未分类的自由文本</td>
+  </tr>
+  <tr>
+    <td style="text-align: center;"><code>CompositeElement</code></td>
+    <td style="text-align: center;">分块处理时产生的复合元素*</td>
+  </tr>
+</table>
+<p><em>表 2-2 Unstructured 支持的文档元素类型</em></p>
+</div>
+
+<blockquote>
+<p><code>CompositeElement</code> 是通过分块处理产生的特殊元素类型，由一个或多个连续的文本元素组合而成。例如，多个列表项可能会被组合成一个单独的块。</p>
+</blockquote>
+<h2 id="langchain-unstructured">三、从 LangChain 封装到原始 Unstructured</h2>
+<p>在第一章的示例中，我们使用了LangChain的<code>UnstructuredMarkdownLoader</code>，它是 LangChain 对 Unstructured 库的封装。接下来展示如何直接使用 Unstructured 库，这样可以获得更大的灵活性和控制力。</p>
+<blockquote>
+<p><a href="https://github.com/datawhalechina/all-in-rag/blob/main/code/C2/01_unstructured_example.py">本节完整代码</a></p>
+</blockquote>
+<h3 id="31">3.1 代码示例</h3>
+<p>创建一个简单的示例，尝试使用 Unstructured 库加载并解析一个PDF文件。</p>
+<pre><code class="language-python">from unstructured.partition.auto import partition
+
+# PDF文件路径
+pdf_path = &quot;../../data/C2/pdf/rag.pdf&quot;
+
+# 使用Unstructured加载并解析PDF文档
+elements = partition(
+    filename=pdf_path,
+    content_type=&quot;application/pdf&quot;
+)
+
+# 打印解析结果
+print(f&quot;解析完成: {len(elements)} 个元素, {sum(len(str(e)) for e in elements)} 字符&quot;)
+
+# 统计元素类型
+from collections import Counter
+types = Counter(e.category for e in elements)
+print(f&quot;元素类型: {dict(types)}&quot;)
+
+# 显示所有元素
+print(&quot;\n所有元素:&quot;)
+for i, element in enumerate(elements, 1):
+    print(f&quot;Element {i} ({element.category}):&quot;)
+    print(element)
+    print(&quot;=&quot; * 60)
+</code></pre>
+<blockquote>
+<p>若代码运行出现报错 <code>ImportError: libgl.so.1 cannot open shared object file no such file or directory</code>, 执行 <code>sudo apt-get install python3-opencv</code> 安装依赖库。</p>
+</blockquote>
+<p><strong>partition 函数参数解析：</strong></p>
+<ul>
+<li><code>filename</code>: 文档文件路径，支持本地文件路径；</li>
+<li><code>content_type</code>: 可选参数，指定MIME类型（如"application/pdf"），可绕过自动文件类型检测；</li>
+<li><code>file</code>: 可选参数，文件对象，与 filename 二选一使用；</li>
+<li><code>url</code>: 可选参数，远程文档 URL，支持直接处理网络文档；</li>
+<li><code>include_page_breaks</code>: 布尔值，是否在输出中包含页面分隔符；</li>
+<li><code>strategy</code>: 处理策略，可选 "auto"、"fast"、"hi_res" 等；</li>
+<li><code>encoding</code>: 文本编码格式，默认自动检测。</li>
+</ul>
+<p><code>partition</code>函数使用自动文件类型检测，内部会根据文件类型路由到对应的专用函数（如PDF文件会调用<code>partition_pdf</code>）。如果需要更专业的PDF处理，可以直接使用<code>from unstructured.partition.pdf import partition_pdf</code>，它提供更多PDF特有的参数选项，如OCR语言设置、图像提取、表格结构推理等高级功能，同时性能更优。</p>
+<blockquote>
+<p>在实际应用中，针对 pdf 的处理，目前更多选用的是 PaddleOCR、MinerU 等模型或工具。</p>
+</blockquote>
+<h2 id="_3">练习</h2>
+<ul>
+<li>使用<code>partition_pdf</code>替换当前<code>partition</code>函数并分别尝试用<code>hi_res</code>和<code>ocr_only</code>进行解析，观察输出结果有何变化。</li>
+</ul>
+<h2 id="_4">参考文献</h2>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p><a href="https://docs.unstructured.io/open-source/"><em>Unstructured Open-Source Documentation</em></a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://docs.unstructured.io/open-source/concepts/document-elements"><em>Unstructured Open-Source: Document Elements</em></a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</article>
+</body>
+</html>

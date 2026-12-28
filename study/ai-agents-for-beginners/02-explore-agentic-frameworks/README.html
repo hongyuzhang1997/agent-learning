@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>Explore AI Agent Frameworks</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<p><a href="https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7"><img alt="Exploring AI Agent Frameworks" src="./images/lesson-2-thumbnail.png"></a></p>
+<blockquote>
+<p><em>(Click the image above to view video of this lesson)</em></p>
+</blockquote>
+<h1 id="explore-ai-agent-frameworks">Explore AI Agent Frameworks</h1>
+<p>AI agent frameworks are software platforms designed to simplify the creation, deployment, and management of AI agents. These frameworks provide developers with pre-built components, abstractions, and tools that streamline the development of complex AI systems.</p>
+<p>These frameworks help developers focus on the unique aspects of their applications by providing standardized approaches to common challenges in AI agent development. They enhance scalability, accessibility, and efficiency in building AI systems.</p>
+<h2 id="introduction">Introduction</h2>
+<p>This lesson will cover:</p>
+<ul>
+<li>What are AI Agent Frameworks and what do they enable developers to achieve?</li>
+<li>How can teams use these to quickly prototype, iterate, and improve their agent’s capabilities?</li>
+<li>What are the differences between the frameworks and tools created by Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> and the <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?</li>
+<li>Can I integrate my existing Azure ecosystem tools directly, or do I need standalone solutions?</li>
+<li>What is Microsoft Foundry Agent Service and how is this helping me?</li>
+<li>Which Microsoft agent types fit your needs, and how does the Microsoft Copilot harness (preview) change the runtime?</li>
+</ul>
+<h2 id="learning-goals">Learning goals</h2>
+<p>The goals of this lesson are to help you understand:</p>
+<ul>
+<li>The role of AI Agent Frameworks in AI development.</li>
+<li>How to leverage AI Agent Frameworks to build intelligent agents.</li>
+<li>Key capabilities enabled by AI Agent Frameworks.</li>
+<li>The differences between the Microsoft Agent Framework and Microsoft Foundry Agent Service.</li>
+<li>How to choose Microsoft agent types by who owns orchestration and runtime, and distinguish an agent type from the Microsoft Copilot harness (preview).</li>
+</ul>
+<h2 id="what-are-ai-agent-frameworks-and-what-do-they-enable-developers-to-do">What are AI Agent Frameworks and what do they enable developers to do?</h2>
+<p>Traditional AI Frameworks can help you integrate AI into your apps and make these apps better in the following ways:</p>
+<ul>
+<li><strong>Personalization</strong>: AI can analyze user behavior and preferences to provide personalized recommendations, content, and experiences.
+Example: Streaming services like Netflix use AI to suggest movies and shows based on viewing history, enhancing user engagement and satisfaction.</li>
+<li><strong>Automation and Efficiency</strong>: AI can automate repetitive tasks, streamline workflows, and improve operational efficiency.
+Example: Customer service apps use AI-powered chatbots to handle common inquiries, reducing response times and freeing up human agents for more complex issues.</li>
+<li><strong>Enhanced User Experience</strong>: AI can improve the overall user experience by providing intelligent features such as voice recognition, natural language processing, and predictive text.
+Example: Virtual assistants like Siri and Google Assistant use AI to understand and respond to voice commands, making it easier for users to interact with their devices.</li>
+</ul>
+<h3 id="that-all-sounds-great-right-so-why-do-we-need-the-ai-agent-framework">That all sounds great right, so why do we need the AI Agent Framework?</h3>
+<p>AI Agent frameworks represent something more than just AI frameworks. They are designed to enable the creation of intelligent agents that can interact with users, other agents, and the environment to achieve specific goals. These agents can exhibit autonomous behavior, make decisions, and adapt to changing conditions. Let's look at some key capabilities enabled by AI Agent Frameworks:</p>
+<ul>
+<li><strong>Agent Collaboration and Coordination</strong>: Enable the creation of multiple AI agents that can work together, communicate, and coordinate to solve complex tasks.</li>
+<li><strong>Task Automation and Management</strong>: Provide mechanisms for automating multi-step workflows, task delegation, and dynamic task management among agents.</li>
+<li><strong>Contextual Understanding and Adaptation</strong>: Equip agents with the ability to understand context, adapt to changing environments, and make decisions based on real-time information.</li>
+</ul>
+<p>So in summary, agents allow you to do more, to take automation to the next level, to create more intelligent systems that can adapt and learn from their environment.</p>
+<h2 id="how-to-quickly-prototype-iterate-and-improve-the-agents-capabilities">How to quickly prototype, iterate, and improve the agent’s capabilities?</h2>
+<p>This is a fast-moving landscape, but there are some things that are common across most AI Agent Frameworks that can help you quickly prototype and iterate namely module components, collaborative tools, and real-time learning. Let's dive into these:</p>
+<ul>
+<li><strong>Use Modular Components</strong>: AI SDKs offer pre-built components such as AI and Memory connectors, function calling using natural language or code plugins, prompt templates, and more.</li>
+<li><strong>Leverage Collaborative Tools</strong>: Design agents with specific roles and tasks, enabling them to test and refine collaborative workflows.</li>
+<li><strong>Learn in Real-Time</strong>: Implement feedback loops where agents learn from interactions and adjust their behavior dynamically.</li>
+</ul>
+<h3 id="use-modular-components">Use Modular Components</h3>
+<p>SDKs like the Microsoft Agent Framework offer pre-built components such as AI connectors, tool definitions, and agent management.</p>
+<p><strong>How teams can use these</strong>: Teams can quickly assemble these components to create a functional prototype without starting from scratch, allowing for rapid experimentation and iteration.</p>
+<p><strong>How it works in practice</strong>: You can use a pre-built parser to extract information from user input, a memory module to store and retrieve data, and a prompt generator to interact with users, all without having to build these components from scratch.</p>
+<p><strong>Example code</strong>. Let's look at an example of how you can use the Microsoft Agent Framework with <code>FoundryChatClient</code> to have the model respond to user input with tool calling:</p>
+<pre><code class="language-python"># Microsoft Agent Framework Python Example
+
+import asyncio
+import os
+
+from agent_framework import tool
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+
+# Define a sample tool function to book travel
+@tool(approval_mode=&quot;never_require&quot;)
+def book_flight(date: str, location: str) -&gt; str:
+    &quot;&quot;&quot;Book travel given location and date.&quot;&quot;&quot;
+    return f&quot;Travel was booked to {location} on {date}&quot;
+
+
+async def main():
+    provider = FoundryChatClient(
+        project_endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;],
+        model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
+        name=&quot;travel_agent&quot;,
+        instructions=&quot;Help the user book travel. Use the book_flight tool when ready.&quot;,
+        tools=[book_flight],
+    )
+
+    response = await agent.run(&quot;I'd like to go to New York on January 1, 2025&quot;)
+    print(response)
+    # Example output: Your flight to New York on January 1, 2025, has been successfully booked. Safe travels! ✈️🗽
+
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+</code></pre>
+<p>What you can see from this example is how you can leverage a pre-built parser to extract key information from user input, such as the origin, destination, and date of a flight booking request. This modular approach allows you to focus on the high-level logic.</p>
+<h3 id="leverage-collaborative-tools">Leverage Collaborative Tools</h3>
+<p>Frameworks like the Microsoft Agent Framework facilitate the creation of multiple agents that can work together.</p>
+<p><strong>How teams can use these</strong>: Teams can design agents with specific roles and tasks, enabling them to test and refine collaborative workflows and improve overall system efficiency.</p>
+<p><strong>How it works in practice</strong>: You can create a team of agents where each agent has a specialized function, such as data retrieval, analysis, or decision-making. These agents can communicate and share information to achieve a common goal, such as answering a user query or completing a task.</p>
+<p><strong>Example code (Microsoft Agent Framework)</strong>:</p>
+<pre><code class="language-python"># Creating multiple agents that work together using the Microsoft Agent Framework
+
+import os
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+provider = FoundryChatClient(
+    project_endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;],
+    model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+    credential=AzureCliCredential(),
+)
+
+# Data Retrieval Agent
+agent_retrieve = provider.as_agent(
+    name=&quot;dataretrieval&quot;,
+    instructions=&quot;Retrieve relevant data using available tools.&quot;,
+    tools=[retrieve_tool],
+)
+
+# Data Analysis Agent
+agent_analyze = provider.as_agent(
+    name=&quot;dataanalysis&quot;,
+    instructions=&quot;Analyze the retrieved data and provide insights.&quot;,
+    tools=[analyze_tool],
+)
+
+# Run agents in sequence on a task
+retrieval_result = await agent_retrieve.run(&quot;Retrieve sales data for Q4&quot;)
+analysis_result = await agent_analyze.run(f&quot;Analyze this data: {retrieval_result}&quot;)
+print(analysis_result)
+</code></pre>
+<p>What you see in the previous code is how you can create a task that involves multiple agents working together to analyze data. Each agent performs a specific function, and the task is executed by coordinating the agents to achieve the desired outcome. By creating dedicated agents with specialized roles, you can improve task efficiency and performance.</p>
+<h3 id="learn-in-real-time">Learn in Real-Time</h3>
+<p>Advanced frameworks provide capabilities for real-time context understanding and adaptation.</p>
+<p><strong>How teams can use these</strong>: Teams can implement feedback loops where agents learn from interactions and adjust their behavior dynamically, leading to continuous improvement and refinement of capabilities.</p>
+<p><strong>How it works in practice</strong>: Agents can analyze user feedback, environmental data, and task outcomes to update their knowledge base, adjust decision-making algorithms, and improve performance over time. This iterative learning process enables agents to adapt to changing conditions and user preferences, enhancing overall system effectiveness.</p>
+<h2 id="what-are-the-differences-between-the-microsoft-agent-framework-and-microsoft-foundry-agent-service">What are the differences between the Microsoft Agent Framework and Microsoft Foundry Agent Service?</h2>
+<p>There are many ways to compare these approaches, but let's look at some key differences in terms of their design, capabilities, and target use cases:</p>
+<h2 id="microsoft-agent-framework-maf">Microsoft Agent Framework (MAF)</h2>
+<p>The Microsoft Agent Framework provides SDKs for building agents and multi-agent workflows. <code>FoundryChatClient</code> connects your application to a model deployment in a Foundry project; it does not create or publish a Foundry-managed agent. The code and tools run in the calling process, and Azure identity provides keyless access.</p>
+<p><strong>Use Cases</strong>: Building production-ready AI agents with tool use, multi-step workflows, and enterprise integration scenarios.</p>
+<p>Here are some important core concepts of the Microsoft Agent Framework:</p>
+<ul>
+<li><strong>Agents</strong>. <code>FoundryChatClient</code> is the model client. Calling <code>provider.as_agent()</code> creates an Agent Framework agent in your application, configured with a name, instructions, and tools. The agent can:</li>
+<li><strong>Process user messages</strong> and generate responses using a model deployment in your Foundry project.</li>
+<li><strong>Call tools</strong> automatically based on the conversation context.</li>
+<li><strong>Continue a conversation</strong> when your application reuses the same thread.</li>
+</ul>
+<p>Here is a code snippet showing how to create an agent:</p>
+<pre><code>```python
+import os
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = provider.as_agent(
+    name="my_agent",
+    instructions="You are a helpful assistant.",
+)
+
+thread = agent.get_new_thread()
+response = await agent.run("Hello, World!", thread=thread)
+print(response.text)
+
+follow_up = await agent.run("Can you expand on that?", thread=thread)
+print(follow_up.text)
+```
+</code></pre>
+<ul>
+<li>
+<p><strong>Tools</strong>. The framework supports defining tools as Python functions that the agent can invoke automatically. Tools are registered when creating the agent:</p>
+<p>```python
+def get_weather(location: str) -&gt; str:
+    """Get the current weather for a location."""
+    return f"The weather in {location} is sunny, 72\u00b0F."</p>
+<p>agent = provider.as_agent(
+    name="weather_agent",
+    instructions="Help users check the weather.",
+    tools=[get_weather],
+)
+```</p>
+</li>
+<li>
+<p><strong>Multi-Agent Coordination</strong>. You can create multiple agents with different specializations and coordinate their work:</p>
+<p>```python
+planner = provider.as_agent(
+    name="planner",
+    instructions="Break down complex tasks into steps.",
+)</p>
+<p>executor = provider.as_agent(
+    name="executor",
+    instructions="Execute the planned steps using available tools.",
+    tools=[execute_tool],
+)</p>
+<p>plan = await planner.run("Plan a trip to Paris")
+result = await executor.run(f"Execute this plan: {plan}")
+```</p>
+</li>
+<li>
+<p><strong>Azure Identity Integration</strong>. The framework uses <code>AzureCliCredential</code> (or <code>DefaultAzureCredential</code>) for secure, keyless authentication, eliminating the need to manage API keys directly.</p>
+</li>
+</ul>
+<h2 id="microsoft-foundry-agent-service">Microsoft Foundry Agent Service</h2>
+<p>Microsoft Foundry Agent Service (formerly Azure AI Agent Service) is a managed platform for building, deploying, and scaling agents. It supports prompt agents, voice-based prompt agents, and hosted agents, with supported models and tools from Microsoft Foundry.</p>
+<p>Foundry provides identity, scaling, and observability. Your choice of agent type determines whether Foundry manages orchestration or runs your own agent code.</p>
+<p>The main Python notebook runs the agent in your kernel and sends requests to the project's Responses API. To run the agent in Foundry instead, create a managed prompt agent, or deploy your framework code as a hosted agent.</p>
+<h3 id="create-a-managed-prompt-agent">Create a managed prompt agent</h3>
+<p>Unlike <code>provider.as_agent()</code>, <code>project.agents.create_version()</code> saves a versioned definition in your project. This example uses the configuration from <a href="../00-course-setup/README.md">Course Setup</a>. It asks a menu assistant two questions in the same conversation, then removes the conversation and the version it created.</p>
+<pre><code class="language-python">import os
+from uuid import uuid4
+
+from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+tenant_id = os.getenv(&quot;AZURE_TENANT_ID&quot;, &quot;&quot;).strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ[&quot;AZURE_AI_PROJECT_ENDPOINT&quot;], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f&quot;menu-host-{uuid4().hex[:8]}&quot;,
+        definition=PromptAgentDefinition(
+            model=os.environ[&quot;AZURE_AI_MODEL_DEPLOYMENT_NAME&quot;],
+            instructions=&quot;Answer questions about today's menu: clam chowder, Cobb salad and chai tea.&quot;,
+        ),
+    )
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in (&quot;What is today's soup?&quot;, &quot;Which drink goes with it?&quot;):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
+</code></pre>
+<h3 id="create-a-prompt-agent-with-the-microsoft-copilot-harness-preview">Create a prompt agent with the Microsoft Copilot harness (preview)</h3>
+<p>The harness is an optional runtime for a <strong>new prompt agent</strong>, not another agent type. Run the <a href="./code_samples/02-foundry-harness-agent.py">harness creation and invocation sample</a> from the repository root after completing <a href="../00-course-setup/README.md">Course Setup</a>. It uses the project endpoint and model deployment in <code>.env</code>, creates a uniquely named prompt agent, invokes it through an agent-scoped Responses client, then deletes the conversation and agent.</p>
+<p>The sample asks the harness to create and read a fictional itinerary in its isolated workspace. The built-in workspace tools are enabled by default, but model and tool availability depends on the project region and service policy. The project needs <strong>Foundry User</strong>, and the model must support reasoning and tool calling in a region that supports the harness. Preview features can change, and Microsoft doesn't recommend the Foundry harness preview for production. The harness requires an explicit conversation and the agent-scoped endpoint; don't replace it with the project-level Responses endpoint or <code>previous_response_id</code>.</p>
+<h3 id="deploy-a-hosted-agent">Deploy a hosted agent</h3>
+<p>A hosted agent runs your framework code in Foundry. Unlike the prompt-agent example above, this path packages and deploys application code and needs the <strong>Foundry Project Manager</strong> role, a compatible project/model, and hosted-agent prerequisites such as Application Insights. Follow the <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent">hosted-agent quickstart</a> and its <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic">Microsoft Agent Framework Responses sample</a> for a current end-to-end create, deploy, invoke, and cleanup workflow.</p>
+<p>The existing <a href="../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py">Lesson 14 LangGraph Responses host</a> demonstrates how framework code can serve the Responses protocol locally; it is not, by itself, a Foundry deployment. See <a href="../16-deploying-scalable-agents/README.md">Lesson 16</a> for production deployment patterns.</p>
+<h3 id="core-concepts">Core concepts</h3>
+<ul>
+<li><strong>Agent version</strong>: the model, instructions and tools stored in Foundry. Referencing the agent by name lets the service use that definition on each turn.</li>
+<li><strong>Conversation</strong>: the service-side history shared by both calls. Reusing its ID lets the menu assistant understand what “it” refers to.</li>
+<li><strong>Response</strong>: the result of one turn, which can include text and tool calls. Read <code>output_text</code> for a text answer.</li>
+</ul>
+<p>See the <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent">Microsoft Foundry prompt-agent quickstart</a> for the service lifecycle and examples in other languages.</p>
+<p><strong>Use Cases</strong>: Microsoft Foundry Agent Service is designed for enterprise applications that require secure, scalable, and flexible AI agent deployment.</p>
+<h2 id="whats-the-difference-between-these-approaches">What's the difference between these approaches?</h2>
+<p>It does sound like there is overlap, but there are some key differences in terms of their design, capabilities, and target use cases:</p>
+<ul>
+<li><strong>Microsoft Agent Framework (MAF)</strong>: Is a production-ready SDK for building AI agents. It provides a streamlined API for creating agents with tool calling, conversation management, and Azure identity integration.</li>
+<li><strong>Microsoft Foundry Agent Service</strong>: Is a platform and deployment service in Microsoft Foundry for agents. It offers built-in connectivity to services like Azure OpenAI, Azure AI Search, Bing Search and code execution.</li>
+</ul>
+<p>Still not sure which one to choose?</p>
+<h3 id="use-cases">Use Cases</h3>
+<p>Let's see if we can help you by going through some common use cases:</p>
+<blockquote>
+<p>Q: I'm building production AI agent applications and want to get started quickly
+</p>
+<p>A: The Microsoft Agent Framework is a great choice. It provides a simple, Pythonic API via <code>FoundryChatClient</code> that lets you define agents with tools and instructions in just a few lines of code.</p>
+<p>Q: I need enterprise-grade deployment with Azure integrations like Search and code execution</p>
+<p>A: Microsoft Foundry Agent Service is the best fit. It's a platform service that provides built-in capabilities for multiple models, Azure AI Search, Bing Search and Azure Functions. It makes it easy to build your agents in the Foundry Portal and deploy them at scale.</p>
+<p>Q: I'm still confused, just give me one option</p>
+<p>A: Start with the Microsoft Agent Framework to build your agents, and then use Microsoft Foundry Agent Service when you need to deploy and scale them in production. This approach lets you iterate quickly on your agent logic while having a clear path to enterprise deployment.</p>
+</blockquote>
+<p>Let's summarize the key differences in a table:</p>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Focus</th>
+<th>Core Concepts</th>
+<th>Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft Agent Framework</td>
+<td>Streamlined agent SDK with tool calling</td>
+<td>Agents, Tools, Azure Identity</td>
+<td>Building AI agents, tool use, multi-step workflows</td>
+</tr>
+<tr>
+<td>Microsoft Foundry Agent Service</td>
+<td>Flexible models, enterprise security, Code generation, Tool calling</td>
+<td>Modularity, Collaboration, Process Orchestration</td>
+<td>Secure, scalable, and flexible AI agent deployment</td>
+</tr>
+</tbody>
+</table>
+<h2 id="microsoft-agent-types-at-a-glance">Microsoft agent types at a glance</h2>
+<p>Microsoft classifies agents by platform, so the same word can describe different choices. Start with one question: <strong>who owns the orchestration and runtime — Microsoft or you?</strong> Orchestration means deciding what happens next: call a model, use a tool, or delegate work. The runtime is the environment that carries out those steps.</p>
+<p>Keep that question separate from the behavior-based agent types in Lesson 01. A goal-based travel assistant might use several different Microsoft platforms. Here, you're choosing how to build and run it, not changing its goal. First decide how much of the agent's execution you need to own, then compare the platform options.</p>
+<h3 id="microsoft-365-copilot">Microsoft 365 Copilot</h3>
+<p>If your users work in Microsoft 365 Copilot, choose between extending Copilot's own engine and connecting an agent with its own engine. Both approaches can put an agent where people work; the important difference is who controls its models and orchestration.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+<th>Who runs it</th>
+<th>Build with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarative agent</td>
+<td>Adds your instructions, knowledge, and actions to Copilot's orchestrator and models. Inherits Microsoft 365 security, compliance, and Responsible AI requirements.</td>
+<td>Microsoft runs the engine in Microsoft 365. No extra agent hosting.</td>
+<td>Agent Builder or Copilot Studio; Work IQ Dev Tools is the current recommendation for supported pro-code scenarios.</td>
+</tr>
+<tr>
+<td>Custom engine agent</td>
+<td>Lets you choose models, orchestration, knowledge, and skills for complex, autonomous, or agent-to-agent scenarios.</td>
+<td>Your chosen engine runs outside Copilot's built-in orchestration. Custom solutions require hosting outside Microsoft 365; Copilot Studio provides a managed option.</td>
+<td>Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework.</td>
+</tr>
+</tbody>
+</table>
+<p>Don't choose only by the app where the agent appears. A Teams or Outlook experience doesn't automatically mean a declarative agent. If you need your own models and orchestration behind that experience, consider a custom engine agent instead. With a custom engine, you're also responsible for ensuring that your solution meets its security, compliance, and Responsible AI requirements.</p>
+<h3 id="microsoft-foundry-agent-service_1">Microsoft Foundry Agent Service</h3>
+<p>In Azure, Foundry Agent Service offers a similar choice between configuration and code. Choose a prompt agent when instructions, a model, and tools describe what you need. Choose a hosted agent when your application needs to supply the framework and orchestration.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+<th>Who runs it</th>
+<th>Choose it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt agent</td>
+<td>A versioned configuration of model, instructions, and tools, invoked through the Responses API.</td>
+<td>Foundry runs orchestration and runtime.</td>
+<td>You want the fastest path without deploying orchestration code.</td>
+</tr>
+<tr>
+<td>Prompt agent with Microsoft Copilot harness (preview)</td>
+<td>The same prompt-agent type, with an optional managed harness runtime.</td>
+<td>Foundry runs the harness and its isolated workspace.</td>
+<td>You need supported multi-step file, tool, or skill work and accept preview limitations.</td>
+</tr>
+<tr>
+<td>Voice-based prompt agent</td>
+<td>A real-time voice agent connected through Voice Live.</td>
+<td>Foundry manages voice orchestration.</td>
+<td>You need spoken interactions without hosting voice orchestration.</td>
+</tr>
+<tr>
+<td>Hosted agent</td>
+<td>Your code and framework, such as Microsoft Agent Framework or LangGraph, running in a container.</td>
+<td>You own the agent logic; Foundry supplies the endpoint, identity, scaling, and observability.</td>
+<td>You need your own framework, state, middleware, or multi-agent orchestration. This is the deployment path for the course's Agent Framework code.</td>
+</tr>
+</tbody>
+</table>
+<p>Calling Foundry doesn't require a saved agent. Call the Responses API directly if your application supplies the model, instructions, and tools on each request. Keep this option distinct from a saved prompt agent: the agent definition lives in your application rather than in a versioned Foundry agent resource.</p>
+<blockquote>
+<p>[!NOTE]
+Foundry declarative workflows (preview) retired on 1 December 2026. Use code-based orchestration with Microsoft Agent Framework instead. This retirement doesn't affect code-based orchestration in hosted agents. See the <a href="https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code">workflow migration guidance</a>.</p>
+</blockquote>
+<h3 id="microsoft-copilot-harness-a-runtime-not-a-new-agent-type">Microsoft Copilot harness — a runtime, not a new agent type</h3>
+<p>A harness is the engine around the model that runs the agent loop. The <strong>Microsoft Copilot harness (preview)</strong> decides the next step at runtime, calls tools, applies skills, works with files in a sandbox, and delegates tasks to subagents. Microsoft runs that loop and sandbox; you supply the knowledge, skills, and tools.</p>
+<p><strong>In Foundry (public preview)</strong>, announced on 28 October 2026, the harness is an optional runtime for prompt agents. Your resource stays a prompt agent, and you still invoke it through the Responses API. Selecting this runtime doesn't turn your agent into a hosted agent.</p>
+<p>It adds built-in file-system, shell, web-fetch, and subagent tools, alongside supported MCP tools and reusable skills packaged as folders with <code>SKILL.md</code>. Each conversation gets a separate sandboxed workspace. Connect this idea to <a href="../12-context-engineering/README.html">context engineering in Lesson 12</a>: skills give the agent reusable procedures and supporting context for its work.</p>
+<p><strong>In Copilot Studio (preview)</strong>, the harness is an alternative to the standard harness. Describe the agent in natural language rather than authoring explicit conversation topics. Skills replace prompt tools, hooks replace topics, and code interpreter is built in. Memory (preview) adds context from previous interactions; review <a href="../13-agent-memory/README.html">Lesson 13</a> for the underlying memory concepts. Building, testing, evaluating, and using these agents can consume Copilot Credits through usage-based billing.</p>
+<p>Check preview boundaries before choosing it. In Foundry, select the harness only when creating the agent; you can't switch an existing agent, and bring-your-own-model isn't supported. In Copilot Studio, you also choose at creation, but the current documentation supports creating a harness-powered agent from a standard-harness agent; transfer back isn't supported. Don't assume the two platforms have identical migration options. Microsoft doesn't recommend the Foundry harness preview for production workloads.</p>
+<h3 id="which-should-i-choose">Which should I choose?</h3>
+<blockquote>
+<p>Q: My agent lives in Teams or Outlook, and I want Microsoft to run everything.</p>
+<p>A: Choose a declarative agent using Microsoft 365 Copilot's engine.</p>
+<p>Q: I want the fastest governed agent in Azure.</p>
+<p>A: Start with a Foundry prompt agent.</p>
+<p>Q: My prompt agent needs multi-step file, tool, and skill work, and preview is OK.</p>
+<p>A: Consider a prompt agent with the Microsoft Copilot harness (preview).</p>
+<p>Q: I need my own framework, state, middleware, or multi-agent orchestration.</p>
+<p>A: Choose a Foundry hosted agent.</p>
+<p>Q: I need my own models and orchestration, but users meet the agent in Microsoft 365 Copilot.</p>
+<p>A: Choose a custom engine agent.</p>
+</blockquote>
+<p>Rule of thumb: <strong>Want Microsoft to run the brain? Declarative or prompt agent. Need to own the brain? Custom engine or hosted agent.</strong> Here, "brain" means orchestration, not just model selection.</p>
+<h3 id="knowledge-check">Knowledge check</h3>
+<p><strong>1. Is the Microsoft Copilot harness a new agent type?</strong></p>
+<details>
+<summary>Answer</summary>
+
+No. It's a runtime choice; a Foundry prompt agent stays a prompt agent.
+</details>
+
+<p><strong>2. Which Foundry agent type deploys Microsoft Agent Framework code?</strong></p>
+<details>
+<summary>Answer</summary>
+
+A hosted agent.
+</details>
+
+<p><strong>3. Which Microsoft 365 agent type uses Copilot's own orchestrator?</strong></p>
+<details>
+<summary>Answer</summary>
+
+A declarative agent.
+</details>
+
+<h2 id="can-i-integrate-my-existing-azure-ecosystem-tools-directly-or-do-i-need-standalone-solutions">Can I integrate my existing Azure ecosystem tools directly, or do I need standalone solutions?</h2>
+<p>The answer is yes, you can integrate your existing Azure ecosystem tools directly with Microsoft Foundry Agent Service especially, as it has been built to work seamlessly with other Azure services. You could for example integrate Bing, Azure AI Search, and Azure Functions. There's also deep integration with Microsoft Foundry.</p>
+<p>The Microsoft Agent Framework also integrates with Azure services through <code>FoundryChatClient</code> and Azure identity, letting you call Azure services directly from your agent tools.</p>
+<h2 id="sample-codes">Sample Codes</h2>
+<p>For the Foundry notebook, complete the <a href="../00-course-setup/README.md#verify-your-setup">course setup and sign-in checks</a>. The separate Azure OpenAI notebook calls a model directly; a successful run there does not check access to your Foundry project.</p>
+<ul>
+<li>Portal exercise: <a href="azure-ai-foundry-agent-creation.html">Create an agent in Microsoft Foundry</a></li>
+<li>Python: <a href="./code_samples/02-python-agent-framework.ipynb">Agent Framework (Microsoft Foundry)</a></li>
+<li>Python: <a href="./code_samples/02-foundry-harness-agent.py">Create and invoke a Foundry prompt agent with the Copilot harness (preview)</a></li>
+<li>Python: <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic">Deploy a hosted Agent Framework agent</a></li>
+<li>Python: <a href="./code_samples/02-python-agent-framework-azure-openai.ipynb">Agent Framework (Azure OpenAI Responses API)</a></li>
+<li>.NET: <a href="code_samples/02-dotnet-agent-framework.html">Agent Framework</a></li>
+</ul>
+<h2 id="got-more-questions-about-ai-agent-frameworks">Got More Questions about AI Agent Frameworks?</h2>
+<p>Join the <a href="https://discord.com/invite/ATgtXmAS5D">Microsoft Foundry Discord</a> to meet with other learners, attend office hours and get your AI Agents questions answered.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Compare Microsoft 365 Copilot declarative and custom engine agents</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Prompt agents in Microsoft Foundry</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Deploy a hosted agent</a></li>
+<li><a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework hosted-agent sample</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Use the Microsoft Copilot harness with prompt agents (preview)</a></li>
+<li><a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Microsoft Copilot harness in Foundry announcement (28 October 2026)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness in Copilot Studio (preview)</a></li>
+</ul>
+<h2 id="previous-lesson">Previous Lesson</h2>
+<p><a href="../01-intro-to-ai-agents/README.md">Introduction to AI Agents and Agent Use Cases</a></p>
+<h2 id="next-lesson">Next Lesson</h2>
+<p><a href="../03-agentic-design-patterns/README.md">Understanding Agentic Design Patterns</a></p>
+</article>
+</body>
+</html>

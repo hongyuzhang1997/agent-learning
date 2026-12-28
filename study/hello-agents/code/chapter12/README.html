@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md-to-html">
+<title>第十二章示例代码</title>
+<style>
+  :root { --paper:#f6f2e9; --card:#fffdf8; --ink:#2c2a25; --muted:#6f6a5f; --line:#e2dacb; --accent:#2f6f5e; --shadow:0 6px 20px rgba(80,66,40,.06); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(circle at 10% 0%, #fbf7ee 0, transparent 42%), radial-gradient(circle at 92% 10%, #eef5f1 0, transparent 36%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+  .topbar { max-width: 900px; margin: 0 auto; padding: 16px 18px 0; font-size: 13px; color: var(--muted); }
+  .topbar a { color:#225f50; text-decoration:none; border-bottom:1px solid rgba(47,111,94,.28); }
+  .topbar a:hover { color:#123f35; border-bottom-color:#123f35; }
+  .topbar .sep { margin: 0 8px; color: #b9af9b; }
+  .md-body { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 26px 32px 34px; margin-top: 12px; margin-bottom: 40px; overflow-wrap: anywhere; }
+  .md-body h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0 0 14px; }
+  .md-body h2 { font-size: 23px; line-height: 1.4; margin: 28px 0 10px; padding-top: 6px; border-top: 1px solid #eee7da; }
+  .md-body h3 { font-size: 19px; margin: 20px 0 8px; }
+  .md-body h4 { font-size: 16.5px; margin: 16px 0 6px; }
+  .md-body p { margin: 9px 0; font-size: 15.5px; color: #3f3b33; }
+  .md-body li { margin: 4px 0; font-size: 15.2px; color: #3f3b33; }
+  .md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+  .md-body blockquote { margin: 12px 0; padding: 6px 14px; border-left: 4px solid #b9d6cc; background: #f4faf7; border-radius: 0 8px 8px 0; color: #4e5a53; }
+  .md-body blockquote p { margin: 4px 0; font-size: 14.5px; }
+  .md-body a { color: #225f50; text-decoration: none; border-bottom: 1px solid rgba(47,111,94,.28); }
+  .md-body a:hover { color: #123f35; border-bottom-color: #123f35; }
+  .md-body code { background: #f0ebe0; border-radius: 5px; padding: 1px 5px; font-size: .92em; font-family: ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .md-body pre { background: #f3eee3; border: 1px solid #e5dccb; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+  .md-body pre code { background: transparent; padding: 0; border-radius: 0; font-size: 1em; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; display: block; overflow-x: auto; }
+  .md-body th, .md-body td { border: 1px solid #e2dacb; padding: 6px 9px; text-align: left; vertical-align: top; }
+  .md-body th { background: #f1ece1; }
+  .md-body hr { border: 0; border-top: 1px dashed #d4cab8; margin: 22px 0; }
+  .md-body .footnote { font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .md-body { padding: 18px 15px 24px; border-radius: 12px; } .md-body h1 { font-size: 26px; } .md-body p, .md-body li { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../..">← 返回学习路线</a><span class="sep">·</span><span>离线 HTML 阅读版</span></nav>
+<article class="md-body">
+<h1 id="_1">第十二章示例代码</h1>
+<p>本目录包含第十二章《智能体性能评估》的所有示例代码，按照文档顺序编号，方便学习者跟随文档学习。</p>
+<h2 id="_2">📁 文件列表</h2>
+<table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>对应章节</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_basic_agent_example.py</code></td>
+<td>12.1.1</td>
+<td>基础智能体示例，说明为何需要评估</td>
+</tr>
+<tr>
+<td><code>02_bfcl_quick_start.py</code></td>
+<td>12.2.5</td>
+<td>BFCL快速开始（一键评估）</td>
+</tr>
+<tr>
+<td><code>03_bfcl_custom_evaluation.py</code></td>
+<td>12.2.5</td>
+<td>BFCL自定义评估（底层组件）</td>
+</tr>
+<tr>
+<td><code>04_run_bfcl_evaluation.py</code></td>
+<td>12.2.9</td>
+<td>BFCL评估最佳实践</td>
+</tr>
+<tr>
+<td><code>05_gaia_quick_start.py</code></td>
+<td>12.3.5</td>
+<td>GAIA快速开始（一键评估）</td>
+</tr>
+<tr>
+<td><code>06_gaia_best_practices.py</code></td>
+<td>12.3.9</td>
+<td>GAIA评估最佳实践</td>
+</tr>
+<tr>
+<td><code>07_data_generation_complete_flow.py</code></td>
+<td>12.4.6</td>
+<td>数据生成完整评估流程</td>
+</tr>
+<tr>
+<td><code>08_data_generation_llm_judge.py</code></td>
+<td>12.4.3</td>
+<td>LLM Judge评估</td>
+</tr>
+<tr>
+<td><code>09_data_generation_win_rate.py</code></td>
+<td>12.4.4</td>
+<td>Win Rate评估</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">🚀 快速开始</h2>
+<h3 id="_4">环境准备</h3>
+<ol>
+<li>
+<p><strong>安装HelloAgents框架</strong>：
+   <code>bash
+   pip install hello-agents[evaluation]==0.2.3</code></p>
+</li>
+<li>
+<p><strong>设置环境变量</strong>：</p>
+</li>
+</ol>
+<p>可以复制本目录的 <code>.env.example</code> 为 <code>.env</code> 并填写配置，也可以直接设置环境变量。</p>
+<p>```bash
+   # OpenAI API Key（用于GPT-4o）
+   export OPENAI_API_KEY="your_openai_api_key"</p>
+<p># HuggingFace Token（用于GAIA数据集）
+   export HF_TOKEN="your_huggingface_token"
+   ```</p>
+<ol start="3">
+<li><strong>下载BFCL数据集</strong>（可选，首次运行会自动下载）：
+   <code>bash
+   cd ../HelloAgents
+   git clone https://github.com/ShishirPatil/gorilla.git temp_gorilla</code></li>
+</ol>
+<h3 id="_5">运行示例</h3>
+<h4 id="1">1. 基础智能体示例</h4>
+<pre><code class="language-bash">python 01_basic_agent_example.py
+</code></pre>
+<p>这个示例展示了一个基本的ReAct智能体，说明为何需要评估系统。</p>
+<h4 id="2-bfcl">2. BFCL快速开始</h4>
+<pre><code class="language-bash">python 02_bfcl_quick_start.py
+</code></pre>
+<p>这是最简单的BFCL评估方式，一行代码完成评估。</p>
+<p><strong>预期输出</strong>：</p>
+<pre><code>准确率: 100.00%
+正确数: 5/5
+</code></pre>
+<h4 id="3-bfcl">3. BFCL自定义评估</h4>
+<pre><code class="language-bash">python 03_bfcl_custom_evaluation.py
+</code></pre>
+<p>展示如何使用底层组件进行自定义评估流程。</p>
+<h4 id="4-bfcl">4. BFCL最佳实践</h4>
+<pre><code class="language-bash">python 04_run_bfcl_evaluation.py
+</code></pre>
+<p>展示BFCL评估的最佳实践，包括：
+- 渐进式评估
+- 多类别评估
+- 对比评估
+- 错误分析</p>
+<h4 id="5-gaia">5. GAIA快速开始</h4>
+<p><strong>重要提示</strong>：GAIA是受限数据集，需要先申请访问权限。</p>
+<ol>
+<li>访问 https://huggingface.co/datasets/gaia-benchmark/GAIA</li>
+<li>点击"Request Access"申请访问权限</li>
+<li>等待审核通过（通常1-2天）</li>
+<li>设置HF_TOKEN环境变量</li>
+</ol>
+<pre><code class="language-bash">python 05_gaia_quick_start.py
+</code></pre>
+<p><strong>预期输出</strong>：</p>
+<pre><code>精确匹配率: 100.00%
+部分匹配率: 100.00%
+正确数: 2/2
+</code></pre>
+<h4 id="6-gaia">6. GAIA最佳实践</h4>
+<pre><code class="language-bash">python 06_gaia_best_practices.py
+</code></pre>
+<p>展示GAIA评估的最佳实践，包括：
+- 分级评估
+- 小样本快速测试
+- 结果解读</p>
+<h4 id="7">7. 数据生成完整评估流程</h4>
+<pre><code class="language-bash">python 07_data_generation_complete_flow.py 30 3.0
+</code></pre>
+<p>参数说明：
+- <code>30</code>：生成30道题目
+- <code>3.0</code>：每道题目之间延迟3秒</p>
+<p>这个示例展示了数据生成的完整评估流程：
+1. 生成AIME题目
+2. LLM Judge评估
+3. Win Rate评估
+4. 人工验证</p>
+<p><strong>预期输出</strong>：</p>
+<pre><code>生成数量: 30道题目
+LLM Judge平均分: 3.5/5.0
+Win Rate: 45.0%
+建议: 生成质量接近AIME真题水平
+</code></pre>
+<h4 id="8-llm-judge">8. LLM Judge评估</h4>
+<pre><code class="language-bash">python 08_data_generation_llm_judge.py
+</code></pre>
+<p>展示如何使用LLM Judge评估生成的AIME题目质量。</p>
+<p><strong>预期输出</strong>：</p>
+<pre><code>平均分:
+  正确性: 5.00/5
+  清晰度: 4.50/5
+  难度匹配: 4.00/5
+  完整性: 5.00/5
+  总体平均: 4.62/5
+
+质量评估:
+✅ 优秀 - 题目质量很高，可以直接使用
+</code></pre>
+<h4 id="9-win-rate">9. Win Rate评估</h4>
+<pre><code class="language-bash">python 09_data_generation_win_rate.py
+</code></pre>
+<p>展示如何使用Win Rate评估生成的AIME题目质量。</p>
+<p><strong>预期输出</strong>：</p>
+<pre><code>Win Rate: 45.00%
+Tie Rate: 10.00%
+Loss Rate: 45.00%
+
+质量评估:
+✅ 优秀 - 生成质量接近AIME真题水平
+</code></pre>
+<h2 id="_6">📊 学习路径</h2>
+<h3 id="_7">初学者路径</h3>
+<ol>
+<li>
+<p><strong>了解评估的必要性</strong>：
+   - 运行 <code>01_basic_agent_example.py</code></p>
+</li>
+<li>
+<p><strong>学习BFCL评估</strong>：
+   - 运行 <code>02_bfcl_quick_start.py</code>（快速开始）
+   - 运行 <code>04_run_bfcl_evaluation.py</code>（最佳实践）</p>
+</li>
+<li>
+<p><strong>学习GAIA评估</strong>：
+   - 运行 <code>05_gaia_quick_start.py</code>（快速开始）
+   - 运行 <code>06_gaia_best_practices.py</code>（最佳实践）</p>
+</li>
+</ol>
+<h3 id="_8">进阶路径</h3>
+<ol>
+<li>
+<p><strong>自定义评估流程</strong>：
+   - 运行 <code>03_bfcl_custom_evaluation.py</code></p>
+</li>
+<li>
+<p><strong>数据生成评估</strong>：
+   - 运行 <code>08_data_generation_llm_judge.py</code>（LLM Judge）
+   - 运行 <code>09_data_generation_win_rate.py</code>（Win Rate）
+   - 运行 <code>07_data_generation_complete_flow.py</code>（完整流程）</p>
+</li>
+</ol>
+<h2 id="_9">💡 常见问题</h2>
+<h3 id="q1">Q1: 运行示例时提示找不到模块？</h3>
+<p>A: 请确保已安装HelloAgents框架：</p>
+<pre><code class="language-bash">cd ../HelloAgents
+pip install -e .
+</code></pre>
+<h3 id="q2-bfcl">Q2: BFCL评估提示找不到数据集？</h3>
+<p>A: 首次运行会自动下载数据集，请确保网络连接正常。如果下载失败，可以手动下载：</p>
+<pre><code class="language-bash">cd ../HelloAgents
+git clone https://github.com/ShishirPatil/gorilla.git temp_gorilla
+</code></pre>
+<h3 id="q3-gaia">Q3: GAIA评估提示没有访问权限？</h3>
+<p>A: GAIA是受限数据集，需要先申请访问权限：
+1. 访问 https://huggingface.co/datasets/gaia-benchmark/GAIA
+2. 点击"Request Access"
+3. 等待审核通过
+4. 设置HF_TOKEN环境变量</p>
+<h3 id="q4">Q4: 评估速度太慢？</h3>
+<p>A: 可以减少样本数量：</p>
+<pre><code class="language-python"># BFCL评估
+results = bfcl_tool.run(agent, category=&quot;simple_python&quot;, max_samples=5)
+
+# GAIA评估
+results = gaia_tool.run(agent, level=1, max_samples=2)
+
+# 数据生成评估
+python 07_data_generation_complete_flow.py 10 3.0  # 只生成10道题目
+</code></pre>
+<h3 id="q5">Q5: 如何估算评估成本？</h3>
+<p>A: 评估成本主要来自LLM API调用：</p>
+<p><strong>BFCL评估</strong>：
+- 每个样本约1次API调用
+- 成本约0.01-0.02元/样本
+- 完整评估（400样本）约4-8元</p>
+<p><strong>GAIA评估</strong>：
+- 每个样本约1-5次API调用（取决于任务复杂度）
+- 成本约0.05-0.20元/样本
+- 完整评估（466样本）约23-93元</p>
+<p><strong>数据生成评估</strong>：
+- 生成：约0.05元/题
+- LLM Judge：约0.02元/题
+- Win Rate：约0.02元/对比
+- 生成30道题目约2-3元</p>
+<h2 id="_10">📚 相关资源</h2>
+<ul>
+<li><strong>HelloAgents框架</strong>：https://github.com/jjyaoao/HelloAgents</li>
+<li><strong>BFCL官方仓库</strong>：https://github.com/ShishirPatil/gorilla</li>
+<li><strong>GAIA官方仓库</strong>：https://huggingface.co/datasets/gaia-benchmark/GAIA</li>
+</ul>
+<h2 id="_11">🤝 贡献</h2>
+<p>如果你发现示例代码有问题或有改进建议，欢迎提交Issue或Pull Request。</p>
+<h2 id="_12">📄 许可证</h2>
+<p>本示例代码遵循与HelloAgents框架相同的许可证。</p>
+</article>
+</body>
+</html>
